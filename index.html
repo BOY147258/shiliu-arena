@@ -1081,6 +1081,74 @@ body.battle-mode .wrap{max-width:1060px}
  .trackControls #skillSet span{display:none}.live .fighter-tag{font-size:12px}
 }
 
+/* Skill selection, practice and sharing */
+#trySkills,#playControls #skillSet{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;min-width:0;padding:0}
+#trySkills{margin:12px 0}
+#trySkills button,#skillSet button{padding:4px 0;white-space:nowrap;min-width:0;letter-spacing:0;line-height:1.2}
+#trySkills button{font-size:14px;font-weight:700;min-height:40px;background:#141426;border:1px solid #434163;border-radius:10px;gap:3px}
+#trySkills small{font-size:11px}
+#trySkills button[aria-pressed=true]{border-color:var(--player);color:var(--player);background:color-mix(in srgb,var(--player) 17%,#14142a)}
+#skillSet button:hover:not(:disabled),#trySkills button:hover{border-color:var(--player)}
+#specialBtn{width:19%}
+#playControls{align-items:stretch}
+#playControls .ico{width:14px}
+#openScan{color:#cbbbff;gap:6px}
+#openScan svg{height:20px;width:20px}
+#scanSheet{width:min(92vw,412px);text-align:center;margin:auto}
+#scanSheet p{font-size:14px}
+#scanSheet form button{width:36px;min-height:36px;color:#eeeaff;font-size:22px;margin:0}
+#scanImage{width:min(74vw,280px);height:auto;border-radius:15px}
+#scanSheet .shareWays{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#scanSheet .btn{margin:0;min-height:46px;font-size:15px;padding:6px;text-decoration:none}
+#scanLink{display:block;font:13px/1.4 Arial;color:#c1acef;margin-top:16px;overflow-wrap:anywhere}
+#copyResult{display:block;color:#8ff5d2;font-size:13px;min-height:1.4em;margin-top:5px}
+@media(min-width:1220px){
+ #openScan{width:auto;padding:0 12px;font-size:14px;font-weight:700}
+}
+@media(max-width:1219px){#openScan span{display:none}}
+@media(max-width:1050px){.mainnav{gap:0}.mainnav button{padding:0 5px}.utility{gap:6px}#quickTeacherBtn{padding-left:8px;margin-left:0}}
+@media(max-width:900px){
+ #playControls #skillSet{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #skillSet button{min-height:38px}
+ #specialBtn{flex-direction:column;gap:5px;width:22%}
+ #specialBtn .ico{display:none}
+ #progressNote{font-size:12px}
+}
+@media(max-width:690px){
+ #trySkills{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:9px 0}
+ #trySkills button{font-size:13px;min-height:37px}
+ #draftTip{line-height:1.5}
+ #playControls #skillSet{gap:4px}
+ #skillSet button{font-size:13px;gap:2px}
+ #specialBtn{font-size:13px}
+ #playControls{gap:5px}
+ .match-call{letter-spacing:0}
+}
+@media(max-width:400px){
+ #skillSet button{font-size:12px}
+ #skillSet button small{font-size:10px}
+ .specialInfo b{font-size:14px}
+ .utility{gap:4px}.utility .icon-btn,#quickTeacherBtn{min-height:36px;width:36px;padding:0}
+ .hud-in{gap:5px}
+ .coin{font-size:13px;padding:0 6px;gap:4px}
+}
+@media(max-width:359px){
+ #hudCoins{display:none}
+ #skillSet button{font-size:11px;gap:0}
+ #specialBtn{font-size:12px}
+ #trySkills button{font-size:12px}
+ #progressNote{font-size:11px}
+}
+@media(max-width:760px) and (max-height:670px){
+ #skillSet button{min-height:34px}
+ #view-quiz .qtext{font-size:16px;margin:6px 0 8px}
+ #view-quiz .qcard{padding:7px 10px}
+ #view-quiz #qTags{display:none}
+ #view-quiz .opt{min-height:44px}
+ .round-hud{min-height:28px}
+}
+@media(max-height:740px){.roster{max-height:97svh}.draftFoot{margin-top:9px;padding-top:9px}.specialInfo{margin-top:10px}.draftStage{margin:10px 0}}
+
 </style>
 </head>
 <body>
@@ -1101,6 +1169,9 @@ body.battle-mode .wrap{max-width:1060px}
   </nav>
   <div class="utility">
    <span class="coin" id="hudCoins" title="金币"><i class="money"></i><b id="coinNum">0</b></span>
+   <button class="icon-btn" id="openScan" aria-label="扫码游玩" title="扫码游玩">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4m-7 0v4h3m4-1v2M6.5 5v3m11-3v3m-11 8v3M21 13v2"/></svg><span>扫码游玩</span>
+   </button>
    <button class="icon-btn" id="soundBtn" aria-label="开关音效" title="开关音效"></button>
    <button id="quickTeacherBtn" aria-label="教师看板" title="教师看板"><i data-icon="stats"></i><span>教师看板</span></button>
   </div>
@@ -1199,14 +1270,27 @@ body.battle-mode .wrap{max-width:1060px}
       </div>
     </footer>
  </section>
+<dialog id="scanSheet" class="sheet" aria-labelledby="scanHeading">
+  <div class="draftTitle"><h2 id="scanHeading">扫码游玩</h2><form method="dialog"><button class="icon-btn" aria-label="关闭二维码">×</button></form></div>
+  <p>用手机扫一扫，打开石榴体育竞技场。</p>
+  <img id="scanImage" alt="石榴体育竞技场在线入口二维码" width="1632" height="1632" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABmAAAAZgCAIAAADmnx8WAAAvMklEQVR42uzagYmE0BVA0TvBEgT7sP8a7EOwB1NAyJLsxoxfzylgkefzO3vxc55nAAAAAPBW/zACAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAAAQyAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAAAQyAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAAAQyAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAA4H9uMoJnW+bVELit/djsv/v72vNz9P13/d7v5m/+fj+bv+cLv2/JF2QAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAA8K8mI+Av9mMzhAdb5tV+mv9r53P1/rj+Z1//6Ofb1fMZfX/8/nH+m4/zE7+fyRdkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAPDvTEbAnS3zagg/2I/NEL64P1fP/+q/f/V8Rn9+R98f5+ezz0/31/OL/cH57P0L+YIMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAAAQyAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAA4KYmIwCeaj+2S//+Mq9DX//Vf/9qo8/f/n/3748+f9eP/QGAfEEGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAIZAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAcFOTEQBPtczrpX9/PzZD5rb7eTX7bz/vvD+jP1+jP7/2B4B8QQYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAAAgkAEAAADwapMRcGf7sRkCr92fZV7N/4t//+r5j3795mP/nW94P77z+cX5APmCDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAB+NhkBf7HMqyHw2v3cj23o+Vx9/eb/bPbH/r95/t5f9gfPF5AvyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAADg3/mc52kKwCMt82oID7Yfm/00f+fDoPfX/Hnzfrp+gHxBBgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAACGQAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAPBwn/M8TQEGtczr0Ne/H5ubaD/hK+fD1fs5+vlmPvh9gvPH9bt+50O+IAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACA35mMgDtb5nXo69+PzfVz2/23n86fNxt9f9xf57/n1/y93zF/+0O+IAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAAAAgQwAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAAC4qckI4DrLvLp+3N9Br38/NvO3n6/dn6uv3/nwbM5P54P3I85n8gUZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAgEAGAAAAwKtNRvBsy7wOff37sZmP+bt+1+/5df6bj/k4P50/j7m/3l84fyBfkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAACAQAYAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAA83GQEz7Yf29DXv8yr+XxxPqPP/+rr59nzt//PPj+d/84f88H58875eD8C+YIMAAAAABLIAAAAACCBDAAAAAASyAAAAABAIAMAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAA4HKf8zxNgV9b5nXo69+PzXy+OB/sz5vng/Pnzvs/+vzNx/vL+Yb9dP6bD/mCDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAABAIAMAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAAOBrPud5mgK/tsyrIfxgPzbz/+J87L/n6837M/p8vB+f/X7x/Do/7af9dL7Zf8gXZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAACGQAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAACPNRkBd7Yf26V/f5nXof/+1fMZ3dXzH33/efb+jD6f0c9/1+/5sj/m4/3u/Wj/XT/5ggwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAAEMgAAAAASyAAAAADgpSYjeLZlXi/9+/uxDT2fq6//6vnbH88v9tP56f3F8+Zj/83H71vz9/8F5AsyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAABDIAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgIF9zvM0BX5tmddL//5+bIZsf15r9P0f/f46f3jz+9H73f198/ns9wn2H78P8wUZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAAPzFZAS82TKvl/79/diGvv7RjT7/0e+v/Xe+vfn63V+cb+aD3w9AviADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAAAAgQwAAACABDIAAAAAeKnPeZ6mwG0t82oIX7Qf29D39+rr93zZzzdfP/bf/MH7xfPl95Xni3xBBgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAD/6nOepyk82DKvhvCD/djM3/xfOx++uz+j31/PF55fz5fz7Z374/76/ez8IV+QAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAMDPPud5mgK/tsyrITzYfmxD78/V1z/682U+z36+zP/Z8/f7wfvX/M3f9TvfzB/yBRkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAACGQAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAADATU1GwF/sx3bp31/m1fV/0ejzNx/31/x56vkw+v57/+L3s+v3/Pp9C/mCDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAAEAgAwAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAAOCxPud5mgK3tcyrIXzRfmz254vzGX3/R98f56fzAfvjfLA/eL+Yj/mbf74gAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAID/1uc8T1N4sGVeDYHX2o/N82U+5o/5m7/r/z9fP8/+/W///X/n/CFfkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAADAzyYj4M72YzOEHyzzav5fnI/98fzaz3H3Z/T5e7548/nv+p0P3r/23/uXfEEGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAACCQAQAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAcGuf8zxNgV9b5vXSv78fmyF/cf6jsz/2x37az2/Nf/Tna/T99PvE+e/+mr/5APmCDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAABAIAMAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAAOBrPud5mgK/tszr0Ne/H5ubaH9uuz+jz4dnG/38vPr5cj7Yf+93z5ffJ55f83f+ky/IAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAQCADAAAAIIEMAAAAAF5qMgLubD+2S//+Mq+u3/68dv5Xzwfnz52v3/mA59f8zd/vE+wP5AsyAAAAAEggAwAAAACBDAAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgEtMRvBsy7xe+vf3Y3P9XzT69V99f+3/s+/v6M+X/bGfzn/zMR/zd745//3/5frJF2QAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAAAgkAEAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAADzQZAX+xzKshmM9t7cdmCHh+PV/mYz7m838+30a/frD/kC/IAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAAOAvJiPgL/ZjG/r6l3k1nwfPn2fP/+rny3ycn3i+/H5z/fbf+9f+u7/kCzIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAA+G99zvM0hQdb5vXSv78f29DXD3fef+fPs++v+dhP5yf2H/D7xPuFfEEGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAAAhkAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAA8ECf8zxNAXikZV4N4Qf7sZn/F+fDs88Hz5fn1/7bf8+X58v9fd75Q74gAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAID/xGQEz7bMqyFwW/uxDf33R39+r/77o88f75c3n5+j31/nm/PB82V/nvr8On8gX5ABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAIBABgAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAADGAyAv5iPzZDeLBlXl2/59f+85X9uXr+o++//Xz2fuL58vzi/Wg+5AsyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAABDIAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgIFNRsCdLfNqCD/Yj80Qvjif0fdz9Ou3/8/en9Gf39H30/lpP91f8/H7HM8X+YIMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAABLIAAAAACCBDAAAAAASyAAAAAAggQwAAAAAEsgAAAAAIIEMAAAAAH5nMgKA39mP7dK/v8yrIX9xPlff39Hnw7P30/48ez7u77PnM/r7y/n83ev3+4p8QQYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAAfzcZAcDvLPM69PXvx2b+Dzb6/R19Plfv59V/3/7g+fV8ef++c3+8v8gXZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAADwd5MRcGf7sRkC9nNQy7ya/4Pnc/X1e37tp/2xP+4v3o/OZ/MhX5ABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAACGQAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAADGkyAv5imVdDAM+v+eD+4v7+D+3H5iZ6fl+7P1dfv/PB/kO+IAMAAACABDIAAAAASCADAAAAgAQyAAAAABDIAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAABIIAMAAACABDIAAAAASCADAAAAgAQyAAAAAEggAwAAAIAEMgAAAAC43Oc8T1MAAAAAIF+QAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAEACGQAAAAAkkAEAAABAAhkAAAAAJJABAAAAQAIZAAAAACSQAQAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAYAAAAACWQAAAAAkEAGAAAAAAlkAAAAAJBABgAAAAAJZAAAAACQQAbwz3bsmAAAAABh0PqntoQnxAAAAAASZAAAAACQIAMAAACABBkAAAAAJMgAAAAAIEEGAAAAAAkyAAAAAEiQAQAAAECCDAAAAAASZAAAAACQIAMAAACAiwFKd644aJsV7gAAAABJRU5ErkJggg==">
+  <p>同一张码可以一直用。游戏更新后重新扫码，即可进入新版。学习进度保存在各自的浏览器里。</p>
+  <div class="shareWays">
+    <a class="btn" id="downloadScan" download="石榴体育竞技场-扫码游玩.png">保存二维码</a>
+    <button class="btn ghost" id="copyPlay" type="button">复制链接</button>
+  </div>
+  <a href="https://boy147258.github.io/shiliu-arena/play/" id="scanLink">boy147258.github.io/shiliu-arena/play/</a>
+  <span role="status" id="copyResult"></span>
+</dialog>
+
  <dialog id="ruleSheet" class="sheet">
   <h2>竞赛规则</h2>
-  <p>选择一种对战模式，进入已解锁的关卡。每关随机抽取 30 题，普通题限时 45 秒，较难题 60 秒。</p>
-  <dl><dt>经典对战</dt><dd>选择角色，每题可切换招式。每名角色的三种招式各自累计命中 2、5、9 次后进阶。每答对 3 题即可蓄力，下一次答对释放必杀。</dd>
-  <dt>极速赛车</dt><dd>答对加速，失误会被反超。积满 3 格氮气后可主动开启爆发。选择招式或爆发只影响演出，通关依据答对题数。</dd>
-  <dt>战术行动</dt><dd>答对 5、10、16 题依次占领 A、B、C 点，18 题拿下据点。</dd>
-  <dt>推塔对线</dt><dd>每答对 6 题攻破一层防线，攻破三层即可通关。</dd>
-  <dt>限时突袭</dt><dd>独立的赛车挑战共 20 题，每题 10 秒。答对 12 题达标，16 题授勋。冻结技能可延长 3 秒。</dd></dl>
+  <p>选择一种对战模式，进入已解锁的关卡。每关随机抽取 30 题，每题限时 20 秒，超时按答错记录。</p>
+  <dl><dt>经典对战</dt><dd>选择角色，每题可切换招式。每名角色的六种招式各自累计命中 2、5、9 次后进阶。每答对 3 题即可蓄力，下一次答对释放必杀。</dd>
+  <dt>极速赛车</dt><dd>冲刺、漂移、尾流、防护、弹射和干扰各有四阶。你驾驶左侧赛车，失误会被反超。积满 3 格可开启氮气，下一次答对时释放。技能不改变判分。</dd>
+  <dt>战术行动</dt><dd>试用突袭拳、破阵踢等六种战术。答对 5、10、16 题依次占领 A、B、C 点，18 题拿下据点。</dd>
+  <dt>推塔对线</dt><dd>选择破塔拳、越塔飞踢等六种技能。每答对 6 题攻破一层防线，攻破三层即可通关。</dd>
+  <dt>限时突袭</dt><dd>六种竞速技能任选。共 20 题，每题 10 秒。答对 12 题达标，16 题授勋。冻结技能可延长 3 秒。</dd></dl>
   <h3>得分与评级</h3>
   <p>闯关答对 18 题即可解锁下一关。正确率达到 60%、75%、90% 分别获得一至三星，95% 获得 S 评级。难度、速度与连击影响得分，8 秒内答对触发暴击，关键题和最后 5 道首领题有额外奖励。</p>
   <form method="dialog"><button class="btn">知道了</button></form>
@@ -1232,6 +1316,7 @@ body.battle-mode .wrap{max-width:1060px}
   </div>
   <div id="selectRow"></div>
   <div class="specialInfo"><b id="signature"></b><span id="progressNote"></span></div>
+  <div id="trySkills" role="group" aria-label="试用技能并选择开场招式"></div>
   <p id="draftTip"></p>
   <div class="draftFoot"><div id="draftRules"></div><button class="btn" id="launch">开始对战<i data-icon="play"></i></button></div>
 </dialog>
@@ -1485,7 +1570,7 @@ body.battle-mode .wrap{max-width:1060px}
 
     <div class="teacher-panel">
       <h3>防通题与抽题逻辑</h3>
-      <details class="more"><summary>抽题逻辑</summary><p>每名学生每局独立随机抽题：每关从本关题库随机抽 30 题（新增难度 3 题只进进阶挑战，不进普通关卡、老师任务和每日挑战）；题目顺序每人随机，选择题四个选项顺序每人打乱，判断题“正确 / 错误”顺序也打乱，所以同班邻座拿到的题集、题序和选项位置都不一样。每题限时作答（限时突袭 10 秒，普通题 45 秒，较难题 60 秒），超时按答错记录；点选答案后立即锁定并给出解析，不能返回修改，也没有上一题按钮。先答完的学生把答案告诉别人，对方也很难对上题号和选项位置。</p></details>
+      <details class="more"><summary>抽题逻辑</summary><p>每名学生每局独立随机抽题：每关从本关题库随机抽 30 题（新增难度 3 题只进进阶挑战，不进普通关卡、老师任务和每日挑战）；题目顺序每人随机，选择题四个选项顺序每人打乱，判断题“正确 / 错误”顺序也打乱，所以同班邻座拿到的题集、题序和选项位置都不一样。每题限时作答（限时突袭 10 秒，使用冻结后最多 13 秒，其他玩法每题 20 秒），超时按答错记录；点选答案后立即锁定并给出解析，不能返回修改，也没有上一题按钮。先答完的学生把答案告诉别人，对方也很难对上题号和选项位置。</p></details>
     </div>
   </section>
 
@@ -2057,7 +2142,7 @@ function bankShareText(){
 /* ================= 游戏状态与学生档案（本机保存） ================= */
 function freshState(){
   return {
-    fighter:0,car:0,skills:Array(12).fill(0),
+    fighter:0,car:0,skills:Array(120).fill(0),
     xp:0, coins:0, combo:0, bestCombo:0, playMode:"classic",
     unlocked:1, stars:STAGES.map(function(){return 0;}),
     bestAcc:STAGES.map(function(){return 0;}),
@@ -2089,7 +2174,7 @@ function snapshotRun(s){
     hints:s.hints, xpEarned:s.xpEarned, coinsEarned:s.coinsEarned, maxCombo:s.maxCombo,
     combo:s.combo||0, timeouts:s.timeouts||0, score:s.score||0, buff:s.buff||state.loadout,
     shieldUsed:!!s.shieldUsed, revengeMark:!!s.revengeMark,
-    queue:s.queue.map(function(it){ return {qid:it.q.id, opts:it.opts, ans:it.ans, picked:it.picked, eliminated:it.eliminated||[], special:it.special||""}; }) };
+    queue:s.queue.map(function(it,i){ return {qid:it.q.id, opts:it.opts, ans:it.ans, picked:it.picked, eliminated:it.eliminated||[], special:it.special||"", spentMs:i===s.pos?stageElapsed(s):0}; }) };
 }
 function restoreRun(snap){
   if(!snap || snap.mode!=="stage" || !(snap.stageIdx>=0 && snap.stageIdx<STAGES.length)
@@ -2111,12 +2196,12 @@ function restoreRun(snap){
     var eliminated = (Array.isArray(it.eliminated)?it.eliminated:[])
       .filter(function(i){ return Number.isInteger(i) && i>=0 && i<wantOpts && i!==it.ans; });
     seenQid[q.id] = true;
-    return {q:q, opts:it.opts.slice(), ans:it.ans, picked:picked,
+    return {q:q, opts:it.opts.slice(), ans:it.ans, picked:picked,spentMs:safeWhole(it.spentMs,20000),
       eliminated:eliminated,
       special:(it.special==="key"||it.special==="boss") ? it.special : ""};
   }).filter(Boolean);
   if(!queue.length || queue.every(function(it){ return it.picked!==-1; })) return null;
-  return { actor:safeWhole(snap.actor,3),style:safeWhole(snap.style,2),charge:safeWhole(snap.charge,3),armed:!!snap.armed&&snap.charge===3,
+  return { actor:safeWhole(snap.actor,3),style:safeWhole(snap.style,5),charge:safeWhole(snap.charge,3),armed:!!snap.armed&&snap.charge===3,
     mode:snap.mode, playMode:(["classic","tactical","moba","race"].indexOf(snap.playMode)>=0?snap.playMode:"classic"),
     title:"第 "+(snap.stageIdx+1)+" 关 · "+STAGES[snap.stageIdx].name, stageIdx:snap.stageIdx, queue:queue,
     pos:Math.min(Math.max(0,Number.isFinite(snap.pos)?snap.pos:0),queue.length-1),
@@ -2130,7 +2215,7 @@ function restoreRun(snap){
     score:Math.max(0,Number.isFinite(snap.score)?snap.score:0),
     buff:(["shield","coins","insight"].indexOf(snap.buff)>=0?snap.buff:state.loadout),
     shieldUsed:!!snap.shieldUsed, revengeMark:!!snap.revengeMark,
-    answered:false, qStart:0, timer:null, fresh:true };
+    answered:false, qStart:0, timer:null, fresh:false };
 }
 function serializeState(){
   return {
@@ -2158,7 +2243,14 @@ function applyStateData(s){
   function obj(x){ return (x && typeof x==="object" && !Array.isArray(x)) ? x : null; }
   state.xp = num(s.xp, 0); state.coins = num(s.coins, 0); state.bestCombo = num(s.bestCombo, 0);
   state.fighter=safeWhole(s.fighter,3);state.car=safeWhole(s.car,3);
-  if(Array.isArray(s.skills))state.skills=state.skills.map((v,i)=>safeWhole(s.skills[i]));
+  if(Array.isArray(s.skills)){
+    if(s.skills.length===12){
+      for(let i=0;i<12;i++){
+        const key=Math.floor(i/3)*6+i%3;
+        for(const base of [0,24,48])state.skills[base+key]=safeWhole(s.skills[i]);
+      }
+    }else state.skills=state.skills.map((v,i)=>safeWhole(s.skills[i]));
+  }
   state.playMode = (["classic","tactical","moba","race"].indexOf(s.playMode)>=0 ? s.playMode : "classic");
   state.unlocked = Math.min(STAGES.length, Math.max(1, num(s.unlocked, 1)));
   var a;
@@ -3002,9 +3094,17 @@ function roundMessage(st){
   if(session.pos===0) return t.hint+" · 目标 "+st.target+" 题";
   return "再答对 "+st.bossLeft+" 题达成目标";
 }
+function questionSeconds(){
+  return playMode()==="rush"?(session.hintUsed?13:10):20;
+}
+function stageElapsed(s){
+  if(!s||s.mode!=="stage"||s.answered||!s.queue[s.pos])return 0;
+  const ms=s.qStart?((restPausedAt||Date.now())-s.qStart):s.queue[s.pos].spentMs||0;
+  return Math.max(0,Math.min(20000,ms));
+}
 function startQTimer(cur){
   stopTimer();
-  var fast=playMode()==="rush", limit=fast?10:qDiff(cur.q)===3?60:45;
+  var fast=playMode()==="rush", limit=questionSeconds();
   var clock=$("clock"), timer=$("quizTimer"), arc=$("arc"), caption=$("timerState");
   function tick(){
     if(!session || session.answered) return;
@@ -3510,7 +3610,8 @@ function createDuelScene(){
   const colors=["#be80ff","#ff7344","#ff8567","#40dbff","#ff813a","#42ffcc","#ffcc39","#ff6cbb","#ffdb55"];
   const moves={
     jab:[111,-154,0],cross:[118,-148,0],hook:[100,-116,0],upper:[91,-163,0],
-    sweep:[122,-47,1],heel:[116,-136,1],fly:[136,-149,1],knee:[84,-120,1],palm:[119,-138,0],wave:[265,-134,0]
+    sweep:[122,-47,1],heel:[116,-136,1],fly:[136,-149,1],knee:[84,-120,1],palm:[119,-138,0],wave:[265,-134,0],
+    rising:[78,-165,0],glide:[121,-148,1],riposte:[105,-108,0]
   };
   const sequences=[
    [["jab","cross","hook","upper"],["sweep","heel","fly","heel"],["hook","knee","cross","wave"]],
@@ -3522,25 +3623,40 @@ function createDuelScene(){
    ["jab","cross","hook","upper","wave"],["heel","sweep","fly","palm","wave"],
    ["hook","knee","cross","hook","upper"],["jab","fly","sweep","heel","fly"]
   ];
+  // Tier I always shows the new technique. Extra hits set up the lift / leap
+  // or follow the counter once the opponent has missed.
+  const advanced=[
+    [["jab","cross","hook"],["sweep","jab","palm"],["cross","knee","upper"]],
+    [["palm","sweep","jab"],["palm","jab","sweep"],["palm","heel","wave"]],
+    [["hook","jab","cross"],["hook","cross","palm"],["hook","cross","upper"]],
+    [["jab","heel","hook"],["sweep","palm","jab"],["jab","sweep","fly"]]
+  ];
   let active=null,age=0,flash=0,hits=0,hitClock=-1,currentTime=0,prevX=[-150,150],sparks=[],traces=[];
   let feet=[{x:0,phase:0},{x:0,phase:PI}],startX=[],lastInfo,screen=960;
   function hit(e){
     const k=e.right?e.actor:(e.actor+1+e.index)%4;
-    const style=e.right?e.style:(e.index*7+2)%3;
+    const style=e.right?e.style:(e.index*7+2)%6;
     const tier=e.right?e.tier:min(4,1+Math.floor(e.index/7));
-    let row=sequences[k][style],count=min(4,tier+(e.combo>=3&&e.right?1:0));
-    let list=row.slice(0,count);
-    if(count===1 && e.index%2 && style!==1) list[0]=row[1];
-    if(e.crit&&count===1 && e.right) list.push(row[1]===list[0]?row[2]:row[1]);
+    const count=min(4,tier+(e.combo>=3&&e.right?1:0));
+    let list;
     if(e.super)list=supers[k].slice();
-    if(e.last&&e.win===e.right&&!e.super) list=[...list.slice(0,2),supers[k][4]];
-    let moment=e.super?.60:.36;
+    else if(style>=3&&style<=5){
+      const links=advanced[k][style-3].slice(0,max(count-1,e.crit&&e.right?1:0));
+      list=style===5?["riposte",...links]:[...links,style===3?"rising":"glide"];
+    }else{
+      const row=sequences[k][style]||sequences[k][0];
+      list=row.slice(0,count);
+      if(count===1 && e.index%2 && style!==1) list[0]=row[1];
+      if(e.crit&&count===1 && e.right) list.push(row[1]===list[0]?row[2]:row[1]);
+      if(e.last&&e.win===e.right) list=[...list.slice(0,2),supers[k][4]];
+    }
+    let moment=e.super?.60:list[0]==="riposte"?.73:list[0]==="glide"?.57:list[0]==="rising"?.48:.36;
     let seq=list.map((key,i)=>{
-      if(i>0)moment+=key==="wave"?.5:key==="fly"?.42:.31;
+      if(i>0)moment+=key==="glide"?.62:key==="rising"?.53:key==="wave"?.5:key==="fly"?.42:.31;
       return {key,at:moment,data:moves[key]};
     });
     startX=prevX.slice();
-    active={...e,seq,finish:moment,dir:e.right?1:-1};
+    active={...e,tier,seq,finish:moment,dir:e.right?1:-1};
     age=0; hits=0; sparks=[];traces=[];flash=0;hitClock=0;
     return moment+(e.last?1.08:.48);
   }
@@ -3548,9 +3664,13 @@ function createDuelScene(){
   function rig(id,time,a){
     const beat=time*(5.2+.13*id)+id, sway=sin(beat),bob=sin(beat*1.9);
     const {walk,step,guard,duck,hurt,stagger,win,attack:key,wind,ext,kick,jump,charge,fall}=a;
-    const leg=key && moves[key][2], rear=key==="cross" || key==="hook" || key==="upper" || key==="wave";
+    const lift=key==="rising",dash=key==="glide",counter=key==="riposte";
+    const leg=key && moves[key][2], rear=key==="cross" || key==="hook" || key==="upper" || key==="wave" || lift || counter;
     const low=key==="sweep"||key==="hook", isUpper=key==="upper";
     let lean=.13+sway*.064+walk*.16+duck*.31-wind*.28+ext*(leg?-.58:isUpper?-.21:.32)-hurt*.53-guard*.15-win*.2;
+    if(lift)lean+=.48*wind-.48*ext;
+    if(dash)lean-=jump*.33;
+    if(counter)lean+=.22*ext-.76*a.slip;
     lean=lerp(lean,-.09,fall);
     const h=lerp(-88+3.6*bob+4*walk*sin(2*step)+duck*28+guard*9+wind*16+(low?17:0)*ext-6*jump+charge*13+stagger*7,-88,fall);
     const hip=point(sway*3+ext*7-wind*6+guard*-4,h);
@@ -3566,18 +3686,21 @@ function createDuelScene(){
       hand=between(hand,point(shoulder.x+(front?-18:40),shoulder.y+26),hurt);
       hand=between(hand,point(shoulder.x+(front?-20:10),shoulder.y+(front?56:-63)),win);
       hand=between(hand,point(hip.x+(front?-24:6),hip.y-29+sign*8),charge);
+      if(counter)hand=between(hand,point(head.x+(front?15:39),head.y+12),a.slip);
       if(key){
         let strike=!leg && (front===rear||key==="wave"||key==="palm");
         if(strike){
           let dst=point(shoulder.x+76,shoulder.y-4);
           if(isUpper)dst=point(shoulder.x+51,shoulder.y-51);
           if(key==="hook")dst=point(shoulder.x+63,shoulder.y+6);
+          if(lift)dst=point(shoulder.x+62-37*a.climb,shoulder.y-12-58*a.climb);
+          if(counter)dst=point(shoulder.x+64,shoulder.y+10);
           if(key==="wave"||key==="palm")dst=point(shoulder.x+69,shoulder.y+12+sign*8);
-          hand=between(hand,point(shoulder.x-6,shoulder.y+(isUpper?53:26)),wind);
+          hand=between(hand,point(shoulder.x-6,shoulder.y+(isUpper||lift?53:26)),wind);
           hand=between(hand,dst,ext);
         }else{
           const k=leg&&front;
-          hand=between(hand,point(shoulder.x+(k?-49:24),shoulder.y+(k?32:-4)),ext);
+          hand=between(hand,point(shoulder.x+(k?dash?-54:-49:24),shoulder.y+(k?dash?-12:32:-4)),ext);
         }
       }
       hand=between(hand,point(shoulder.x+(front?13:39),shoulder.y+61),fall);
@@ -3585,13 +3708,13 @@ function createDuelScene(){
       let ankle=point(sign*(front?39:41)+walk*21*sin(phase),-9-walk*max(0,cos(phase))*18);
       let toeAngle=.18+walk*.5*max(0,cos(phase));
       if(leg&&front){
-        let chamber=point(8,-75);
+        let chamber=dash?point(-10,-81):point(8,-75);
         ankle=between(ankle,chamber,kick);
-        let to=key==="sweep"?point(85,-47):key==="knee"?point(22,-68):key==="fly"?point(94,-100):point(78,-135);
+        let to=key==="sweep"?point(85,-47):key==="knee"?point(22,-68):key==="fly"?point(94,-100):dash?point(87,-99):point(78,-135);
         ankle=between(ankle,to,ext);
-        toeAngle=lerp(toeAngle,key==="heel"?-.95:key==="fly"?-.32:key==="knee"?1.2:-.2,ext);
+        toeAngle=lerp(toeAngle,key==="heel"?-.95:key==="fly"?-.32:dash?-.48:key==="knee"?1.2:-.2,ext);
       }else if(jump>0){
-        ankle=between(ankle,point(front?-59:-34,-47),jump);
+        ankle=between(ankle,dash?point(-61,-68):lift?point(front?-46:13,front?-21:-55):point(front?-59:-34,-47),jump);
         toeAngle+=jump*.78;
       }
       if(stagger>0) ankle=between(ankle,point(sign*30+8,-10-(front?0:26)),stagger);
@@ -3616,6 +3739,57 @@ function createDuelScene(){
     grd.addColorStop(0,"#ffffff");grd.addColorStop(.35,col);grd.addColorStop(1,col+"00");
     g.fillStyle=grd;g.fillRect(x-r,y-r,2*r,2*r);g.restore();
   }
+  function techniqueTrail(g,a,col){
+    const air=a.attack==="glide",rising=a.attack==="rising";
+    const tip=air?a.pose.front.toe:a.pose.front.hand;
+    const x=tip.x,y=tip.y;
+    g.save();g.globalCompositeOperation="lighter";
+    g.globalAlpha=.75*a.ext;g.lineCap="round";
+    const grad=rising?g.createLinearGradient(x,0,x,y):g.createLinearGradient(-145,y,x,y);
+    grad.addColorStop(0,col+"00");grad.addColorStop(.72,col+"a0");grad.addColorStop(1,"#ffffff");
+    g.fillStyle=grad;g.strokeStyle=grad;
+    if(rising){
+      // A single crescent curls from the planting foot around the rising glove.
+      g.beginPath();g.moveTo(-29,-8);
+      g.quadraticCurveTo(x+65,-76,x,y-8);g.quadraticCurveTo(x+26,-79,-29,-8);g.fill();
+      for(let i=0;i<active.tier;i++){
+        g.lineWidth=1.8;g.beginPath();g.moveTo(-34,-15+i*6);
+        g.quadraticCurveTo(x+68+i*8,-75,x+2+i*3,y-10);g.stroke();
+      }
+    }else{
+      const width=air?205:142;
+      for(let i=0;i<=active.tier;i++){
+        const z=i===0?0:((i+1)>>1)*(i%2?1:-1);
+        g.beginPath();g.moveTo(x,y);
+        g.lineTo(x-width+z*9,y+z*18+(air?21:3));
+        g.lineTo(x-width+z*10,y+z*18+(air?41:11));g.fill();
+      }
+    }
+    glow(g,x,y,27+active.tier*4,col,.75);
+    g.restore();
+  }
+  // Reticles mark tactical hits. Rotating facets mark tower strikes.
+  function impactMark(g,o,mode,f){
+    if(mode!=="tactical"&&mode!=="moba")return;
+    const lock=mode==="tactical";
+    g.save();g.translate(o.x,o.y);g.globalAlpha=.92*f;
+    const r=lock?29+f*41:23+52*(1-f);
+    g.strokeStyle=lock?"#68f9ff":"#ffcd5f";g.lineWidth=2.4;
+    if(!lock)g.rotate((1-f)*1.1);
+    for(let i=0;i<4;i++){
+      g.beginPath();
+      if(lock){
+        g.moveTo(r*.52,r);g.lineTo(r,r);g.lineTo(r,r*.52);
+        g.moveTo(r*.7,0);g.lineTo(r+8,0);
+      }else{
+        g.moveTo(r*.72,0);g.lineTo(r,9);g.lineTo(r+24,0);g.lineTo(r,-9);g.closePath();
+        g.fillStyle="#9955ff8c";g.fill();
+        g.moveTo(r-9,6);g.lineTo(6,r-9);
+      }
+      g.stroke();g.rotate(PI/2);
+    }
+    g.restore();
+  }
   function actionFrame(t,dt,info){
     const e=active, d=e?e.dir:1,side=d>0?0:1,target=1-side;
     const actors=[0,1].map(i=>({id:i?info.enemy+1:ROSTER[info.player].id,
@@ -3639,7 +3813,12 @@ function createDuelScene(){
     if(e){
       const A=actors[side],B=actors[target],u=age, end=e.finish;
       let ix=0;
-      while(ix<e.seq.length-1&&u>(e.seq[ix].at+e.seq[ix+1].at)/2)ix++;
+      while(ix<e.seq.length-1){
+        const next=e.seq[ix+1];
+        const transition=next.key==="glide"?.43:next.key==="rising"?.34:(next.at-e.seq[ix].at)/2;
+        if(u<=next.at-transition)break;
+        ix++;
+      }
       const shot=e.seq[ix], k=shot.key,off=u-shot.at,last=ix===e.seq.length-1;
       const ret=ramp(u,end+.26,end+.73);
       const punchStart=e.super?.25:0;
@@ -3656,6 +3835,39 @@ function createDuelScene(){
       A.kick=pulse(off,-.24,-.108,.092,.26);
       A.charge=e.super?pulse(u,0,.13,.28,.55):0;
       A.duck=.68*pulse(u,punchStart,punchStart+.1,punchStart+.16,punchStart+.28);
+      if(k==="rising"){
+        // Dip into the back leg and lift the fist past the chin as the feet leave the mat.
+        A.wind=pulse(off,-.34,-.19,-.14,-.03);
+        A.duck=.85*pulse(off,-.34,-.17,-.12,-.008);
+        A.climb=ramp(off,-.012,.145);
+        A.ext=pulse(off,-.12,.004,.139,.325);
+        A.x-=d*23*A.wind*approach;
+        const q=sat((off+.04)/.41);
+        A.jump=4*q*(1-q);A.y=-A.jump*(19+e.tier*3);
+      }
+      if(k==="glide"){
+        // Push away first, then tuck the support leg through a ballistic jump.
+        const q=sat((off+.29)/.54);
+        A.jump=4*q*(1-q);A.y=-A.jump*(36+e.tier*3);
+        A.duck=.72*pulse(off,-.43,-.353,-.32,-.245)+.65*pulse(off,.205,.272,.29,.405);
+        A.wind=pulse(off,-.43,-.35,-.31,-.14);
+        A.ext=pulse(off,-.156,-.013,.07,.24);
+        A.kick=pulse(off,-.29,-.16,.083,.25);
+        A.x-=d*(82+e.tier*9)*pulse(off,-.43,-.279,-.266,.012);
+      }
+      if(k==="riposte"){
+        // The opponent commits to a jab. Slip its path, then step inside the guard.
+        const meet=ramp(u,.02,.23),stepIn=ramp(off,-.218,-.025);
+        A.slip=pulse(off,-.482,-.35,-.27,-.13);
+        A.wind=.55*pulse(off,-.32,-.24,-.18,-.065);
+        A.duck=.8*pulse(off,-.458,-.339,-.195,-.036);
+        A.ext=pulse(off,-.15,-.006,.048,last?.3:.163);
+        A.x=lerp(startX[side],d*(victimBase-143),meet)+d*(30*stepIn-31*A.slip);
+        B.x=lerp(startX[target],d*victimBase,meet)-d*24*pulse(off,-.48,-.37,-.33,-.16);
+        B.attack="jab";
+        B.wind=.82*pulse(off,-.63,-.54,-.51,-.404);
+        B.ext=pulse(off,-.49,-.37,-.325,-.155);
+      }
       if(k==="fly"||k==="knee"||k==="upper"){
         const lift=sat((off+.22)/.53);
         A.jump=4*lift*(1-lift);
@@ -3666,18 +3878,20 @@ function createDuelScene(){
         A.ext=pulse(off,-.23,-.14,.03,.24);
         if(off>-.16&&off<.035)A.orb=sat((off+.16)/.16);
       }
-      const damage=last&&(e.super||e.crit||e.tier>=3||e.last);
-      B.guard=pulse(u,0,.11,.16,e.seq[0].at-.01)*.9;
+      const damage=last&&(e.super||e.crit||e.tier>=3||e.last||k==="rising"||k==="glide");
+      B.guard=k==="riposte"?0:pulse(u,0,.11,.16,e.seq[0].at-.01)*.9;
       B.hurt=pulse(off,-.005,.035,.079,last?.37:.18);
       B.stagger=B.hurt;
       if(off>=0){
         const shove=ramp(off,0,damage?.32:.11);
-        B.x+=d*shove*(last?(damage?min(screen*.165,155):52):9);
+        const launch=k==="rising",sail=k==="glide";
+        const force=launch?74+e.tier*8:sail?105+e.tier*15:155;
+        B.x+=d*shove*(last?(damage?min(screen*.165,force):52):9);
         if(last&&damage){
           const q=sat(off/.52);
-          B.y=-4*q*(1-q)*(e.super?74:41);
+          B.y=-4*q*(1-q)*(launch?52+e.tier*5:sail?14+e.tier*4:e.super?74:41);
           B.stagger=max(B.stagger,sin(q*PI));
-          B.angle=-.57*sin(q*PI);B.duck=pulse(off,.43,.53,.56,.72);
+          B.angle=-(launch?.87:sail?.41:.57)*sin(q*PI);B.duck=pulse(off,.43,.53,.56,.72);
         }
       }
       if(hits<e.seq.length && u>=e.seq[hits].at){
@@ -3748,7 +3962,15 @@ function createDuelScene(){
       g.save();g.translate(a.x,a.y);g.scale(a.dir,1);
       if(a.angle){g.translate(p.hip.x,p.hip.y);g.rotate(a.angle);g.translate(-p.hip.x,-p.hip.y);}
       if(a.charge>0) glow(g,p.hip.x,-116,115,col,.63*a.charge);
-      if(a.ext>.15 && !slow){
+      if(!slow&&a.slip>.04){
+        // The evasion leaves a short echo in the vacated space.
+        g.save();g.translate(a.slip*36,-a.slip*17);g.globalAlpha=.31*a.slip;
+        drawFighter(g,a.id,p,t,a.dir<0&&a.id===ROSTER[info.player].id);
+        g.restore();
+      }
+      if(!slow&&a.ext>.09&&(a.attack==="rising"||a.attack==="glide"||a.attack==="riposte")){
+        techniqueTrail(g,a,col);
+      }else if(a.ext>.15 && !slow){
         const leg=moves[a.attack][2],limb=leg?p.front.toe:(a.attack==="jab"?p.back.hand:p.front.hand);
         g.save();g.globalCompositeOperation="lighter";g.globalAlpha=a.ext*.75;
         let trail=g.createLinearGradient(-56,0,limb.x,0);trail.addColorStop(0,col+"00");trail.addColorStop(1,col);
@@ -3776,6 +3998,7 @@ function createDuelScene(){
         o.t+=dt; const f=sat(1-o.t/.29);
         g.globalAlpha=f;g.strokeStyle=o.color;g.lineWidth=4*f;g.beginPath();g.arc(o.x,o.y,(o.big?92:60)*(1-f*f),0,tau);g.stroke();
         glow(g,o.x,o.y,(o.big?84:52)*f,o.color,.88);
+        impactMark(g,o,info.mode,f);
       }
       g.restore();sparks=sparks.filter(p=>p.t<p.l);traces=traces.filter(o=>o.t<.29);
     }else{sparks=[];traces=[]}
@@ -3818,7 +4041,7 @@ function createRaceScene() {
   function noise(n){const x=sin(n*14.241+4.1)*6831.67;return x-Math.floor(x)}
   let g, W, H=360, cx, horizon, bend, p, stage, atlas, cacheKey, roadX, boost=0, skid=0;
   let age=0, event=null, time=0, drive=14, smoothedLead=-.22, ending=-1;
-  let reduced=false, speed=24, tier=1, oldLead=-.22;
+  let reduced=false, speed=24, tier=1, oldLead=-.22, driftDir=1;
   function ramp(x,y,u,v,...cols) {
     const gr=g.createLinearGradient(x,y,u,v);
     cols.forEach((col,i)=>gr.addColorStop(i/(cols.length-1),col));
@@ -4104,7 +4327,12 @@ function createRaceScene() {
 
   // The chassis, wheels, vents and wing share a perspective transform. The body
   // rolls in the bends, and wheel spin is tied to distance instead of frame rate.
-  function car(x,y,scale,yaw,livery,power,brake,isHero){
+  function projectedEdge(yaw,z,wide){
+    const q=Math.max(0,yaw),s=sin(q),c=cos(q);
+    const edge=(x,d)=>(x*c+d*s)*8/(8+d*c-x*s);
+    return z*(wide?97.1:92)*Math.max(1.19,edge(1,3.53),edge(1.18,2.29));
+  }
+  function car(x,y,scale,yaw,livery,power,brake,isHero,lift=0){
     const [edge,light,base,dark,shade,jet]=paint[livery], body="#0c0b22", carbon="#111327";
     const c=cos(yaw),s=sin(yaw),roll=-yaw*.045;
     const low=livery===1, wide=livery===0, high=livery===2, stripes=livery===3;
@@ -4159,10 +4387,14 @@ function createRaceScene() {
       const grad=ramp(0,-1.7,0,-.35,"#bdffff00",low?"#7af1ff44":"#e1f4ff2a","#e9faff36");
       shape(grad,origin-.26,-.38,origin+.26,-.38,origin+.62+s*2,-1.76,origin-.6+s*2,-1.76);
     }
+    // Keep the contact shadow on the road when the launch suspension unloads.
+    g.save();
+    if(lift){g.translate(0,lift/(scale*(low?.91:1)));g.globalAlpha=1-lift/67}
     glow(0,.09,1.69,.3,(power>.1?jet:dark)+"65");
     ell("#050517a8",.08*s,-.036,1.25,.167);
     ell("#020413",.15*s,-.08,1.08,.151);
     glow(0,.04,.86,.123,jet+"a0");
+    g.restore();
     const far=s>0?1:-1;
     for(let j of [far,-far]){
       wheel(j,2.75);wheel(j,.24);
@@ -4294,6 +4526,140 @@ function createRaceScene() {
     }
     g.globalAlpha=1;
   }
+  function arc(c,l,x,y,w,h,start=0,end=tau){
+    g.strokeStyle=c;g.lineWidth=l;g.beginPath();g.ellipse(x,y,w,h,0,start,end);g.stroke();
+  }
+  // Skill effects are drawn around the projected wheel positions, before the cars.
+  function wake(style,strength,x,y,z,rx,ry,rz,dir,lift){
+    if(strength<.01)return;
+    g.save();g.globalAlpha=strength;g.lineCap="round";
+    if(style===0){
+      // Staggered, receding chevrons and a pair of blue acceleration rails.
+      for(let side of [-1,1]){
+        const u=side*z;
+        const color=ramp(x,184,x,365,"#46ffff00","#18cdff82","#41dbff");
+        shape(color,x+u*94,y-80*z,x+u*100,y-80*z,x+u*184,370,x+u*148,370);
+        for(let j=0;j<4;j++){
+          const t=(age*1.8+j*.25)%1,xx=x+(116+52*t)*u,yy=y-87*z+t*146;
+          line("#96ffff",5*z,xx-u*15,yy+6,xx,yy-4,xx+u*19,yy+6);
+          line("#ffffff",1.6*z,xx-u*15,yy+6,xx,yy-4,xx+u*19,yy+6);
+        }
+      }
+    }else if(style===1){
+      for(let side of [-1,1]){
+        const tx=x+side*69*z;
+        g.beginPath();g.moveTo(tx,y-5);
+        g.quadraticCurveTo(tx-58*dir,y+25,tx-170*dir+side*30,y+89);
+        g.strokeStyle="#100e20";g.lineWidth=20*z;g.stroke();
+        g.strokeStyle="#ff7735";g.lineWidth=7*z;g.stroke();
+        g.strokeStyle="#ffe9a1";g.lineWidth=2*z;g.stroke();
+        glow(tx,y,65,21,"#ff722ed7");
+        for(let j=0;j<13+tier;j++){
+          const t=(time*3.4+noise(j+side*6))%1,dx=-dir*(70+noise(j*4)*108);
+          const xx=tx+t*dx,yy=y+(noise(j)*68-24)*t+43*t*t;
+          line(j%3?"#ffae40":"#ffffbc",2.4*(1-t),xx,yy,xx+dx*.18,yy+5*t);
+        }
+      }
+    }else if(style===2){
+      // Pull two smooth streams from the rival's wheels through the passing lane.
+      for(let side of [-1,1]){
+        const sx=rx+side*53*rz,sy=ry-4*rz,ex=x-160+56*side,mid=mix(y,ry,.5)+17+side*19;
+        g.beginPath();g.moveTo(sx,sy);
+        g.bezierCurveTo(sx-47,mid+22,x+20,mid-11,ex,382);
+        g.strokeStyle="#50ff9939";g.lineWidth=25;g.stroke();
+        g.strokeStyle="#30f694c3";g.lineWidth=10;g.stroke();
+        g.setLineDash([52,21]);g.lineDashOffset=-age*540;
+        g.strokeStyle="#dcffdf";g.lineWidth=3;g.stroke();g.setLineDash([]);
+      }
+      for(let i=0;i<5;i++){
+        const t=(age*1.9+i/5)%1;
+        const xx=mix(rx-59*rz,x+79*z,t),yy=mix(ry,y,t)-44;
+        line("#20e183",9,xx+10,yy-13,xx-3,yy,xx+10,yy+13);
+        line("#e8fff1",3,xx+10,yy-13,xx-3,yy,xx+10,yy+13);
+      }
+    }else if(style===4){
+      const port=y-lift;
+      glow(x,y-3,180,52,"#ff782eda");
+      for(let j=0;j<3;j++){
+        const t=(age*1.9+j/3)%1;
+        arc("#ff952d",8*(1-t),x,y,55+t*159,12+t*38);
+        arc("#fffac2",2*(1-t),x,y,55+t*159,12+t*38);
+      }
+      for(let side of [-1,1]){
+        const tx=x+side*54*z;
+        for(let j=0;j<7;j++){
+          const fx=tx+side*(j-3)*5,len=(.7+noise(j+Math.floor(time*20))*.4)*100;
+          const flame=ramp(fx,port,fx,port+len,"#fffde2","#ffc53c","#ff540000");
+          shape(flame,fx-9,port-6,fx+10,port-6,fx+side*66,port+len);
+        }
+      }
+    }else if(style===5){
+      for(let i=0;i<3;i++){
+        const t=(age*1.65+i/3)%1;
+        const waveX=mix(x,rx,t),waveY=mix(y,ry,t);
+        arc("#c154ff9e",10,waveX,waveY,106,31);
+        arc("#ffd2ff",2,waveX,waveY,106,31);
+      }
+    }
+    g.restore();
+  }
+  function shield(x,y,z,broken){
+    const shatter=broken?smooth((age-.16)/.53):0;
+    if(shatter===1)return;
+    const strength=smooth(age/.11)*(1-smooth((age-.60)/.38));
+    const tint=broken?"#ff9870":"#48ffe2";
+    g.save();g.translate(x,y-z*53);
+    const size=z*(.87+.13*smooth(age/.17));
+    g.scale(size,size);g.globalAlpha=strength*(1-shatter);
+    if(shatter<.1){
+      g.save();g.scale(1,.68);
+      const bubble=g.createRadialGradient(0,0,12,0,0,148);
+      bubble.addColorStop(0,tint+"00");bubble.addColorStop(.7,tint+"12");bubble.addColorStop(1,tint+"a1");
+      ell(bubble,0,0,148,148);g.restore();
+      arc(tint,5,0,0,148,100);arc("#ecffff",2,0,0,146,98);
+      for(let j=0;j<3;j++)arc("#e7fff5",6,0,0,155,105,time*4+j*tau/3,time*4+j*tau/3+.47);
+    }
+    // Hexagonal rim segments shear apart into individual pieces on a missed answer.
+    for(let i=0;i<18;i++){
+      const a=i*tau/18,dx=cos(a),dy=sin(a),fall=shatter*(70+noise(i)*140);
+      g.save();g.translate((124+fall)*dx,(78+fall*.78)*dy+shatter**2*83);
+      g.rotate(a+shatter*noise(i)*6);g.scale(1-shatter*.57,1-shatter*.65);
+      g.globalAlpha*=.64+.3*cos(a*3-time*7);
+      g.beginPath();
+      for(let j=0;j<6;j++)g.lineTo(19*cos(j*pi/3),18*sin(j*pi/3));
+      g.closePath();g.fillStyle=tint+"73";g.fill();
+      g.strokeStyle="#e5fff8";g.lineWidth=2;g.stroke();g.restore();
+    }
+    g.restore();
+  }
+  function emp(strength,x,y,z,rx,ry,rz){
+    const src=x+z*79,sy=y-40*z,dest=rx-rz*60,dy=ry-rz*54;
+    const travel=smooth(age/.21),tick=Math.floor(time*18);
+    g.save();g.globalAlpha=strength;
+    glow(src,sy,84,52,"#dd6cffda");
+    glow(mix(src,dest,travel),mix(sy,dy,travel),97,63,"#bb54ffeb");
+    for(let i=0;i<3;i++){
+      const wire=[];
+      for(let j=0;j<=12;j++){
+        const t=j/12*travel;
+        wire.push(mix(src,dest,t),mix(sy,dy,t)+sin(t*pi)*((i-1)*40+noise(j+tick+32*i)*44-22));
+      }
+      line("#c447ff95",11,...wire);line(i?"#ffbcff":"#ffffff",3,...wire);
+    }
+    if(age>.2){
+      for(let i=0;i<4;i++){
+        const a=i*pi/2+time*6;
+        arc("#e8abff",4,rx,dy,131*rz,89*rz,a,a+.86);
+        const bolt=[];
+        for(let j=0;j<8;j++){
+          const v=a+.8+j*.13,r=106+noise(i*8+j+tick)*38;
+          bolt.push(rx+cos(v)*r*rz,dy+sin(v)*r*.69*rz);
+        }
+        line("#b932ffc7",9,...bolt);line("#ffefff",2.5,...bolt);
+      }
+    }
+    g.restore();
+  }
   function stripes(z){
     for(let j=0;j<4;j++){
       for(let k=0;k<22;k++){
@@ -4340,12 +4706,27 @@ function createRaceScene() {
     const envelope=event?(reduced?0:smooth(age/.1)*(1-smooth((age-(superBoost?.9:.48))/(superBoost?.72:.56)))):0;
     boost=active?envelope*(superBoost?1.48:.51+tier*.118):0;
     skid=(event&&!active)?envelope:0;
+    const skill=event&&!isLast&&!superBoost&&!reduced&&age<1.04?(event.style??0):-1;
+    const style=active?skill:-1;
+    // A drift sacrifices initial pace for its exit, drafting delays the pass,
+    // and a turbine launch winds up before the suspension rebounds.
+    const draft=style===2?smooth(age/.21)*(1-smooth((age-.28)/.3)):0;
+    const drift=style===1?smooth(age/.19)*(1-smooth((age-.48)/.42)):0;
+    const launch=style===4?smooth((age-.14)/.13):0;
+    const lift=launch?(30+tier*3)*Math.max(0,sin(pi*clamp((age-.18)/.51))):0;
+    const zap=style===5?envelope*smooth((age-.15)/.11):0;
+    if(style===0)boost*=1.2;
+    if(style===1)boost*=1.64-1.19*drift;
+    if(style===2)boost*=1.72-1.55*draft;
+    if(style===4)boost*=.17+launch*1.59;
+    if(style===5)boost*=.65;
     if(isLast)ending=reduced?2:age;
     if(!reduced){
       speed=mix(speed,clamp(18+tier*2.4+boost*(superBoost?33:18)-skid*12,7,77),clamp(d*7));
       drive+=speed*d;
     }
     let phase=drive*.017+stage*.91,curve=(sin(phase)*.72+cos(phase*1.93)*.28);
+    curve=mix(curve,.95*driftDir,drift*.62);
     bend=curve*Math.min(W*.32,298);
     cx=W*.5+24*Math.cos(phase*.67)+sin(time*26)*(boost+skid*3);
     horizon=164+sin(phase*1.43)*3+boost*5;
@@ -4358,15 +4739,34 @@ function createRaceScene() {
       let swing=.48*sin(time*1.1+stage);
       let diff=info.target?(info.correct-info.answered*info.target/info.total)/Math.max(info.target*.33,1):0;
       let chase=mix(lead,clamp(swing+diff*.32,-.78,.78),smooth((age-1.26)/2.7));
-      smoothedLead=mix(oldLead,chase,reduced?1:smooth(age/(superBoost?.54:.78)));
+      const pass=style===2?smooth((age-.26)/.56):style===4?smooth((age-.16)/.39):smooth(age/(superBoost?.54:.78));
+      smoothedLead=mix(mix(oldLead,-.92,draft),chase,reduced?1:pass);
     } else smoothedLead=-.38+.36*sin(time*1.23);
     let lane=.375+.016*cos(time*.96), a=.862-.114*smoothedLead, b=.862+.114*smoothedLead;
+    if(style===0)a-=envelope*.054;
+    if(style===1)a+=drift*.038;
+    if(style===4)a+=envelope*(.048-launch*.109);
+    if(style===5)b+=zap*.055;
     let ax=X(a,-lane)+skid*sin(age*14)*28+boost*10,bx=X(b,lane)+sin(time*1.6)*13;
+    ax+=drift*(age*108-68)*driftDir;
+    if(style===2){
+      bx+=draft*21;
+      ax=mix(ax,bx-173,draft)-envelope*54*smooth((age-.26)/.27);
+    }
+    bx+=zap*sin(time*39)*10;
     let ay=Y(a),by=Y(b),heel=curve*.16;
     const player=Math.max(0,Math.floor(info.player||0))%4;
     const col=stage%3===2?5:4;
-    const heroYaw=heel+.079+skid*.32*sin(age*9)+boost*curve*.1;
-    const rivalYaw=heel-.089+.041*sin(time*.74);
+    let heroYaw=heel+.079+skid*.32*sin(age*9)+boost*curve*.1;
+    if(style===1)heroYaw=mix(heroYaw,.56*driftDir,drift)-driftDir*.21*envelope*smooth((age-.49)/.16);
+    if(style===2)heroYaw+=draft*.105-.26*envelope*sin(pi*clamp((age-.24)/.42));
+    const rivalYaw=heel-.089+.041*sin(time*.74)+zap*.19*sin(age*15);
+    // Keep both silhouettes inside portrait screens as the yaw and lane gap change.
+    const left=Math.max(projectedEdge(-heroYaw,a,player===0),style===3?156*a*envelope:0)+11;
+    const right=W-projectedEdge(rivalYaw,b,false)-11;
+    const gap=projectedEdge(heroYaw,a,player===0)+projectedEdge(-rivalYaw,b,false)+6;
+    ax=Math.max(left,Math.min(ax,right-gap));
+    bx=Math.min(right,Math.max(ax+gap,bx));
     g.save();g.scale(h/H,h/H);g.lineJoin="round";
     backdrop();road();
     let zLine=ending<0?0:.088/(1.29-ending);
@@ -4375,7 +4775,7 @@ function createRaceScene() {
       if(zLine<.76)gantry(zLine);
     }
     streaks();
-    if(boost>.05){
+    if(boost>.05&&(style<1||style===3)){
       const tint=paint[player][5];
       for(let j of [-1,1]){
         let tx=ax+j*53*a;
@@ -4389,11 +4789,14 @@ function createRaceScene() {
         line("#050614b7",14*a,tx,ay,tx+j*8-skid*58*sin(age*12),366);
       }
     }
+    if(style>=0)wake(style,envelope,ax,ay,a,bx,by,b,driftDir,lift);
     const finishRun=ending>1.22?1-.17*smooth((ending-1.22)/.62):1;
-    function hero(){car(ax,ay,92*a*finishRun,heroYaw,player,boost,skid>.15,true)}
-    function rival(){car(bx,by,92*b*finishRun,rivalYaw,col,skid,false,false)}
+    function hero(){car(ax,ay-lift,92*a*finishRun,heroYaw,player,boost,skid>.15||drift>.48,true,lift)}
+    function rival(){car(bx,by,92*b*finishRun,rivalYaw,col,skid,zap>.1,false)}
     if(ay>by){rival();hero()}else{hero();rival()}
-    smoke(ax,ay,skid);
+    smoke(ax,ay,Math.max(skid,drift*.84));
+    if(skill===3)shield(ax,ay,a,!active);
+    if(style===5)emp(envelope,ax,ay,a,bx,by,b);
     if(ending>=0&&ending<1.29&&zLine>=.76&&zLine<=2.19)gantry(zLine);
     if(ending>1.18)sparks(ending-1.18);
     g.restore();
@@ -4402,6 +4805,7 @@ function createRaceScene() {
     draw,
     hit(e){
       event=e;oldLead=smoothedLead;age=0;ending=-1;
+      driftDir=bend<0?-1:1;
       tier=clamp(e.tier||1,1,4);
     },
     dispose(){
@@ -4427,11 +4831,35 @@ const GARAGE=[
 const TRACKS=["落霞湾","跨海大桥","极光山谷","熔岩公路","竹海山道","海滨赛道","不夜城","冠军环路"];
 const isRace=m=>m==="race"||m==="rush";
 const safeWhole=(v,max=9999999)=>Number.isInteger(v)&&v>=0&&v<=max?v:0;
-const discipline=(index,slot)=>state.skills[index*3+slot]||0;
+const EXTRA_MOVES=[
+  ["雷霆升龙","凌空踢","闪身反打"],["流云升拳","飞鹤踢","回身掌"],["裂地勾拳","坠星踢","铁壁反击"],["星轨升拳","逐月踢","残影反击"]
+];
+const MODE_MOVES={
+  tactical:["突袭拳","破阵踢","火力连击","破甲升拳","空降踢","迂回反打"],
+  moba:["破塔拳","碎盾踢","疾风连斩","震天升拳","越塔飞踢","回闪反击"],
+  race:["直线冲刺","弯道漂移","尾流超车","防护力场","涡轮弹射","脉冲干扰"],
+  rush:["起步爆发","极速甩尾","贴车突围","闪电护盾","弹射加速","电磁脉冲"]
+};
+const MOVEMENT=[
+  "直拳快速突进","踢击拉开距离","多段连续追击","下潜后向上勾击","腾空飞踢","闪过来拳再还击"
+], DRIVING=[
+  "直道全速冲刺","甩尾切入弯道","借尾流超越对手","展开护盾，失误时碎裂","涡轮瞬间爆发","电磁波干扰对手"
+];
+const movesOf=(mode,index)=>MODE_MOVES[mode]||ROSTER[index].moves.concat(EXTRA_MOVES[index]);
+const moveKey=(mode,index,slot)=>["classic","tactical","moba","race","rush"].indexOf(mode)*24+index*6+slot;
+const discipline=(index,slot,mode=playMode())=>state.skills[moveKey(mode,index,slot)]||0;
 const tierOf=n=>1+(n>=2)+(n>=5)+(n>=9);
-function levelName(player,slot){
-  const n=discipline(player,slot),lev=tierOf(n);
-  return ROSTER[player].moves[slot]+" "+["","Ⅰ","Ⅱ","Ⅲ","Ⅳ"][lev];
+function levelName(player,slot,mode=playMode()){
+  const n=discipline(player,slot,mode),lev=tierOf(n);
+  return movesOf(mode,player)[slot]+" "+["","Ⅰ","Ⅱ","Ⅲ","Ⅳ"][lev];
+}
+function techButtons(index,mode,selected,draft,locked){
+  return movesOf(mode,index).map((m,k)=>{
+    const count=discipline(index,k,mode),lv=tierOf(count);
+    const detail=lv===4?"满阶":"再命中 "+([0,2,5,9][lv]-count)+" 次进阶";
+    const hint=(isRace(mode)?DRIVING:MOVEMENT)[k]+" · "+detail;
+    return '<button type="button" '+(draft?'data-try':'data-tech')+'="'+k+'" aria-pressed="'+(selected===k)+'" title="'+hint+'" '+(locked?"disabled":"")+'>'+m+'<small>'+["","Ⅰ","Ⅱ","Ⅲ","Ⅳ"][lv]+'</small></button>';
+  }).join("");
 }
 function stageIndex(game){
   const stages={daily:4,wrong:6,rush:5,advanced:7};
@@ -4493,8 +4921,8 @@ function rosterFor(game){
   $("demo").textContent=race?"试驾氮气":"试放必杀";
   const total=game.queue.length;
   const target=game.mode==="wrong"?total:Math.ceil(total*.6);
-  $("draftRules").textContent=total+" 题 · 目标答对 "+target+" 题";
-  $("draftTip").textContent=race?"答对加速，失误会被反超。每答对 3 题，可点亮氮气并在下一次答对时爆发。":"每题可切换拳法、腿法和连招。每种招式累计命中 2、5、9 次进阶。答对 3 题可发动必杀。";
+  $("draftRules").textContent=total+" 题 · 答对 "+target+" 题达标";
+  $("draftTip").textContent="每题 "+(game.playMode==="rush"?"10 秒，冻结可加 3 秒":"20 秒")+"。点击技能试用，开局后答对即发动。命中 2、5、9 次进阶，攒满 3 格可蓄力"+(race?"氮气。":"必杀。");
   $("selectRow").innerHTML=(race?GARAGE:ROSTER).map((item,i)=>
     '<button type="button" data-pick="'+i+'"><span class="portrait" style="'+
     (race?'filter:hue-rotate('+item.tint+'deg)':'background-position:'+portrait(item.id))+'"></span><b>'+item.name+'</b><small>'+item.style+'</small></button>').join("");
@@ -4511,7 +4939,9 @@ function selectActor(i){
   Array.from($("selectRow").children).forEach((b,index)=>b.setAttribute("aria-pressed",String(i===index)));
   $("draftVS").textContent=race?TRACKS[stageIndex(game)]:actor.name+"   VS   "+BOSSES[stageIndex(game)].name;
   $("signature").textContent=race?actor.name+" · "+actor.style:"必杀 · "+actor.fin;
-  $("progressNote").textContent=race?"左侧为你的赛车":actor.moves.map((_,slot)=>levelName(i,slot)).join("  /  ");
+  game.style=0;
+  $("progressNote").textContent=race?"你驾驶左侧赛车":"点击下方招式试练";
+  $("trySkills").innerHTML=techButtons(i,game.playMode,0,true,false);
   startScene(game,$("exhibition"),false);
 }
 $("swapPlay").onclick=function(){
@@ -4521,6 +4951,16 @@ $("swapPlay").onclick=function(){
 };
 $("selectRow").onclick=function(evt){
   const b=evt.target.closest("[data-pick]"); if(b)selectActor(Number(b.dataset.pick));
+};
+$("trySkills").onclick=e=>{
+  const btn=e.target.closest("[data-try]");
+  if(!btn||!surface||!pendingMatch)return;
+  const game=pendingMatch,style=Number(btn.dataset.try);
+  game.style=style;
+  for(const el of $("trySkills").children)el.setAttribute("aria-pressed",String(el===btn));
+  $("progressNote").textContent=(isRace(game.playMode)?DRIVING:MOVEMENT)[style];
+  surface.dirty=true;
+  surface.scene.hit({actor:draftChoice,style,tier:tierOf(discipline(draftChoice,style,game.playMode)),combo:0,index:0,super:false,right:true,crit:false,last:false,win:true});
 };
 $("demo").onclick=function(){
   if(!surface||!pendingMatch)return;
@@ -4537,7 +4977,7 @@ $("launch").onclick=function(){
   session=pendingMatch;pendingMatch=null;
   const race=isRace(session.playMode);
   if(race)state.car=draftChoice;else state.fighter=draftChoice;
-  session.actor=draftChoice;session.style=0;session.charge=0;session.armed=false;
+  session.actor=draftChoice;session.style=safeWhole(session.style,5);session.charge=0;session.armed=false;
   if(session.mode==="stage"){state.playMode=session.playMode;savedStageRun=null;}
   $("roster").close();
   enterQuiz();
@@ -4555,15 +4995,7 @@ function renderMoves(){
   const root=$("playControls");
   root.classList.toggle("trackControls",race);
   root.style.setProperty("--player",actor.color);
-  if(race){
-    $("skillSet").innerHTML='<b>'+TRACKS[stageIndex(session)]+'</b><span>左侧驾驶 · 答对超车</span>';
-  }else{
-    $("skillSet").innerHTML=actor.moves.map((m,k)=>{
-      const count=discipline(n,k),lv=tierOf(count);
-      const detail=lv===4?"满阶":"再命中 "+([0,2,5,9][lv]-count)+" 次进阶";
-      return '<button data-tech="'+k+'" aria-pressed="'+(session.style===k&&!armed)+'" title="'+detail+'" '+(session.answered?"disabled":"")+'>'+m+'<small>'+["","Ⅰ","Ⅱ","Ⅲ","Ⅳ"][lv]+'</small></button>';
-    }).join("");
-  }
+  $("skillSet").innerHTML=techButtons(n,playMode(),armed?-1:session.style,false,session.answered);
   const ult=$("specialBtn");
   ult.disabled=!!session.answered||q<3;
   ult.setAttribute("aria-pressed",String(armed));
@@ -4630,19 +5062,19 @@ function clearBattleFx(){
   if(surface)surface.dirty=true;
 }
 function prepareHit(right,crit){
-  let s=session, actor=s.actor,style=s.style,race=isRace(playMode()),key=actor*3+style;
+  let s=session, actor=s.actor,style=s.style,race=isRace(playMode()),key=moveKey(playMode(),actor,style);
   const oldTier=tierOf(state.skills[key]),special=s.armed&&s.charge>=3&&right;
   if(right){
-    if(!race)state.skills[key]=Math.min(9999999,state.skills[key]+1);
+    state.skills[key]=Math.min(9999999,state.skills[key]+1);
     s.charge=special?0:Math.min(3,s.charge+1);
     s.armed=false;
   }
-  const tier=race?tierOf(s.correct):tierOf(state.skills[key]);
+  const tier=tierOf(state.skills[key]);
   const last=s.pos===s.queue.length-1;
   const event={right,crit,actor,style,tier,index:s.pos,super:special,combo:state.combo,last,win:s.correct>=battleTarget(),race};
-  let title=race?(right?special?"氮气爆发":"加速超车":"打滑 · 对手超车"):right?(special?ROSTER[actor].fin:levelName(actor,style)):"对手反击";
+  let title=right?(special?(race?"氮气爆发":ROSTER[actor].fin):levelName(actor,style)):(race?(style===3?"护盾破碎":"打滑 · 对手超车"):"对手反击");
   if(last)title=event.win?(race?"率先冲线":"擂台胜利"):(race?"对手先冲线":"对手获胜");
-  if(!race&&right&&tier>oldTier&&!special)title="进阶 · "+title;
+  if(!last&&right&&tier>oldTier&&!special)title="进阶 · "+title;
   event.label=title;
   return event;
 }
@@ -5456,7 +5888,7 @@ function renderQuestion(){
   stopTimer();
   var cur = session.queue[session.pos];
   session.answered = false; session.hintUsed = false;
-  session.qStart = Date.now();
+  session.qStart = Date.now()-(cur.spentMs||0);
   var total = session.queue.length;
   renderComboPill();
   clearBattleFx();
@@ -5497,9 +5929,10 @@ function renderQuestion(){
 $("hintBtn").addEventListener("click", function(){
   if(!session || session.answered || session.hints<=0 || session.hintUsed) return;
   var cur = session.queue[session.pos];
+  if(Date.now()-session.qStart>=questionSeconds()*1000){answer(-1,true);return;}
   session.hints--; session.hintUsed = true;
   if(playMode()==="rush"){
-    session.qStart += 3000;
+    // The extra three seconds are part of the rush deadline, never a negative elapsed time.
     startQTimer(cur);
     $("battleSpeech").textContent = "冻结时间已发动，本题多了 3 秒，稳住再选。";
   }else if(qType(cur.q)==="c"){
@@ -5522,7 +5955,7 @@ function answer(pick, timedOut){
   if(!session || session.answered) return;
   var cur = session.queue[session.pos];
   if(!timedOut && cur.eliminated.indexOf(pick)>=0) return;
-  var limit = playMode()==="rush" ? 10 : (qDiff(cur.q)===3 ? 60 : 45);
+  var limit = questionSeconds();
   var rawSec = (Date.now()-session.qStart)/1000;
   if(!timedOut && rawSec>=limit){ timedOut = true; pick = -1; }
   session.answered = true;
@@ -5688,6 +6121,10 @@ $("quitBtn").addEventListener("click", function(){
     return;
   }
   if(session && session.mode==="stage"){
+    if(!session.answered){
+      session.queue[session.pos].spentMs=stageElapsed(session);
+      session.qStart=0;
+    }
     session.combo = state.combo;
     savedStageRun = session;
     toast("对战进度已保留，回到地图可继续对战");
@@ -5912,8 +6349,8 @@ $("restContinueBtn").addEventListener("click", function(){
 });
 $("restHomeBtn").addEventListener("click", function(){
   $("restModal").classList.add("hidden");
-  restPausedAt = 0;
   $("quitBtn").click();
+  restPausedAt = 0;
 });
 Array.prototype.forEach.call(document.querySelectorAll("[data-select-mode]"), function(b){
   b.addEventListener("click", function(){
@@ -7747,6 +8184,9 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-loadout]"), functi
     toast("出战增益已切换为「"+names[state.loadout]+"」，下一局生效");
   });
 });
+window.addEventListener("pagehide",function(){
+  if(session&&session.mode==="stage"&&!session.answered)saveProgress();
+});
 window.addEventListener("beforeunload", function(){
   if(session && session.mode==="stage" && session.queue.some(function(it){ return it.picked===-1; })){
     session.combo = state.combo;
@@ -7777,6 +8217,24 @@ if(window.IntersectionObserver){
   }, {rootMargin:"80px"});
   Array.prototype.forEach.call(document.querySelectorAll(".player-card"), function(el){ fxObserver.observe(el); });
 }
+$("openScan").onclick=()=>{
+  $("copyResult").textContent="";
+  $("downloadScan").href=$("scanImage").src;
+  $("scanSheet").showModal();
+};
+$("copyPlay").onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText($("scanLink").href);
+    $("copyResult").textContent="已复制，可发给同学";
+  }catch(e){
+    const select=window.getSelection();
+    const range=document.createRange();
+    range.selectNodeContents($("scanLink"));
+    select.removeAllRanges();select.addRange(range);
+    $("copyResult").textContent="长按链接即可分享";
+  }
+};
+
 renderSound();
 renderHome();
 show("home");
