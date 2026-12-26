@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>石榴体育理论竞技场</title>
-<meta name="description" content="1,000 道体育理论练习题，答对自动换题，答错查看解析。可选经典对战、极速赛车、机甲夺点、峡谷推塔和限时突袭，进度保存在本机。">
+<title>石榴体育竞技场 2.0 · 双人对战</title>
+<meta name="application-version" content="2.0.0">
+<meta name="description" content="双人同题对战，四位房间号。1,100 道体育理论练习题，答对自动换题，答错查看解析。可选经典对战、极速赛车、机甲夺点、峡谷推塔和限时突袭，进度保存在本机。">
 <style>
 :root{
  --bg:#0c0c19;--surface:#171729;--surface2:#202038;--ink:#f8f8ff;--navy:#eff0ff;--muted:#a8a9c4;
@@ -1335,10 +1336,371 @@ canvas.still{background:linear-gradient(100deg,#23143166,#0b0b20aa),var(--hero-a
 @media(max-width:359px){#hall .splash h1{font-size:26px}.draftFoot .btn{min-width:98px}}
 @media(max-width:760px){body.battle-mode .wrap{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}}
 
+/* Season 2 — split portrait marquee, shared by the lobby and the room. */
+#hall .welcome .splash,#duoVisual{
+ position:relative;isolation:isolate;overflow:hidden;border:1px solid #5f5488;
+ background:radial-gradient(ellipse 65% 140% at 4% 15%,#47308077,transparent),linear-gradient(120deg,#18112d,#11132b 62%,#102634);
+ box-shadow:0 16px 38px #05051b42,inset 0 1px 0 #ffffff12
+}
+#hall .welcome .splash:before,#duoVisual:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:repeating-linear-gradient(114deg,transparent 0,transparent 22px,#b7a2ff07 23px,transparent 25px),radial-gradient(ellipse at 0 105%,#9a51ff35,transparent 47%)
+}
+#hall .welcome .splash:after{display:none}
+.versus-art{position:absolute;z-index:-1;right:0;top:0;width:64%;height:100%;overflow:hidden;pointer-events:none;isolation:isolate}
+.versus-art i{
+ position:absolute;top:49%;width:68%;height:auto;background-color:#101a2a;background-image:var(--portraits);background-size:300% 300%;background-repeat:no-repeat;
+ filter:saturate(1.13) contrast(1.03)
+}
+.versus-art i:before{content:"";display:block;padding-top:100%}
+.versus-art i:first-child{left:0;background-position:0 0;transform:translateY(-50%) scaleX(-1)}
+.versus-art i:last-child{
+ right:0;transform:translateY(-50%);background-position:100% 50%;
+ -webkit-clip-path:polygon(40% 0,100% 0,100% 100%,12.5% 100%);clip-path:polygon(40% 0,100% 0,100% 100%,12.5% 100%)
+}
+.versus-art i:last-child:after{
+ content:"";position:absolute;top:0;bottom:0;left:26.2%;width:3px;transform:skewX(-15.4deg);
+ background:linear-gradient(0deg,#ff7442,#ffc266,#fff7be 49%,#fff 53%,#ffad36,#f44431);
+ box-shadow:0 0 7px 1px #ffb630,0 0 20px 3px #e03c17ba
+}
+.versus-art:after{
+ content:"";position:absolute;left:0;top:0;right:0;bottom:0;
+ background:linear-gradient(90deg,#241b42 0%,#22183cc7 9%,transparent 33%),linear-gradient(180deg,#11092338,transparent 32%,transparent 65%,#130f2aac);
+ box-shadow:inset 0 0 33px #0d0d2429
+}
+.versus-art b{
+ position:absolute;z-index:2;top:56%;left:49%;transform:translate(-50%,-50%) skew(-13deg) rotate(-8deg);
+ color:#ffed97;font:italic 1000 60px/.93 Arial,sans-serif;letter-spacing:-.085em;
+ text-shadow:0 2px #ffbe3e,0 4px #8f4510,2px 5px 0 #310d16,0 1px 22px #ff6700,0 3px 26px #190723;
+ -webkit-text-stroke:1px #fff4c2
+}
+#hall .welcome .season{color:#9ffbf4;border-color:#7ad9e25e;background:#22415f80}
+#hall .welcome .season span{border-left-color:#affbff54;color:#ebf6ff}
+#hall .welcome .splash h1{font-size:clamp(42px,4.6vw,67px);letter-spacing:.035em}
+#hall .welcome .splash h1 em{color:#ffe395}
+#hall .welcome .splash p{color:#eeebff;font-size:16px;line-height:1.55;text-shadow:0 1px 6px #09081e}
+#openDuo,.duo-go{
+ background:linear-gradient(105deg,#abffea,#56e3ef);color:#041a27;border:1px solid #d0fffc;border-radius:12px;
+ font-weight:850;box-shadow:0 6px 24px #0dcccc25,inset 0 -2px 1px #16838d38
+}
+#hall #startNow{background:linear-gradient(105deg,#42316bef,#211b49f7);border-color:#b9a1f495;box-shadow:0 4px 14px #0b0a2744}
+#modeGrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+#modeGrid .mode-card{height:108px;padding:0 13px}
+#modeGrid .mode-card b{font-size:18px}
+#modeGrid .mode-card small{font-size:13px}
+#modeGrid #rushBtn{grid-column:auto}
+#modeGrid #dailyBtn{background:#242047;border-color:#ffffff25;box-shadow:none}
+#modeGrid #dailyBtn .mode-art{background:var(--mode-art) 0 100% / 200% 200%;width:82%}
+#modeGrid #dailyBtn b{color:#f5e8ff}
+@media(max-width:1140px){
+ #modeGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ #modeGrid .mode-card{height:94px}
+ #modeGrid #dailyBtn .mode-art,#modeGrid #rushBtn .mode-art{width:154px;right:0}
+ #hall .welcome .splash h1{font-size:45px}
+ #hall .welcome .hero-cta{gap:10px}
+ #hall .welcome .hero-cta .btn{min-width:131px;min-height:48px;padding:9px 15px;font-size:16px}
+ #hall .versus-art b{font-size:49px}
+}
+@media(max-width:1020px) and (min-width:901px),(max-width:640px){
+ #hall .welcome .splash h1{font-size:39px}
+ #hall .welcome .splash p{font-size:14px}
+ #hall .versus-art{top:-3%}
+ #hall .versus-art b{font-size:43px}
+}
+@media(max-width:720px){
+ #modeGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #modeGrid .mode-card{height:86px;padding:0 12px}
+ #modeGrid .mode-card b{font-size:16px}
+ #modeGrid #dailyBtn .mode-art,#modeGrid #rushBtn .mode-art{width:77%;max-width:152px}
+}
+@media(max-width:550px){
+ #hall .welcome .splash{padding:17px;min-height:224px;justify-content:space-between}
+ #hall .welcome .splash h1{font-size:clamp(31px,8.6vw,40px);margin:15px 0 8px;letter-spacing:.01em}
+ #hall .welcome .splash p{font-size:13px;max-width:none}
+ #hall .welcome .hero-cta{margin-top:24px;width:100%;gap:10px}
+ #hall .welcome .hero-cta .btn{flex:1;min-width:0;min-height:46px;padding:7px 3px;font-size:15px}
+ #hall .versus-art{width:65%;height:81%;top:0}
+ #hall .versus-art i{top:41%}
+ #hall .versus-art b{font-size:36px;top:54%}
+ #hall .versus-art:after,#duoVisual .versus-art:after{
+  background:linear-gradient(90deg,#251b42,#22183cb8 11%,transparent 30%),linear-gradient(0deg,#15132d 0%,#15132d99 14%,transparent 36%)
+ }
+}
+@media(max-width:370px){
+ #hall .welcome .splash{min-height:204px;padding:14px}
+ #hall .welcome .splash h1{margin:12px 0 5px;font-size:28px}
+ #hall .welcome .splash p{font-size:12px}
+ #hall .versus-art b{font-size:30px}
+ #modeGrid .mode-card{height:77px;padding-left:9px}
+ #modeGrid .mode-card b{font-size:15px}
+ #modeGrid .mode-card small{font-size:12px}
+}
+
+/* Dedicated screen for online play. */
+body.duo-active .hud,body.duo-active main.wrap{display:none!important}
+body.duo-active[data-view]{padding-bottom:env(safe-area-inset-bottom);background:radial-gradient(ellipse 75% 85% at 27% 0,#2f20569c,transparent 80%),#0c0c19}
+#duoView{
+ --a:#88f4e1;--tone:#202038;--tint:#644baa;--ice:#83f7e8;--lav:#c6b5ff;
+ margin:0 auto;width:calc(100% - 40px);max-width:1040px;font-size:16px;padding:env(safe-area-inset-top) 0 28px
+}
+#duoView [hidden]{display:none!important}
+.duo-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:7px;min-height:74px}
+.duo-nav h1{font-size:22px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+#duoNo{padding:3px 9px;border:1px solid #b6a4ed3b;border-radius:7px;background:#282047;color:var(--lav);font-size:14px;letter-spacing:.03em}
+#duoBack{justify-self:start;color:#d3d0e8;padding-right:8px;min-width:42px}
+#duoNetwork{justify-self:end;color:var(--ice);font-weight:700;font-size:14px;text-align:right}
+#duoError{padding:12px 16px;color:#ffc7ce;background:#422031;border:1px solid #813449;border-radius:12px;margin:0 auto 12px;max-width:840px}
+#duoEntry{display:grid;grid-template-columns:minmax(0,1fr) minmax(394px,.94fr);gap:22px;margin:3vh 0 0}
+#duoVisual,.join-panel,#finishHero{border-radius:23px}
+#duoVisual{padding:36px;display:flex;flex-direction:column;justify-content:flex-end}
+#duoVisual .versus-art{width:100%;height:73%}
+#duoVisual .versus-art i{top:43%;width:77%}
+#duoVisual .versus-art i:first-child{left:-6.5%}
+#duoVisual .versus-art i:last-child{right:-6.5%}
+#duoVisual .versus-art:after{background:linear-gradient(0deg,#18122d,#19142ebf 9%,transparent 35%)}
+#duoVisual .versus-art b{font-size:70px;top:49%}
+.duo-caption{position:relative;text-shadow:0 3px 7px #080820}
+.duo-caption small{font:italic 800 14px Arial;letter-spacing:.12em;color:var(--ice)}
+.duo-caption h2{color:#fff;font-weight:900;font-size:46px;transform:skewX(-8deg);line-height:1.3;margin:5px 0 11px}
+.duo-caption p{font-size:16px;color:#e8e3ff}
+.join-panel,#duoResult #finishHero{
+ padding:26px;background:linear-gradient(140deg,#221f3d 0%,#17162b 60%);border:1px solid #413b60;box-shadow:0 12px 36px #07091938
+}
+.duo-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:35px}
+.duo-row h2,.duo-row label{font-size:19px;font-weight:800}
+.duo-row button,#myStyle{font-size:14px;color:var(--ice);font-weight:650}
+.duo-row button{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#6af2dc60}
+#duoCast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 18px}
+#duoCast button{
+ display:block;min-width:0;padding:0 0 8px;overflow:hidden;border:1px solid #514869;border-radius:13px;
+ background:linear-gradient(#282544,#1b1b32);color:#e9e5ff;position:relative
+}
+#duoCast button[aria-pressed=true]{border-color:var(--ice);background:#153335;box-shadow:0 0 0 1px var(--ice),0 2px 22px #00ffd421;color:#b5fff2}
+#duoCast button[aria-pressed=true]:after{position:absolute;content:"✓";right:0;top:0;width:24px;height:23px;line-height:23px;font-size:16px;font-weight:900;border-bottom-left-radius:10px;color:#0b2230;background:var(--ice)}
+#duoCast i,.playerSlot i,.duoSide i{display:block;flex:none;background-image:var(--portraits);background-size:300% 300%;background-position:center;background-repeat:no-repeat}
+#duoCast i{width:100%;padding-top:100%;margin-bottom:6px}
+#duoCast b{font-size:15px}
+#duoForm{border-top:1px solid #39344e;padding-top:7px}
+.code-box{position:relative;margin-top:5px}
+#roomCode{
+ position:absolute;top:0;left:0;width:100%;height:100%;border:0;padding:0;outline:none;z-index:2;cursor:text;
+ background:transparent;color:transparent;caret-color:transparent;font-size:20px;opacity:.001
+}
+#codeDigits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;pointer-events:none}
+#codeDigits span{
+ display:flex;align-items:center;justify-content:center;height:68px;background:#0f0f20;border:1px solid #554b71;border-radius:12px;
+ color:#fff;font:italic 900 36px/1 Arial;letter-spacing:.08em
+}
+#codeDigits span:empty:before{content:"";width:20px;border-top:3px solid #766999;border-radius:2px}
+#roomCode:focus+#codeDigits span{border-color:#81ebd2;background:#101f2b}
+#codeHelp,#waitingPrompt,.duo-rules{font-size:14px;line-height:1.6;color:#ccc8df;margin:12px 0 17px}
+.duo-rules{border-top:1px solid #39344e;margin:19px 0 0;padding-top:15px;color:#b7b3ce}
+.duo-go{width:100%;padding:10px 14px;min-height:52px;font-size:18px}
+.duo-go:disabled{border-color:#484962;background:#2a2a46;color:#ccc9e4;box-shadow:none}
+@media(hover:hover){
+ .duo-go:not(:disabled):hover,#openDuo:hover{filter:brightness(1.12);transform:translateY(-2px)}
+ #duoCast button:hover{border-color:var(--ice);transform:translateY(-3px)}
+}
+#waitingNumber{display:block;font:italic 900 55px/1.3 Arial;letter-spacing:.24em;color:#ffda88;text-align:center;padding-left:.24em;margin:7px 0 14px;text-shadow:0 4px 12px #ed8c2236}
+#waitingPair,#duoTotals{display:grid;grid-template-columns:1fr 56px 1fr;align-items:center;text-align:center}
+#waitingPair>strong,#duoTotals>strong{font:italic 1000 28px Arial;color:#ffdf96;transform:skewX(-8deg);text-shadow:0 2px 8px #ffa10055}
+.playerSlot{min-width:0;display:grid;justify-items:center;gap:7px;color:var(--ice)}
+.playerSlot:last-child{color:#ffc2ab}
+.playerSlot i{width:96px;height:96px;border-radius:17px;box-shadow:0 0 0 2px currentColor;background-color:#252038;margin:5px}
+.playerSlot b{font-size:17px}
+.playerSlot small{font-size:15px;line-height:1.4;color:#ebe9ff}
+#waitingPrompt{font-size:15px;color:#dfd9fb;text-align:center;margin:24px 0 14px}
+
+/* Mirrored scores stay in the upper corners, independent of the fight canvas. */
+#duoGame,#duoView[data-step=question],#duoView[data-step=review]{max-width:840px;margin-left:auto;margin-right:auto}
+#duoArena{
+ position:relative;isolation:isolate;overflow:hidden;height:285px;height:clamp(210px,34vh,295px);border:1px solid #675687;
+ border-radius:19px;background:#14132c;box-shadow:0 6px 22px #03031654
+}
+#duoCanvas{display:block;position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1}
+#duoBoard{display:flex;justify-content:space-between;align-items:flex-start;background:linear-gradient(#0e0c25f5 0,#0e0c25b0 55%,transparent);padding:10px 13px 27px}
+.duoSide{display:flex;align-items:center;gap:10px;color:#fff;text-shadow:0 1px 4px #060612}
+.duoSide.foe{flex-direction:row-reverse;text-align:right}
+.duoSide i{height:56px;width:56px;border:2px solid var(--ice);border-radius:13px;transform:scaleX(-1)}
+.duoSide.foe i{transform:none;border-color:#ffac88}
+.duoSide b{display:block;font-size:15px;text-overflow:ellipsis;white-space:nowrap}
+.duoSide strong{font:italic 1000 25px Arial;color:var(--ice);margin-right:8px}
+.duoSide.foe strong{color:#ffbeaa}
+.duoSide small{color:#e4e1fb;font-size:13px}
+#duoClock{
+ position:absolute;left:50%;top:9px;transform:translateX(-50%);display:grid;place-items:center;
+ width:63px;height:63px;border-radius:50%;background:#16132bf5;border:3px solid #ffe096;color:#ffedae;
+ box-shadow:0 2px 20px #23132c99,inset 0 0 0 3px #61452e;font:900 25px/1 Arial,sans-serif;text-align:center
+}
+#duoClock.warn{color:#ffc3c8;border-color:#ff8094;box-shadow:0 2px 18px #fb3f6966,inset 0 0 0 3px #69192e}
+#duoHit{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);max-width:96%;width:max-content;border:1px solid #faffb943;background:#130e24df;padding:4px 16px;border-radius:9px;text-align:center;line-height:1.35;font-size:15px;font-weight:800;color:#ffe185;text-shadow:0 2px 5px #090919}
+#duoRound{display:flex;align-items:center;gap:15px;min-height:50px;font-size:15px;font-weight:750}
+#duoRound>span{color:#c9c2e6;font-size:14px;font-weight:600}
+#duoTrack{display:flex;gap:5px;flex:1;transform:skewX(-16deg)}
+#duoTrack i{display:block;flex:1;height:7px;border-radius:2px;background:#36324e}
+#duoTrack .hit{background:var(--ice)}
+#duoTrack .miss{background:#ff8898}
+#duoTrack .current{background:#b390ff;box-shadow:0 0 10px #9d64ff94}
+#duoQuestion{padding:21px 23px 15px}
+#duoKind{font-size:14px;font-weight:700;color:var(--lav)}
+#duoStem{font-size:23px;line-height:1.46;margin:10px 0 16px}
+#duoOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#duoOptions button{
+ min-width:0;min-height:66px;background:linear-gradient(110deg,#25253d,#212035);border:1px solid #474563;border-radius:13px;
+ padding:12px 14px;display:flex;gap:11px;align-items:center;justify-content:flex-start;text-align:left;font-size:17px;line-height:1.42;
+ color:#fafaff;box-shadow:0 3px 0 #09091866
+}
+#duoOptions button b{font-weight:700}
+#duoOptions button span{
+ display:grid;place-items:center;font-weight:800;font-size:16px;color:#d5d5ec;background:#37374e;flex:none;
+ width:36px;height:36px;border-radius:10px;border:1px solid #4e4e64
+}
+#duoOptions button.picked{background:#342b58;border-color:#b396ff;color:#eadfff;box-shadow:inset 0 0 0 1px #ab91ff}
+#duoOptions button.picked span{color:#190f29;background:#bd9aff;border-color:transparent}
+#duoOptions button.right{background:#10342e;border-color:#74ebc4;color:#a8fcd9;box-shadow:inset 0 0 0 1px #74ebc487}
+#duoOptions button.right span{color:#0e2521;background:#74ebc4;border-color:transparent}
+#duoOptions button.wrong{background:#431f37;border-color:#ff8297;color:#ffc1cb;box-shadow:inset 0 0 0 1px #ff829777}
+#duoOptions button.wrong span{color:#2e1020;background:#ff96ae;border-color:transparent}
+#duoStatus{font-size:15px;line-height:1.5;min-height:1.5em;color:#bcb6d3;margin-top:15px;text-align:center}
+@media(hover:hover){
+ #duoOptions button:not(:disabled):hover{border-color:var(--ice);background:#282b43;transform:translateY(-2px)}
+}
+#duoReveal{
+ position:fixed;bottom:0;left:0;right:0;z-index:54;margin:auto;max-width:680px;padding:20px 24px;
+ padding-bottom:calc(20px + env(safe-area-inset-bottom));background:linear-gradient(135deg,#282141,#17172b 70%);
+ border:1px solid #665d83;border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -12px 65px #04031396;
+ max-height:50vh;max-height:52dvh;overflow:auto;overscroll-behavior:contain;animation:duoLift .22s ease-out
+}
+@keyframes duoLift{from{opacity:0;transform:translateY(14px)}}
+#duoReveal b{font-size:17px;color:#ffadb9;line-height:1.5}
+#duoReveal p{margin-top:7px;color:#f2f1ff;line-height:1.6;font-size:16px}
+#duoReveal small{display:block;color:var(--ice);margin-top:11px;font-size:14px;font-weight:750}
+#duoResult{max-width:680px;margin:auto}
+#duoResult #finishHero{position:relative;text-align:center;background:radial-gradient(ellipse 65% 80% at 50% -5%,#54379180,transparent),linear-gradient(120deg,#1e243e,#19152c)}
+#finishHero h2{color:#ffe292;font-size:38px;line-height:1.36;transform:skew(-8deg);margin-bottom:15px;text-shadow:0 3px 0 #673a28,0 4px 17px #ffac4638}
+#duoTotals .playerSlot small{font-size:18px;font-weight:750}
+#finishHero p{font-size:15px;color:#d9d3ef;margin-top:18px}
+.duo-end-actions{display:flex;gap:12px;align-items:stretch;margin:15px 0}
+.duo-end-actions button{flex:1;min-width:0;margin:0!important;font-size:16px;padding:10px 7px}
+#duoReview h3{font-size:20px;margin:25px 0 13px}
+#duoReview details{border:1px solid #38344f;background:#19192e;border-radius:14px;margin-bottom:10px;padding:0 16px}
+#duoReview summary{font-size:16px;font-weight:650;line-height:1.5;padding:16px 0;cursor:pointer}
+#duoReview summary::marker{color:var(--lav)}
+#duoReview details p{font-size:15px;color:var(--ice);margin-bottom:10px}
+#duoReview details p:last-child{color:#dedaf2;margin-bottom:16px;line-height:1.7}
+#leaveRoom{padding:23px;width:94%;max-width:410px}
+#leaveRoom h2{font-size:20px}
+#leaveRoom p{margin:10px 0 20px;font-size:16px;color:#d9d5eb}
+#leaveRoom .duo-end-actions{margin-bottom:0}
+@media(max-width:840px){
+ #duoView{width:calc(100% - 30px)}
+ #duoEntry{display:block;max-width:556px;margin:0 auto}
+ #duoVisual{padding:23px 20px;min-height:168px;border-radius:19px;justify-content:center;margin-bottom:14px}
+ #duoVisual .versus-art{height:100%;width:62%}
+ #duoVisual .versus-art:after{background:linear-gradient(90deg,#251b42,#22183cb8 11%,transparent 32%),linear-gradient(0deg,#0f0c28b0,transparent 34%)}
+ #duoVisual .versus-art i{top:53%;width:68%}
+ #duoVisual .versus-art i:first-child{left:0}
+ #duoVisual .versus-art i:last-child{right:0}
+ #duoVisual .versus-art b{font-size:40px;top:55%}
+ .duo-caption h2{font-size:34px}
+ .duo-caption small{font-size:11px;letter-spacing:.06em}
+ .duo-caption p{font-size:14px}
+ .duo-nav{min-height:62px}
+ .duo-nav h1{font-size:20px}
+ .join-panel{padding:20px;border-radius:18px}
+}
+@media(max-width:670px){
+ #duoView{width:calc(100% - 24px)}
+ .duo-nav{min-height:54px;gap:4px}
+ .duo-nav h1{font-size:18px;gap:6px}
+ #duoNo{font-size:12px;padding:2px 6px}
+ #duoBack{gap:3px;font-size:14px}
+ #duoNetwork{font-size:13px}
+ #duoArena{height:53vw;min-height:166px;max-height:250px;border-radius:14px}
+ #duoBoard{padding:8px 9px 20px}
+ .duoSide{gap:7px}
+ .duoSide b{font-size:13px}
+ .duoSide i{height:40px;width:40px;border-radius:10px}
+ .duoSide strong{font-size:18px;margin-right:5px}
+ .duoSide small{font-size:11px}
+ #duoClock{width:48px;height:48px;font-size:19px;top:7px;border-width:2px}
+ #duoHit{font-size:13px;padding:3px 10px;bottom:4px}
+ #duoRound{min-height:43px;gap:10px;font-size:14px}
+ #duoTrack{gap:3px}
+ #duoTrack i{height:6px}
+ #duoRound>span{font-size:13px}
+ #duoQuestion{padding:15px 14px 12px;border-radius:17px}
+ #duoKind{font-size:13px}
+ #duoStem{font-size:19px;margin:9px 0 14px;line-height:1.45}
+ #duoOptions{grid-template-columns:1fr;gap:10px}
+ #duoOptions.binary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #duoOptions button{min-height:57px;font-size:16px;padding:9px 11px;gap:10px;border-radius:12px}
+ #duoOptions button span{width:32px;height:32px;font-size:15px;border-radius:8px}
+ #duoStatus{font-size:14px;margin-top:14px}
+ #duoReveal{padding:17px 18px calc(16px + env(safe-area-inset-bottom))}
+ #duoResult #finishHero{padding:19px 12px}
+ #duoTotals .playerSlot small{font-size:15px}
+ #duoTotals .playerSlot b{font-size:15px}
+ #finishHero h2{font-size:31px}
+}
+@media(max-width:490px){
+ .join-panel{padding:16px}
+ #duoVisual{padding:15px 13px;min-height:134px;margin-bottom:12px;border-radius:16px}
+ #duoVisual .versus-art{width:64%}
+ #duoVisual .versus-art b{font-size:32px}
+ .duo-caption h2{font-size:28px;margin:5px 0 7px}
+ .duo-caption p{font-size:12px}
+ .duo-caption small{font-size:10px}
+ .duo-row h2,.duo-row label{font-size:17px}
+ #duoCast{margin:7px 0 12px;gap:7px}
+ #duoCast button{border-radius:10px;padding-bottom:5px}
+ #duoCast i{margin-bottom:3px}
+ #duoCast b{font-size:14px}
+ #duoForm{padding-top:2px}
+ #codeDigits{gap:8px}
+ .code-box{margin-top:2px}
+ #codeDigits span{height:58px;font-size:32px}
+ #codeHelp,#waitingPrompt{margin:11px 0 14px}
+ .duo-rules{margin:14px 0 0;padding-top:11px}
+ .duo-go{min-height:48px}
+ #waitingPair,#duoTotals{grid-template-columns:1fr 42px 1fr}
+ .playerSlot i{width:79px;height:79px}
+ .playerSlot b{font-size:15px}
+ .playerSlot small{font-size:14px}
+ #waitingNumber{font-size:45px}
+}
+@media(max-width:370px),(max-height:690px) and (max-width:670px){
+ .duo-nav{min-height:48px}
+ .duo-nav h1{font-size:16px}
+ #duoBack span{display:none}
+ #duoBack{justify-content:flex-start}
+ #duoVisual{min-height:103px;margin-bottom:8px;padding:10px 12px}
+ .duo-caption h2{font-size:24px}
+ .duo-caption p{font-size:11px}
+ .join-panel{padding:12px}
+ #codeDigits span{height:50px;font-size:27px}
+ #duoCast{margin:5px 0 9px}
+ #duoCast i{margin-bottom:0}
+ #codeHelp,.duo-rules{font-size:13px}
+ #duoArena{height:24vh;min-height:136px}
+ #duoBoard{padding:5px 6px 14px}
+ .duoSide i{width:33px;height:33px}
+ .duoSide b{font-size:12px}
+ .duoSide strong{font-size:16px}
+ #duoClock{width:39px;height:39px;top:5px;font-size:16px}
+ #duoRound{min-height:36px}
+ #duoQuestion{padding:10px}
+ #duoStem{font-size:17px;margin:7px 0 10px}
+ #duoOptions{gap:8px}
+ #duoOptions button{font-size:15px;gap:8px;padding:7px 8px;min-height:48px}
+ #duoOptions button span{height:28px;width:28px;font-size:14px}
+ #duoStatus{margin-top:10px;font-size:13px}
+}
+
 </style>
 </head>
 <body class="booting">
-<div id="gameBoot" role="status"><div><b>SHILIU ARENA</b><h2>石榴体育竞技场</h2><div class="sweep"></div>
+<div id="gameBoot" role="status"><div><b>SHILIU ARENA　2.0</b><h2>石榴体育竞技场</h2><div class="sweep"></div>
 <p id="bootTip">正在载入体育题库…</p>
 <noscript>需要浏览器启用 JavaScript 才能答题。</noscript>
 <a href="" id="reloadGame" hidden>重新加载</a></div></div>
@@ -1358,7 +1720,7 @@ setTimeout(function(){
     <path fill="url(#logoG)" d="M7 3 18 8 24 0 30 8 42 3 38 13Q49 21 45 33T24 49Q6 44 3 32T10 13Z"/>
     <path fill="#201543" d="M12 15 39 15 35 22 26 22 31 19H21L15 26 28 25 13 41 17 31H8Z"/>
     <path fill="#fff" d="M12 13H39L32 20H21L19 22H34L14 40 21 28H7L16 18Z"/></svg>
-   <span>石榴体育<small>SHILIU ARENA</small></span>
+   <span>石榴体育<small>SHILIU ARENA 2.0</small></span>
   </button>
   <nav class="mainnav" aria-label="主导航">
    <button data-go="hall" aria-current="page"><i data-icon="game"></i>竞技大厅</button>
@@ -1381,12 +1743,13 @@ setTimeout(function(){
   <div id="hall">
    <div class="welcome">
     <section class="splash">
-     <div class="season"><i data-icon="trophy"></i>冠军赛季<span>SEASON 01</span></div>
-     <h1>体育理论<em>竞技场</em></h1>
-     <p>选择角色，进阶连招。<span>挑战八大擂主！</span></p>
+     <div class="versus-art" aria-hidden="true"><i></i><b>VS</b><i></i></div>
+     <div class="season"><i data-icon="trophy"></i>好友擂台<span>V2.0</span></div>
+     <h1>双人<em>对战</em></h1>
+     <p>同题竞速 · 10 题决胜</p>
      <div class="hero-cta">
-      <button id="startNow" class="btn"><i data-icon="play"></i><span id="startLabel">开始闯关</span></button>
-      <button id="dailyBtn" class="btn ghost"><i data-icon="calendar"></i><span id="dailyLabel">每日挑战</span></button>
+      <button id="openDuo" class="btn">进入房间</button>
+      <button id="startNow" class="btn ghost"><i data-icon="play"></i><span id="startLabel">单人闯关</span></button>
      </div>
     </section>
     <aside class="player-card">
@@ -1426,6 +1789,9 @@ setTimeout(function(){
     </button>
     <button data-select-mode="race" data-mode-card="race" id="raceMode" class="mode-card">
      <span class="mode-art"></span><span><b>极速赛车</b><small>弯道超车</small></span><i data-icon="check"></i>
+    </button>
+    <button id="dailyBtn" class="mode-card">
+     <span class="mode-art"></span><span><b id="dailyLabel">每日挑战</b><small>每日 10 题</small></span>
     </button>
    </div>
    <div class="section-head" id="map">
@@ -1471,11 +1837,11 @@ setTimeout(function(){
  </section>
 <dialog id="scanSheet" class="sheet" aria-labelledby="scanHeading">
   <div class="draftTitle"><h2 id="scanHeading">扫码游玩</h2><form method="dialog"><button class="icon-btn" aria-label="关闭二维码">×</button></form></div>
-  <p>用手机扫一扫，打开石榴体育竞技场。</p>
-  <img id="scanImage" alt="石榴体育竞技场在线入口二维码" width="1632" height="1632" src="data:image/png;base64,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">
+  <p>扫码进入石榴体育竞技场 2.0，两人点击「进入房间」后输入相同房间号。</p>
+  <img id="scanImage" alt="石榴体育竞技场在线入口二维码" width="1632" height="1632" src="data:image/png;base64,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">
   <p>同一张码可以一直用。游戏更新后重新扫码，即可进入新版。学习进度保存在各自的浏览器里。</p>
   <div class="shareWays">
-    <a class="btn" id="downloadScan" download="石榴体育竞技场-扫码游玩.png">保存二维码</a>
+    <a class="btn" id="downloadScan" download="石榴体育竞技场-2.0-扫码游玩.png">保存二维码</a>
     <button class="btn ghost" id="copyPlay" type="button">复制链接</button>
   </div>
   <a href="https://boy147258.github.io/shiliu-arena/play/" id="scanLink">boy147258.github.io/shiliu-arena/play/</a>
@@ -1484,7 +1850,10 @@ setTimeout(function(){
 
  <dialog id="ruleSheet" class="sheet">
   <h2>竞赛规则</h2>
-  <p>选择一种对战模式，进入已解锁的关卡。每关随机抽取 30 题，每题限时 20 秒，超时按答错记录。答对自动进入下一题，答错或超时可阅读解析，点「下一回合」继续。</p>
+  <h3>双人对战</h3>
+  <p>两人各选一名角色，输入相同的四位房间号，点击准备。每局 10 题，每题 20 秒，双方答完或时间到后公布结果并自动换题。答对得 100 分，按剩余时间每 2 秒加 1 分，不足 2 秒按 2 秒算。总分相同则平局。中途退出判负。</p>
+  <h3>单人闯关</h3>
+  <p>选择一种对战模式，进入已解锁的关卡。判断题左侧为正确，右侧为错误。每关优先从近期没做过的题里抽取 30 题，每题限时 20 秒，超时按答错记录。答对自动进入下一题，答错或超时可阅读解析，点「下一回合」继续。</p>
   <dl><dt>经典对战</dt><dd>选择角色，每题可切换招式。每名角色的六种招式各自累计命中 2、5、9 次后进阶。每答对 3 题即可蓄力，下一次答对释放必杀。</dd>
   <dt>极速赛车</dt><dd>冲刺、漂移、尾流、防护、弹射和干扰各有四阶。你驾驶左侧赛车，失误会被反超。积满 3 格可开启氮气，下一次答对时释放。技能不改变判分。</dd>
   <dt>战术行动</dt><dd>选择机甲队长，使用光束扫射、飞翼支援等六种战术。答对 5、10、16 题依次占领 A、B、C 点，18 题拿下据点。</dd>
@@ -1774,6 +2143,64 @@ setTimeout(function(){
   </section>
 
 </main>
+<section id="duoView" class="hidden" aria-label="双人对战">
+ <div class="duo-nav">
+  <button id="duoBack" type="button" aria-label="退出双人对战"><i data-icon="back"></i><span>返回</span></button>
+  <h1>双人对战 <small id="duoNo">V2.0</small></h1>
+  <span id="duoNetwork">1 V 1</span>
+ </div>
+ <div id="duoError" role="status" hidden></div>
+ <div id="duoEntry">
+  <div id="duoVisual">
+   <div class="versus-art"><i></i><b>VS</b><i></i></div>
+   <div class="duo-caption"><small>SHILIU ARENA  /  2.0</small><h2>好友擂台</h2><p>10 道同题　·　每题 20 秒</p></div>
+  </div>
+  <div class="join-panel">
+   <div id="duoSetup">
+    <div class="duo-row"><h2>选择出战角色</h2><span id="myStyle"></span></div>
+    <div id="duoCast"></div>
+    <form id="duoForm">
+     <div class="duo-row"><label for="roomCode">四位房间号</label><button type="button" id="randomRoom">随机生成</button></div>
+     <div class="code-box">
+      <input id="roomCode" name="roomCode" inputmode="numeric" autocomplete="off" pattern="[0-9]{4}" maxlength="4" enterkeyhint="go" aria-describedby="codeHelp" required>
+      <div aria-hidden="true" id="codeDigits"><span></span><span></span><span></span><span></span></div>
+     </div>
+     <p id="codeHelp">两台手机输入相同的四位数字。先到的玩家创建房间，后到的自动加入。</p>
+     <button class="duo-go" id="joinRoom" type="submit">进入房间</button>
+    </form>
+   </div>
+   <div id="duoWaiting" hidden>
+    <div class="duo-row"><h2>房间号</h2><button id="copyRoom" type="button">复制房间号</button></div>
+    <b id="waitingNumber"></b>
+    <div id="waitingPair"></div>
+    <p id="waitingPrompt" aria-live="polite"></p>
+    <button id="duoReady" class="duo-go">准备对战</button>
+   </div>
+   <p class="duo-rules">答对得 100 分，速度奖励最多 10 分。双方都作答或倒计时结束后公布结果，总分高者获胜。</p>
+  </div>
+ </div>
+ <div id="duoGame" hidden>
+  <div id="duoArena">
+   <canvas id="duoCanvas" aria-label="两名选手的对战动画"></canvas>
+   <div id="duoBoard"></div>
+   <div id="duoClock"></div>
+   <div id="duoHit" hidden></div>
+  </div>
+  <div id="duoRound"><b></b><div id="duoTrack"></div><span></span></div>
+  <article id="duoQuestion" class="qcard">
+   <div id="duoKind"></div><h2 id="duoStem"></h2><div id="duoOptions"></div>
+   <div id="duoStatus" aria-live="polite"></div>
+  </article>
+  <div id="duoReveal" hidden role="status"><b></b><p></p><small></small></div>
+ </div>
+ <div id="duoResult" hidden>
+  <div id="finishHero"><h2></h2><div id="duoTotals"></div><p></p></div>
+  <div class="duo-end-actions"><button class="btn ghost" id="endDuo">返回大厅</button><button id="duoAgain" class="duo-go">再来一局</button></div>
+  <div id="duoReview"></div>
+ </div>
+ <dialog class="sheet" id="leaveRoom" aria-labelledby="exitPrompt"><h2 id="exitPrompt">退出本局对战？</h2><p>中途离开会结束本局，对手将获胜。</p><div class="duo-end-actions"><button class="btn ghost" id="confirmExit">退出对战</button><button class="duo-go" id="cancelExit">继续答题</button></div></dialog>
+</section>
+
 <canvas id="fx"></canvas>
 <div id="toast" role="status"></div>
 <div id="resetModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
@@ -2482,16 +2909,111 @@ exp8-65", 1564]], ["j", 2, "排球轮到后排后，队员就不能再拦网和�
 "运动恢复通识：恢复的必要性。", ["睡眠与恢复", "exp6-44", 1413]], ["j", 2, "心理压力大、睡不好，也会影响运动表现。", 1, "压力大、睡不好会让注意力下降，运动时动作容易失误，要学会放松。", "心理健康通识：压力、睡眠与运动表现。", ["睡眠与恢复", "exp6-45", 1414]], ["j", 2, "深睡时生长激素分泌较多，有助于生长发育。", 1, "深睡时生长激素分泌较多，能帮助长高和修复肌肉，所以要睡得深。", "运动科学通识：深睡与生长激素。", ["睡眠与恢复", "exp6-46", 1415]], ["j", 2, "运动后大量喝冰水能加快恢复。", 0, "大量喝冰水不能加快恢复，还可能刺激肠胃，少量多次喝温水更好。", "运动营养通识：运动后补水的误区。", ["睡眠与恢复", "exp6-47", 1416]], ["j", 3, "疲劳时坚持高强度训练是意志坚强的表现，值得提倡。", 0, "疲劳时硬撑高强度训练容易受伤，真正的坚强是懂得减量休息、科学恢复。", "运动安全通识：疲劳时硬撑的危害。", ["睡眠与恢复", "exp6-48", 1417]], ["j", 3, "睡眠不足会让情绪变差、容易急躁。", 1, "睡不够情绪容易变差，运动时更急躁，学会保证睡眠就是管理情绪。", "心理健康通识：睡眠与情绪的关系。", ["睡眠与恢复", "exp6-49", 1418]], ["j", 3, "运动时间越晚越好，半夜运动不影响睡眠。", 0, "半夜运动会打乱生物钟，让人更难入睡，运动最好安排在白天或傍晚。", "作息通识：运动时间的误区。", ["睡眠与恢复", "exp6-50", 1419]], ["j", 3, "轻活动和拉伸属于积极恢复，能帮助身体恢复。", 1, "慢走、轻拉伸能促进血液循环，属于积极恢复，比一直躺着效果更好。", "运动恢复通识：积极恢复的作用。", ["睡眠与恢复", "exp6-51", 1420]], ["j", 3, "睡前看手机不会影响入睡。", 0, "手机蓝光会抑制褪黑素，让大脑以为还是白天，睡前看手机更难入睡。", "运动科学通识：蓝光对入睡的影响。", ["睡眠与恢复", "exp6-52", 1421]], ["j", 3, "长期过度训练、休息不够，会让成绩下滑、容易生病。", 1, "练太多睡不够会让身体一直疲劳，成绩下滑还容易生病，要及时减量。", "运动训练通识：过度训练的危害。", ["睡眠与恢复", "exp6-53", 1422]], ["j", 3, "运动后肌肉酸痛一两天内逐渐缓解是常见现象。", 1, "运动后酸痛一两\
 天内逐渐缓解是常见现象，拉伸和轻活动能帮助恢复。", "运动恢复通识：延迟性肌肉酸痛。", ["睡眠与恢复", "exp6-54", 1423]], ["j", 3, "睡眠对记住新学的运动动作有帮助。", 1, "睡觉时大脑会整理白天学的动作，新学的动作记得更牢，要睡好觉。", "运动科学通识：睡眠与动作记忆。", ["睡眠与恢复", "exp6-55", 1424]], ["j", 3, "只要周末补觉一次，就能还清一周的睡眠债。", 0, "每天少睡攒下的睡眠债，一次补觉还不清，恢复规律作息才最重要。", "作息通识：睡眠债的误区。", ["睡眠与恢复", "exp6-56", 1425]], ["j", 3, "运动损伤后保证睡眠，有助于伤口和组织修复。", 1, "睡眠充足时身体修复组织更快，受伤后好好睡觉，恢复也会更快，别熬夜。", "运动康复通识：睡眠与损伤恢复。", ["睡眠与恢复", "exp6-57", 1426]], ["j", 3, "经常熬夜的人免疫力会下降，更容易感冒。", 1, "长期熬夜会让免疫力下降，更容易感冒生病，运动状态也会跟着变差。", "健康通识：熬夜与免疫力。", ["睡眠与恢复", "exp6-58", 1427]], ["j", 3, "睡前喝浓茶、浓咖啡有助于睡眠。", 0, "浓茶、浓咖啡含咖啡因，会让人兴奋、推迟入睡，睡前别喝这些，以免失眠。", "运动营养通识：咖啡因与睡眠。", ["睡眠与恢复", "exp6-59", 1428]], ["j", 3, "固定时间睡觉和起床，比每天时间乱睡更有利于恢复。", 1, "固定时间睡觉和起床，能让生物钟稳定，身体恢复得更好、状态更稳。", "作息通识：规律作息的好处。", ["睡眠与恢复", "exp6-60", 1429]], ["c", 2, "太极拳练习时，最讲究的是什么？", ["动作缓慢连贯、呼吸配合、重心平稳转移", "动作越快越好", "只练手臂不动腿", "屏住呼吸发力"], 0, "太极拳讲究动作缓慢连贯、呼吸配合、重心平稳转移，练得快、屏住呼吸都会失去太极拳锻炼身心的作用。", "太极拳通识", ["进阶专项 · 传统体育", "exp8-44", 1543]], ["c", 3, "踢毽子想练出连续花式，最关键的基础是什么？", ["先把单脚连续踢稳，再加花式动作", "直接练最难的花式", "踢得越高越好", "只用一只脚踢"], 0, "踢毽子练花式要先把单脚连续踢稳，有了稳定的基本功再加花式动作，直接练最难的容易摔倒还练不成。", "踢毽子进阶通识", ["进阶专项 · 传统体育",
 "exp8-45", 1544]], ["c", 2, "赛龙舟时全队划桨最整齐，关键靠什么？", ["听鼓点统一节奏，全队动作一致", "各人按自己的速度划", "只看前排队员", "划得越快越好"], 0, "赛龙舟要听鼓点统一节奏、全队动作一致，各人按自己速度划会互相抵消力量，船反而跑得更慢。", "赛龙舟配合通识", ["进阶专项 · 传统体育", "exp8-46", 1545]], ["c", 1, "观看高水平比赛时，观众在运动员准备关键动作时应该怎么做？", ["保持安静，不发出突然的声响干扰运动员", "大声喊加油", "用闪光灯拍照", "站起来挡住别人"], 0, "运动员准备关键动作时观众要保持安静，不发出突然声响干扰，大声喊叫或闪光灯都可能影响运动员发挥。", "观赛礼仪通识", ["进阶专项 · 传统体育", "exp8-47", 1546]], ["c", 1, "奥运会颁奖仪式上奏国歌时，观众和运动员最得体的表现是？", ["起立肃立、面向国旗，表达尊重", "继续聊天走动", "拿出手机大声说话", "提前离场"], 0, "奏国歌时要起立肃立、面向国旗表达尊重，聊天走动或提前离场都是对仪式和运动员的不尊重。", "颁奖礼仪通识", ["进阶专项 · 传统体育", "exp8-48", 1547]], ["j", 3, "太极拳讲究动作缓慢连贯、呼吸配合、重心平稳转移，练得越快效果越好。", 0, "太极拳讲究动作缓慢连贯、呼吸配合、重心平稳转移，练得快、屏住呼吸都会失去太极拳锻炼身心的作用。", "太极拳通识", ["进阶专项 · 传统体育", "exp8-79", 1578]], ["j", 3, "赛龙舟时全队听鼓点统一节奏、动作一致，比各人按自己速度划更有效。", 1, "赛龙舟要听鼓点统一节奏、全队动作一致，各人按自己速度划会互相抵消力量，船反而跑得更慢。", "赛龙舟配合通识", ["进阶专项 · 传统体育", "exp8-80", 1579]]]];
+const ARENA_VERSION="2.0.0";
+const CASES_V2=[[["c",3,"接力队想比较两种交接方法。哪组测试最能判断方法本身的效果？",["同组队员同距离，交替测试两种方法","甲组练旧法，乙组练新法各跑一次","旧法跑直道，新法跑弯道各三次","旧法在训练前测，新法在结束时测"],0,"交替测试能减少顺序和疲劳的影响，人员、距离等条件也要尽量相同。","目标与评价",["情境挑战 · 目标与评价","v2-2000",2000]],
+["c",3,"定点投篮从 20 投 8 中变成 30 投 15 中，命中率提高了多少个百分点？",["7 个","10 个","15 个","25 个"],1,"两次命中率是 40% 和 50%，相差 10 个百分点。","目标与评价",["情境挑战 · 目标与评价","v2-2001",2001]],
+["c",3,"达标规则是连续三次每次至少跳 90 个。谁已达标？",["89、96、98","97、98、88","92、90、91","90、89、99"],2,"这里看的是每一次是否达标，等于 90 也算，不能用平均数代替。","目标与评价",["情境挑战 · 目标与评价","v2-2002",2002]],
+["c",3,"要评价传球在对抗中的改进，最有说服力的数据是哪项？",["无人防守时最远传球距离","参加对抗赛的总场次","训练中拿球的总次数","同等防守下的传球成功率"],3,"测量条件应接近目标情境，成功率同时考虑传球次数与成功次数。","目标与评价",["情境挑战 · 目标与评价","v2-2003",2003]],
+["c",3,"12 人轮流练习，场上始终有 4 人在练。总共 18 分钟，不计换人时间，每人平均能练多久？",["4 分钟","6 分钟","9 分钟","12 分钟"],1,"每人可分到总时长的三分之一，即 18 × 4 ÷ 12 ＝ 6 分钟。","目标与评价",["情境挑战 · 目标与评价","v2-2004",2004]],
+["c",3,"甲 8 次课到 7 次，乙 12 次课到 10 次。哪种比较正确？",["乙出勤率和出勤次数都高","两人出勤率相同","甲出勤率高，乙出勤次数多","甲出勤次数多，乙出勤率高"],2,"甲约 87.5%，乙约 83.3%。比较比例与比较次数可能得到不同结论。","目标与评价",["情境挑战 · 目标与评价","v2-2005",2005]],
+["c",3,"小组目标是让每人至少触球两次。队内 5 人，一回合共触球 12 次，能判定达标吗？",["能，总数已超过 10 次","能，人均超过两次","不能，12 不是 5 的倍数","还需查看每人的触球次数"],3,"总数达标无法保证分配均匀，有人可能还未触球。","目标与评价",["情境挑战 · 目标与评价","v2-2006",2006]],
+["c",3,"训练成绩为 78、82、80、79、96。用中位数反映典型水平，结果是多少？",["80","82","83","79"],0,"从小到大排列为 78、79、80、82、96，正中间是 80。","目标与评价",["情境挑战 · 目标与评价","v2-2007",2007]],
+["c",3,"小组计划每周练 3 次，每次 15 分钟。4 周共练 10 次，每次 18 分钟。比较总时长和总次数，哪项正确？",["时长和次数均达标","时长未达标，次数达标","总时长达标，总次数未达标","时长和次数均未达标"],2,"计划总时长和实际总时长都是 180 分钟，但 10 次少于计划的 12 次。","目标与评价",["情境挑战 · 目标与评价","v2-2008",2008]],
+["c",3,"两名观察员统计 20 次动作，有 16 次评价一致。这能说明什么？",["两人各自都判断正确 16 次","运动员有 80% 的动作达标","两人至少一人全部正确","两人有 80% 的判断一致"],3,"两人有 16 ÷ 20 ＝ 80% 的判断一致。要计算准确率，还要与标准答案核对。","目标与评价",["情境挑战 · 目标与评价","v2-2009",2009]],
+["c",3,"要把「加强配合」变成赛后能核对的目标，哪项最合适？",["本节完成 6 次传切并记录结果","本节尽量多给队友机会","比赛中提高传切的质量","想办法让队友配合更默契"],0,"具体的动作、时间和数量能让队员在赛后判断目标是否达成。","目标与评价",["情境挑战 · 目标与评价","v2-2010",2010]],
+["c",3,"四名同学的进步分按新成绩减原成绩计算。谁进步最多？",["从 80 到 93","从 62 到 79","从 69 到 85","从 75 到 90"],1,"四人分别提高 17、13、16、15 分。进步分看增加量。","目标与评价",["情境挑战 · 目标与评价","v2-2011",2011]],
+["c",3,"接力练习中要找到丢棒原因。哪句反馈最能指导下一次尝试？",["后半程慢了两秒，下次加快步频","两人交接不太顺，下次多跑一组","这次起跑不错，下次继续保持","接棒手提前收回了，下次等握稳再收"],3,"可操作的反馈要说清出现了什么动作以及下一次怎样调整。","目标与评价",["情境挑战 · 目标与评价","v2-2012",2012]],
+["c",3,"投篮练习前两组每组投 10 次，各命中 6 次，第三组投 20 次命中 8 次。总命中率是多少？",["50%","53.3%","60%","40%"],0,"共投 40 次，命中 6＋6＋8＝20 次，整体命中率为 50%。","目标与评价",["情境挑战 · 目标与评价","v2-2013",2013]],
+["c",3,"某班 30 人中，18 人参加跑步、15 人参加跳绳，6 人两项都参加。至少参加一项的有几人？",["24 人","27 人","21 人","30 人"],1,"两项相加时重复计算了 6 人，18＋15－6＝27。","目标与评价",["情境挑战 · 目标与评价","v2-2014",2014]],
+["c",3,"课堂评价中技术占 60%，合作占 40%。技术 80 分，合作 95 分，总评多少？",["87.5 分","89 分","86 分","84 分"],2,"按权重计算，80 × 0.6 ＋ 95 × 0.4 ＝ 86。","目标与评价",["情境挑战 · 目标与评价","v2-2015",2015]],
+["c",3,"全班 40 人，首次 24 人达标。下次要达到 75%，至少还要增加几名达标者？",["6 名","5 名","8 名","10 名"],0,"目标人数为 40 × 75% ＝ 30，比 24 多 6。","目标与评价",["情境挑战 · 目标与评价","v2-2016",2016]],
+["c",3,"8 支队伍进行单循环赛，每两队只赛一场。共需多少场？",["32 场","28 场","56 场","16 场"],1,"每队打 7 场，每场涉及两队，所以是 8 × 7 ÷ 2。","目标与评价",["情境挑战 · 目标与评价","v2-2017",2017]],
+["c",3,"7 支队单败淘汰赛决出一名冠军，无排位赛，共需几场？",["7 场","8 场","6 场","12 场"],2,"每场淘汰一队，决出冠军共需淘汰 6 队，轮空不计比赛。","目标与评价",["情境挑战 · 目标与评价","v2-2018",2018]],
+["c",3,"训练记录显示每周练习较多的人平均成绩更好。仅凭这张记录表能得出什么结论？",["多练一小时就会提高相同分数","只要增加练习量就能保证进步","成绩差异完全由练习量造成","本组数据中练习量和成绩有关联"],3,"记录说明两者有关联，原有水平、练习方法等也可能产生影响。","目标与评价",["情境挑战 · 目标与评价","v2-2019",2019]],
+["c",3,"训练计划完成率由 60% 提升到 75%。相对于原来的完成率，增长了百分之几？",["15%","25%","20%","35%"],1,"相差 15 个百分点，相对增幅为 15 ÷ 60 ＝ 25%。","目标与评价",["情境挑战 · 目标与评价","v2-2020",2020]],
+["c",3,"甲队上半场控球 8 分钟，占半场时长的 40%。下半场等长，甲队控球 12 分钟。甲队全场控球率是？",["60%","45%","50%","55%"],2,"每半场 20 分钟，全场控球 20 分钟，占 40 分钟的一半。","目标与评价",["情境挑战 · 目标与评价","v2-2021",2021]],
+["c",3,"每 4 人分成一组，两人练习、一人观察、一人记录。轮换四轮且分配均等，每人练习几轮？",["1 轮","3 轮","4 轮","2 轮"],3,"四轮共有 8 个练习名额，4 人均分得到 2 轮。","目标与评价",["情境挑战 · 目标与评价","v2-2022",2022]],
+["c",3,"训练中连续三轮失误，教练想确认是否因为任务太复杂。先做哪种调整最便于判断？",["只减少一个动作环节再比较","同时换器材、换人并降低速度","保留原任务，改用不同评分标准","先换对手并缩短练习时间"],0,"一次只改变一个关键因素，才容易判断变化来自哪里。","目标与评价",["情境挑战 · 目标与评价","v2-2023",2023]],
+["c",3,"两组各练五次，甲为 6、7、7、8、7，乙为 4、9、7、10、5。按极差衡量，哪组更稳定？",["乙组，极差为 6","两组平均值相同，所以一样稳定","甲组，极差为 2","乙组，因为最好成绩更高"],2,"极差是最大值减最小值，甲为 2，乙为 6。极差越小，波动越小。","目标与评价",["情境挑战 · 目标与评价","v2-2024",2024]],
+["c",3,"传球达标线为 80%。前 15 次成功 11 次，后面再传 5 次，至少要成功几次？",["4 次","3 次","2 次","5 次"],3,"20 次至少要成功 16 次，因此最后 5 次必须全成功。","目标与评价",["情境挑战 · 目标与评价","v2-2025",2025]],
+["c",3,"同学打算比较自己两个月的耐力变化。哪种记录最有可比性？",["同场地同距离、相近条件的多次用时","上月跑步名次和本月跳绳名次","上月最佳成绩和本月最差成绩","上月训练总时长和本月比赛用时"],0,"对同一项目采用一致的测量方法，多次记录能降低偶然波动的影响。","目标与评价",["情境挑战 · 目标与评价","v2-2026",2026]],
+["c",3,"两人要把接力交接失误率从 20% 降到不超过 10%。最后测试 30 次，最多可失误几次？",["2 次","3 次","4 次","6 次"],1,"30 次的 10% 是 3 次，恰好等于上限仍然达标。","目标与评价",["情境挑战 · 目标与评价","v2-2027",2027]],
+["c",3,"将 45 分钟课堂的 20% 用于讲解，剩余时间平均安排三个练习。每项多少分钟？",["9 分钟","15 分钟","10 分钟","12 分钟"],3,"先扣除讲解的 9 分钟，剩下 36 分钟，平均每项 12 分钟。","目标与评价",["情境挑战 · 目标与评价","v2-2028",2028]],
+["c",3,"四轮测试只计最好的三轮，得分为 8、10、6、9。计入的平均分是多少？",["9 分","8.25 分","8 分","9.5 分"],0,"去掉最低的 6 分，另外三轮共 27 分，平均是 9 分。","目标与评价",["情境挑战 · 目标与评价","v2-2029",2029]]],[["c",3,"球场巡检每 12 分钟一次，器材巡检每 18 分钟一次。两者 8 点同时开始，下次同时巡检是几点？",["8 点 24 分","8 点 36 分","8 点 30 分","8 点 54 分"],1,"12 和 18 的最小公倍数是 36，因此相隔 36 分钟再次同时巡检。","场地与安全管理",["情境挑战 · 场地与安全管理","v2-2030",2030]],
+["c",3,"学校规定每组不超过 6 人，各用一块独立练习区。35 人同时练习至少需要几块？",["5 块","7 块","6 块","8 块"],2,"5 块最多容纳 30 人，6 块可容纳 36 人。","场地与安全管理",["情境挑战 · 场地与安全管理","v2-2031",2031]],
+["c",3,"场地检查记录有 7 处地面问题和 5 处标线问题，其中 2 处同时涉及两项。要复查几个不同位置？",["10 处","12 处","9 处","8 处"],0,"重叠的 2 处只算一次，7＋5－2＝10。","场地与安全管理",["情境挑战 · 场地与安全管理","v2-2032",2032]],
+["c",3,"按场馆演练规则，最后一组离开后再等 2 分钟才能换组。前组 10 点 08 分离开，哪一刻最早能换组？",["10 点 09 分","10 点 10 分","10 点 11 分","10 点 12 分"],1,"时间从最后一组离开算起，在 08 分的基础上增加 2 分钟。","场地与安全管理",["情境挑战 · 场地与安全管理","v2-2033",2033]],
+["c",3,"器材室有 56 根绳，四分之一待检，余下的按每组 6 根分发。最多配齐几组？",["6 组","8 组","7 组","9 组"],2,"可分发 56 × 3/4 ＝ 42 根，刚好分给 7 组。","场地与安全管理",["情境挑战 · 场地与安全管理","v2-2034",2034]],
+["c",3,"场地宽 24 米，左右各留 3 米缓冲带。每条练习道宽 2 米，中间最多能并排划几条？",["10 条","12 条","8 条","9 条"],3,"扣除两侧共 6 米，还剩 18 米，除以 2 得 9 条。","场地与安全管理",["情境挑战 · 场地与安全管理","v2-2035",2035]],
+["c",3,"演练名单 48 人，A 区点到 27 人，B 区点到 22 人，其中 2 人被重复点到。还有几人未点到？",["0 人","1 人","2 人","3 人"],1,"实际点到 27＋22－2＝47 人，还差 1 人。","场地与安全管理",["情境挑战 · 场地与安全管理","v2-2036",2036]],
+["c",3,"甲区每 100 次活动有 2 次器材报修，乙区每 150 次有 3 次。按每次活动比较，哪区报修率高？",["甲区更高","乙区更高","两区相同","还需要两区面积"],2,"2 ÷ 100 和 3 ÷ 150 都是 2%。","场地与安全管理",["情境挑战 · 场地与安全管理","v2-2037",2037]],
+["c",3,"场地有两个入口，规则要求每个入口全程有两名值守员。连续三班且人员不重复，需多少人？",["6 人","8 人","10 人","12 人"],3,"每班 2 × 2 ＝ 4 人，三班共 12 人。","场地与安全管理",["情境挑战 · 场地与安全管理","v2-2038",2038]],
+["c",3,"活动前要核验 5 项，活动后复核其中 3 项。连续办 4 场，共计核验和复核多少项次？",["32 项次","20 项次","24 项次","28 项次"],0,"每场 5＋3＝8 项次，4 场合计 32 项次。","场地与安全管理",["情境挑战 · 场地与安全管理","v2-2039",2039]]],[["c",3,"测量记录中 15 秒数到 32 次心跳。若节奏不变，换算成每分钟多少次？",["96 次","120 次","128 次","132 次"],2,"一分钟相当于 4 个 15 秒，32 × 4 ＝ 128。","运动数据",["情境挑战 · 运动数据","v2-2040",2040]],
+["c",3,"一次活动前后测得心率分别为每分钟 78 次和 138 次，两次相差多少？",["每分钟 56 次","每分钟 68 次","每分钟 70 次","每分钟 60 次"],3,"按相同单位相减，138－78＝60。","运动数据",["情境挑战 · 运动数据","v2-2041",2041]],
+["c",3,"按记录，前 2 分钟平均每分钟 100 步，后 3 分钟平均每分钟 120 步。全程平均步频是多少？",["每分钟 112 步","每分钟 110 步","每分钟 115 步","每分钟 108 步"],0,"共走 200＋360＝560 步，再除以 5 分钟。","运动数据",["情境挑战 · 运动数据","v2-2042",2042]],
+["c",3,"单步平均长 0.75 米，连续走 800 步，路程是多少？",["560 米","600 米","640 米","750 米"],1,"路程等于步数乘平均步长，800 × 0.75 ＝ 600。","运动数据",["情境挑战 · 运动数据","v2-2043",2043]],
+["c",3,"同一测试中，甲的反应时间为 230 毫秒，乙为 0.19 秒。谁更快，快多少？",["甲快 40 毫秒","乙快 4 毫秒","甲快 21 毫秒","乙快 40 毫秒"],3,"0.19 秒等于 190 毫秒，比 230 毫秒少 40 毫秒。","运动数据",["情境挑战 · 运动数据","v2-2044",2044]],
+["c",3,"某段慢动作视频按每秒 60 帧拍摄，起跳到落地相差 36 帧。实际腾空多久？",["0.6 秒","0.36 秒","1.2 秒","0.5 秒"],0,"实际时间为 36 ÷ 60 ＝ 0.6 秒。","运动数据",["情境挑战 · 运动数据","v2-2045",2045]],
+["c",3,"教练想比较步频变化对速度的影响。以下哪个因素最需要同时记录？",["平均摆臂幅度","平均步长","平均腾空时间","平均触地时间"],1,"速度由单位时间的步数和平均步长共同决定。","运动数据",["情境挑战 · 运动数据","v2-2046",2046]],
+["c",3,"两次测试都跑 60 米，用时分别为 12 秒和 10 秒。平均速度提高了多少？",["每秒 2 米","每秒 0.5 米","每秒 1 米","每秒 1.2 米"],2,"两次平均速度分别为每秒 5 米和 6 米，差为每秒 1 米。","运动数据",["情境挑战 · 运动数据","v2-2047",2047]],
+["c",3,"同一动作连做 12 次共 18 秒。按相同节奏做 20 次要多久？",["30 秒","27 秒","32 秒","36 秒"],0,"一个动作平均 1.5 秒，20 次共 30 秒。","运动数据",["情境挑战 · 运动数据","v2-2048",2048]],
+["c",3,"观察员从第 1 次着地计时，到第 11 次着地间隔 5 秒。平均两次着地相隔多久？",["0.45 秒","0.5 秒","0.55 秒","0.4 秒"],1,"11 个时刻之间有 10 段间隔，5 ÷ 10 ＝ 0.5。","运动数据",["情境挑战 · 运动数据","v2-2049",2049]]],[["c",3,"一组循环练习有 4 个动作，每个 30 秒，仅相邻动作间休息 15 秒。整组耗时多少？",["3 分钟","2 分 30 秒","2 分 45 秒","3 分 15 秒"],2,"4 次动作加 3 段间歇，共 120＋45＝165 秒。","体能训练记录",["情境挑战 · 体能训练记录","v2-2050",2050]],
+["c",3,"一周三次跳绳分别为 240、300、360 个。下周总量比本周多 10%，应记录为多少？",["930 个","960 个","1,000 个","990 个"],3,"本周合计 900 个，乘以 1.1 得 990 个。","体能训练记录",["情境挑战 · 体能训练记录","v2-2051",2051]],
+["c",3,"折返跑的两条标志线相距 15 米。每组从起点跑到另一条线再返回，6 组共跑多少米？",["90 米","180 米","150 米","210 米"],1,"每组去程和回程共 30 米，6 组共 180 米。","体能训练记录",["情境挑战 · 体能训练记录","v2-2052",2052]],
+["c",3,"统计三次耐力跑成绩，分别是 4 分 02 秒、3 分 56 秒、4 分 05 秒。最好和最差相差多少？",["7 秒","11 秒","9 秒","49 秒"],2,"4 分 05 秒等于 245 秒，3 分 56 秒等于 236 秒，相差 9 秒。","体能训练记录",["情境挑战 · 体能训练记录","v2-2053",2053]],
+["c",3,"一次练习共 12 分钟，活动时间与休息时间之比为 3 比 1。活动时间多少？",["8 分钟","6 分钟","10 分钟","9 分钟"],3,"活动时间占总时长的四分之三，12 × 3/4 ＝ 9。","体能训练记录",["情境挑战 · 体能训练记录","v2-2054",2054]],
+["c",3,"30 秒跳绳 68 个，后 30 秒跳 56 个。若全程保持前半程速度，能多跳几个？",["12 个","6 个","24 个","8 个"],0,"前半程不变，后半程从 56 提高到 68，多 12 个。","体能训练记录",["情境挑战 · 体能训练记录","v2-2055",2055]],
+["c",3,"体能测试三项按 2、3、5 的权重计分，分数依次为 90、80、70。总评是多少？",["80 分","79 分","77 分","75 分"],2,"加权平均为（180＋240＋350）÷ 10 ＝ 77。","体能训练记录",["情境挑战 · 体能训练记录","v2-2056",2056]],
+["c",3,"同一路线，甲每圈用 90 秒，乙每圈用 100 秒。跑 6 圈后用时差多少？",["50 秒","70 秒","90 秒","1 分钟"],3,"每圈相差 10 秒，6 圈共相差 60 秒。","体能训练记录",["情境挑战 · 体能训练记录","v2-2057",2057]],
+["c",3,"4 次平板支撑记录是 35、40、38、47 秒。若只取中间两个数的平均值，结果是？",["39 秒","40 秒","41 秒","38 秒"],0,"排序后中间两项为 38 和 40，平均值为 39。","体能训练记录",["情境挑战 · 体能训练记录","v2-2058",2058]],
+["c",3,"体能活动分 6 站，每站安排 5 分钟，其中 1 分钟用于换站。扣除换站时间，实际练习多久？",["25 分钟","24 分钟","26 分钟","30 分钟"],1,"每站练习 4 分钟，6 站合计 24 分钟。","体能训练记录",["情境挑战 · 体能训练记录","v2-2059",2059]]],[["c",3,"想知道投掷偏左是否由出手方向造成，最适合先看哪段录像？",["正侧方拍的腾空高度","对准脚底拍的起步动作","只拍落点附近的特写","沿目标线从投掷者后方拍的出手动作"],3,"从后方沿目标线观察，能比较出手方向与目标线的左右偏差。","技能学习与动作分析",["情境挑战 · 技能学习与动作分析","v2-2060",2060]],
+["c",3,"两名同学练习接球。甲在 18 次来球中接住 15 次，乙在 24 次中接住 18 次。谁的接球成功率高？",["甲，约 83%","乙，约 83%","两人都是 75%","乙，75%"],0,"甲为 15 ÷ 18，约 83.3%，乙为 18 ÷ 24，即 75%。","技能学习与动作分析",["情境挑战 · 技能学习与动作分析","v2-2061",2061]],
+["c",3,"左右手各运球 20 次，左手失误 6 次，右手失误 2 次。两手成功率相差多少个百分点？",["4 个","20 个","10 个","30 个"],1,"两手分别成功 14 次、18 次，相差 4 ÷ 20 ＝ 20 个百分点。","技能学习与动作分析",["情境挑战 · 技能学习与动作分析","v2-2062",2062]],
+["c",3,"要检验学生能否将定点传球迁移到比赛中，应优先安排哪种测试？",["同一点连续传给固定目标","背出传球时的技术要领","面对移动队友和防守者选择传球时机","观看同伴录像后口头打分"],2,"迁移测试要改变练习条件，考查能否在实际情境中运用技能。","技能学习与动作分析",["情境挑战 · 技能学习与动作分析","v2-2063",2063]],
+["c",3,"一名同学会分步完成动作，一连起来就在衔接处停顿。哪种练习更针对这个问题？",["提取相邻两步反复练过渡，再连贯完成","只练最后的定型姿势","每次加快第一个动作的速度","只增加各单个动作的分开练习次数"],0,"问题出在动作衔接，应先聚焦过渡环节，再回到完整动作。","技能学习与动作分析",["情境挑战 · 技能学习与动作分析","v2-2064",2064]],
+["c",3,"练习要求在目标左右 20 厘米以内命中，压线算中。落点偏差为左 18、右 21、右 20、左 22 厘米，命中几次？",["1 次","2 次","3 次","4 次"],1,"比较偏差的绝对值，18 和 20 都没有超过 20。","技能学习与动作分析",["情境挑战 · 技能学习与动作分析","v2-2065",2065]],
+["c",3,"连续五次投掷，落点都在目标右侧，距离目标分别为 10、11、9、10、10 厘米。应优先改进什么？",["进一步缩小落点之间的距离","增加每次投掷的力量","修正整体向右的偏差","只挑最接近中心的一次模仿"],2,"落点已经相当集中，但都偏在一侧，应先调整瞄准或出手方向。","技能学习与动作分析",["情境挑战 · 技能学习与动作分析","v2-2066",2066]],
+["c",3,"要判断动作是否已经学会，而非刚模仿时短暂表现好，哪种测试更合适？",["紧跟老师的示范做一遍","由同伴逐步提醒完成","把练习中最好的一次当作结果","隔天不看示范再独立完成"],3,"隔一段时间后独立再现动作，更能反映保持效果。","技能学习与动作分析",["情境挑战 · 技能学习与动作分析","v2-2067",2067]],
+["c",3,"两人各投掷 10 次，甲的落点到靶心的平均距离为 12 厘米，乙为 9 厘米。据此能断定什么？",["甲更准确且更稳定","乙更准确，稳定性还需看波动","乙的每一次都比甲准","两人稳定性完全相同"],1,"平均距离小表示整体更接近靶心，稳定性还要看每一次的分散程度。","技能学习与动作分析",["情境挑战 · 技能学习与动作分析","v2-2068",2068]],
+["c",3,"新动作练习中，老师逐步减少提示。要判断学生能否自己发现错误，下一步最合适的是？",["每次都先公布教师评分","只比较最后的比赛名次","先让学生自评，再对照录像","只记录学生的练习次数"],2,"先独立判断，再与录像对照，能看出学生是否已经识别关键动作。","技能学习与动作分析",["情境挑战 · 技能学习与动作分析","v2-2069",2069]]],[["c",3,"800 米比赛前 400 米用时 1 分 38 秒，全程 3 分 12 秒。后半程比前半程怎么样？",["慢 4 秒","快 6 秒","慢 6 秒","快 4 秒"],3,"全程 192 秒，前半 98 秒，后半 94 秒，少用 4 秒。","田径赛场",["情境挑战 · 田径赛场","v2-2070",2070]],
+["c",3,"400 米跑道上，从同一位置沿同一条道跑 1,500 米，跑完 3 整圈后还剩多远？",["300 米","200 米","100 米","400 米"],0,"3 整圈为 1,200 米，1,500－1,200＝300 米。","田径赛场",["情境挑战 · 田径赛场","v2-2071",2071]],
+["c",3,"接力赛四棒用时分别为 13.2、12.8、13.5、12.9 秒，已包含交接时间。总成绩是多少？",["51.4 秒","52.2 秒","52.4 秒","53.4 秒"],2,"前两棒共 26 秒，后两棒共 26.4 秒，合计 52.4 秒。","田径赛场",["情境挑战 · 田径赛场","v2-2072",2072]],
+["c",3,"两人同时跑 100 米，甲到终点时乙还差 8 米。若乙之后保持每秒 8 米，乙晚多久到达？",["0.8 秒","1.25 秒","8 秒","1 秒"],3,"剩下 8 米，速度为每秒 8 米，还要 1 秒。","田径赛场",["情境挑战 · 田径赛场","v2-2073",2073]],
+["c",3,"跳远按最好有效成绩排名。甲跳 4.12 米、犯规、4.08 米，乙跳 4.10 米、4.11 米、4.09 米。谁领先多少？",["甲领先 1 厘米","乙领先 1 厘米","甲领先 2 厘米","乙领先 2 厘米"],0,"两人最好有效成绩分别是 4.12 和 4.11 米，相差 0.01 米。","田径赛场",["情境挑战 · 田径赛场","v2-2074",2074]],
+["c",3,"跑道比赛每组最多 8 人，预赛有 35 人。若各组人数相差不超过 1 人且组数最少，应怎样分？",["4 组，每组 8 人","5 组，每组 7 人","5 组，4 组 8 人、1 组 3 人","7 组，每组 5 人"],1,"4 组最多容纳 32 人，最少需要 5 组，35 人正好平均分成 5 组。","田径赛场",["情境挑战 · 田径赛场","v2-2075",2075]],
+["c",3,"100 米预赛同组成绩为 13.05、13.50、13.15、13.09 秒。取前两名，第二名是多少？",["13.15 秒","13.50 秒","13.05 秒","13.09 秒"],3,"从小到大排列，13.05 之后是 13.09。","田径赛场",["情境挑战 · 田径赛场","v2-2076",2076]],
+["c",3,"一名选手前 200 米用时 44 秒。400 米总用时不超过 1 分 25 秒才达标。后 200 米最多用多久？",["41 秒","40 秒","39 秒","45 秒"],0,"1 分 25 秒为 85 秒，减去 44 秒还剩 41 秒。","田径赛场",["情境挑战 · 田径赛场","v2-2077",2077]],
+["c",3,"校赛规则是每组前两名直接晋级，其余按成绩再取 3 人。4 个组无并列，共几人晋级？",["8 人","11 人","12 人","14 人"],1,"直接晋级 4 × 2 ＝ 8 人，另外从未晋级者中取 3 人。","田径赛场",["情境挑战 · 田径赛场","v2-2078",2078]],
+["c",3,"同样跑 1 千米，甲用 4 分 30 秒，乙用 270 秒。比较两人的平均速度，结果如何？",["甲更快","乙更快","一样快","还需知道步频"],2,"4 分 30 秒等于 270 秒。相同距离用时相同，平均速度就相同。","田径赛场",["情境挑战 · 田径赛场","v2-2079",2079]]],[["c",3,"篮球练习赛中，甲队投中 4 个两分球、3 个三分球和 5 个罚球，每个罚球得 1 分。共得多少分？",["22 分","21 分","20 分","23 分"],0,"4 × 2 ＋ 3 × 3 ＋ 5 ＝ 22。","球场决策",["情境挑战 · 球场决策","v2-2080",2080]],
+["c",3,"排球练习局至少得 25 分且领先 2 分才胜。比分 24 平后，甲、乙、甲、甲依次各得一分。结果是？",["甲以 26 比 24 获胜","甲以 27 比 25 获胜","27 比 25，仍需继续","26 平，仍需继续"],1,"四次得分后甲得 3 分、乙得 1 分，甲达到 27 分且领先 2 分。","球场决策",["情境挑战 · 球场决策","v2-2081",2081]],
+["c",3,"足球小组赛胜 3 分、平 1 分、负 0 分。甲 2 胜 1 平 1 负，乙 1 胜 3 平。谁积分多？",["乙多 1 分","两队相同","甲多 1 分","甲多 2 分"],2,"甲积 7 分，乙积 6 分。","球场决策",["情境挑战 · 球场决策","v2-2082",2082]],
+["c",3,"练习赛以进球数减失球数计算净胜球。某队三场比分（本队在前）为 2 比 0、1 比 3、3 比 1，该队总净胜球是多少？",["3 个","4 个","0 个","2 个"],3,"三场分别为 ＋2、－2、＋2，合计 ＋2。","球场决策",["情境挑战 · 球场决策","v2-2083",2083]],
+["c",3,"篮球两人快攻面对一名防守者。防守者已上前封堵持球队员，另一位队友无人盯防且路线畅通。优先怎样处理？",["原地等待防守回位","及时传给空位队友","继续向防守人正面运球","退回后场重新组织"],1,"防守者已被吸引，及时传球可以利用短暂的局部人数优势。","球场决策",["情境挑战 · 球场决策","v2-2084",2084]],
+["c",3,"羽毛球对手刚被调动到底线，前场出现空当。若你击球位置合适，哪项最能利用这个空当？",["高远球送到对方原位","平抽向对方身体","轻吊到对方前场","继续挑到后场正中"],2,"前场空当大，轻吊能让对方从底线再次向前移动。","球场决策",["情境挑战 · 球场决策","v2-2085",2085]],
+["c",3,"乒乓球练习中 10 平后每人轮发 1 球，甲先发。比分来到 12 平，下一球由谁发？",["乙，因为甲先发","上一个得分的人","先得第 12 分的人","甲，已经轮发了 4 球"],3,"从 10 平到 12 平共打了 4 球，按甲乙甲乙轮换，下一球仍是甲。","球场决策",["情境挑战 · 球场决策","v2-2086",2086]],
+["c",3,"篮球队落后 5 分，最后两次进攻各得一次分，对方未得分。要刚好追平，需要哪种组合？",["一个两分球和一个三分球","两个两分球","两个三分球","一个两分球和一个罚球命中"],0,"两次进攻共需得到 5 分，2＋3 正好追平。","球场决策",["情境挑战 · 球场决策","v2-2087",2087]],
+["c",3,"足球比赛中，防守者挡在持球队员和接应队员之间，封住传球线路。接应队员应优先怎样跑位？",["沿原线路再往后退一点","站定并要求传球","斜向移动，重新形成传球角度","紧跟防守者保持同一条直线"],2,"摆脱防守者与持球队员之间的直线，能为传球创造空间和角度。","球场决策",["情境挑战 · 球场决策","v2-2088",2088]],
+["c",3,"练习中两分球 10 投 6 中，三分球 10 投 4 中。仅按这两组记录，每次出手平均得分如何？",["两分球多 0.2 分","三分球多 0.3 分","两分球多 0.4 分","相同，都是 1.2 分"],3,"两组均得到 12 分，各出手 10 次，每次出手平均得 1.2 分。","球场决策",["情境挑战 · 球场决策","v2-2089",2089]]],[["c",3,"班级联赛赛前约定同分先比净胜球，再比进球数。甲进 8 失 5，乙进 6 失 2，双方同积分。谁排前？",["乙，净胜球多 1 个","甲，进球多 2 个","双方仍然并列","甲，净胜球多 1 个"],0,"甲净胜 3 球，乙净胜 4 球，应先按约定比较净胜球。","运动文化与生活",["情境挑战 · 运动文化与生活","v2-2090",2090]],
+["c",3,"校运会评选体育道德奖。哪种材料最能说明运动员在胜负压力下仍坚持公平？",["比赛结束后和队友一起庆祝","关键分主动说明自己最后触球出界","赛前认真准备器材","比赛中多次为同伴加油"],1,"主动提供可能对自己不利的真实信息，能直接表现诚实与公平。","运动文化与生活",["情境挑战 · 运动文化与生活","v2-2091",2091]],
+["c",3,"要了解全校学生喜欢的运动，哪种抽样方式更合适？",["只调查参加校队的学生","在篮球场边询问前 50 人","只收集运动会获奖者的意见","从各年级按人数比例随机抽取"],3,"不同年级都有机会被选中，能减少只调查某一类学生产生的偏差。","运动文化与生活",["情境挑战 · 运动文化与生活","v2-2092",2092]],
+["c",3,"社团展示传统游戏，想区分原有规则和校园改编。哪种办法最可靠？",["对照原始资料并标明改动和来源","以人气最高的短视频为准","只记录最后一场比赛的玩法","把师生投票结果当作历史规则"],0,"原始资料可帮助核对来源，明确标出改动可避免混淆不同版本。","运动文化与生活",["情境挑战 · 运动文化与生活","v2-2093",2093]],
+["c",3,"一份周记录中，周一至周五每天步行 20 分钟，周末每天步行 34 分钟。平均每天步行多久？",["25 分钟","24 分钟","27 分钟","28 分钟"],1,"一周共 5 × 20 ＋ 2 × 34 ＝ 168 分钟，平均每天 24 分钟。","运动文化与生活",["情境挑战 · 运动文化与生活","v2-2094",2094]],
+["c",3,"班级体育节要让初学者也有实际参赛机会。哪项规则最能直接保证这一点？",["允许不限次数换人","把最佳得分手设为队长","规定每名报名队员至少上场一节","按上届成绩决定首发"],2,"明确规定最低上场时间，才能直接保障每名参赛者都有机会。","运动文化与生活",["情境挑战 · 运动文化与生活","v2-2095",2095]],
+["c",3,"小组想比较两班课外运动参与度。甲班 40 人、28 人参加，乙班 35 人、28 人参加。哪项正确？",["乙班参与率高 10 个百分点","两班参与率相同","甲班参与率高 5 个百分点","乙班参与率高 5 个百分点"],0,"甲班参与率 70%，乙班 80%，人数相同但班级基数不同。","运动文化与生活",["情境挑战 · 运动文化与生活","v2-2096",2096]],
+["c",3,"体育节每场 12 分钟，相邻两场之间安排 3 分钟换场。连续 4 场从 14 点整开始，最后一场几点结束？",["15 点整","14 点 57 分","14 点 48 分","14 点 54 分"],1,"4 场比赛加 3 个换场间隔，共 48＋9＝57 分钟。","运动文化与生活",["情境挑战 · 运动文化与生活","v2-2097",2097]],
+["c",3,"班级志愿者中，12 人做记录，9 人负责检录，4 人两项都做。此外还有 3 人只做引导。共有几名志愿者？",["24 人","17 人","20 人","16 人"],2,"记录和检录共有 12＋9－4＝17 人，再加 3 名引导员。","运动文化与生活",["情境挑战 · 运动文化与生活","v2-2098",2098]],
+["c",3,"运动会用报名人数决定分组，每组至少 5 人、最多 6 人。23 人全部参加，能分成几组？",["3 组","5 组","6 组","4 组"],3,"3 组最多 18 人，5 组至少 25 人。分成 6、6、6、5 人四组正好。","运动文化与生活",["情境挑战 · 运动文化与生活","v2-2099",2099]]]];
 EXPAND_BY_STAGE.forEach(function(qs, si) {
+  qs=qs.concat(CASES_V2[si]);
   qs.forEach(function(q) {
     STAGES[si].questions.push(q);
   });
 });
-var BANK_VERSION = "3.0";
-var BANK_CHANGELOG = "题库扩到 1000 题：新增 580 题（心率区间 70、热身恢复 70、运动损伤 80、运动康复 70、饮水营养 80、睡眠恢复 60、进阶体能 70、进阶专项 80），按主题分入 8 关；新增难度 1-2 进普通关卡，难度 3 进进阶挑战档；新增 24 张教学小卡片，先学后练。原 420 题、8 关玩法、教师看板与已有进度保留。";
-var BANK_NEW_CHALLENGE = "新增 580 题与 24 张教学小卡片";
+var BANK_VERSION = "3.1";
+var BANK_CHANGELOG = "新增 100 道情境题，共 1,100 题。八关均可抽取进阶题，判断题固定先正确、后错误。";
+var BANK_NEW_CHALLENGE = "100 道情境挑战";
 function bankShareText() {
-  return "石榴体育理论竞技场已更新到 v" + BANK_VERSION + "。本次更新：" + BANK_CHANGELOG + "请老师把新版页面或导出的题库文件发到各班平板；学生打开后点「更新到题库 v" + BANK_VERSION + "」，经验、错题本和本机进度都会保留，只替换题目与关卡内容。";
+  return "石榴体育竞技场 2.0 的题库已更新到 v" + BANK_VERSION + "。本次更新：" + BANK_CHANGELOG + "请老师把新版页面或导出的题库文件发到各班平板；学生打开后点「更新到题库 v" + BANK_VERSION + "」，经验、错题本和本机进度都会保留，只替换题目与关卡内容。";
 }
 function freshState() {
   return {
@@ -2614,6 +3136,11 @@ function restoreRun(snap) {
       return Number.isInteger(i) && i >= 0 && i < wantOpts && i !== it.ans;
     });
     seenQid[q.id] = true;
+    if(qType(q)==="j"&&it.opts[0]==="错误"){
+      if(picked>=0)picked=1-picked;
+      eliminated=eliminated.map(i=>1-i);
+      it=Object.assign({},it,{opts:["正确","错误"],ans:1-it.ans});
+    }
     return {
       q,
       opts: it.opts.slice(),
@@ -5808,7 +6335,7 @@ function decorateTeamLobby() {
   $("hall").dataset.theme = m;
   if (!TEAMS[m]) return;
   const op = m === "tactical";
-  document.querySelector(".splash p").innerHTML = op ? "召集机甲小队。<span>抢占三个能量据点！</span>" : "选择峡谷英雄。<span>带领兵线，攻破三座塔！</span>";
+
   if (!savedStageRun) $("startLabel").textContent = op ? "开始夺点" : "开始推塔";
   document.querySelectorAll(".stage-cover").forEach((cover, i) => {
     cover.querySelector("h3").textContent = FIELD_TITLES[m][i];
@@ -6729,7 +7256,7 @@ STAGES.forEach(function(st, si) {
       raw: q,
       topic: meta ? meta[0] : null,
       srcId: meta ? meta[1] : null,
-      advOnly: !!(meta && q[1] === 3)
+      advOnly: false
     };
     ALLQ.push(item);
   });
@@ -7055,6 +7582,7 @@ function adaptOnAnswer(right) {
 function applyAdaptiveToQueue(fromPos) {
   if (!session || session.mode === "wrong" || session.mode === "advanced") return;
   var level = state.adapt ? state.adapt.level : 0;
+  if(session._adaptLevelApplied===level || (session._adaptLevelApplied==null && !level)){session._adaptLevelApplied=level;return;}
   var start = typeof fromPos === "number" ? fromPos : session.pos + 1;
   var idx = [];
   for (var i = start; i < session.queue.length; i++) {
@@ -7092,6 +7620,7 @@ function ensureRestDay() {
 }
 var restPausedAt = 0;
 function checkRestReminder() {
+  if(document.body.classList.contains("duo-active"))return false;
   if (!currentProfile) return false;
   ensureRestDay();
   var mins = state.rest.minutes || 0;
@@ -7213,6 +7742,7 @@ function actionDiagramHTML(q) {
   }).join("") + "</ol></div>";
 }
 function explainUpdateNote(q) {
+  if(q.id>=2000)return "";
   var note = q.topic ? "这道是「" + q.topic + "」新题，先回想首页教学小卡片的要点、为什么和怎么做，再对照解析。" : q.stage === 4 ? "动作题解析已配图示和分步分解，先对照图看姿势，再读文字为什么错。" : q.stage === 1 ? "安全题先判断有没有危险动作或错误急救顺序，再排除绝对化说法。" : qDiff(q) === 3 ? "较难题先抓题干情境和关键词，再逐个排除与情境矛盾的选项。" : "先抓题干关键词，再排除说法绝对、与常识矛盾的选项。";
   return '<p class="update-note">解析更新说明（题库 v' + BANK_VERSION + "）：" + esc(note) + "</p>";
 }
@@ -7459,7 +7989,7 @@ function buildQueue(items, ordered) {
       });
       ans = idx.indexOf(q.raw[4]);
     } else {
-      opts = shuffle(["正确", "错误"]);
+      opts = ["正确", "错误"];
       ans = opts.indexOf(q.raw[3] === 1 ? "正确" : "错误");
     }
     var special = "";
@@ -7474,27 +8004,45 @@ function stageDrawCount(si) {
 function stageTargetCount(si) {
   return Math.ceil(stageDrawCount(si) * 0.6);
 }
-function drawStageItems(si) {
-  var pool = ALLQ.filter(function(q) {
-    return q.stage === si && !q.advOnly;
-  });
-  var hard = shuffle(pool.filter(function(q) {
-    return qDiff(q) === 3;
-  }));
-  var bossItems = hard.slice(0, 5);
-  var rest = shuffle(pool.filter(function(q) {
-    return bossItems.indexOf(q) < 0;
-  }));
-  if (bossItems.length < 5) {
-    var medium = rest.filter(function(q) {
-      return qDiff(q) === 2;
-    });
-    bossItems = bossItems.concat(medium.slice(0, 5 - bossItems.length));
-    rest = rest.filter(function(q) {
-      return bossItems.indexOf(q) < 0;
-    });
+function variedItems(pool, count, kind) {
+  count = Math.min(count, pool.length);
+  const last = /* @__PURE__ */ new Map(), allow = new Set(pool.map((q) => q.id));
+  for (let n = state.records.length - 1; n >= 0 && last.size < Math.min(count, pool.length - count); n--) {
+    const id = state.records[n].q;
+    if (allow.has(id) && !last.has(id)) last.set(id, last.size);
   }
-  return shuffle(rest.slice(0, stageDrawCount(si) - bossItems.length)).concat(shuffle(bossItems));
+  const visits = (q) => (state.qStats[q.id] || [0])[0];
+  const list = shuffle(pool.slice()).sort((a, b) => visits(a) - visits(b));
+  const seen = (q) => last.has(q.id);
+  const chosen = [];
+  function take(number, accept) {
+    while (number > 0 && chosen.length < count) {
+      const i = list.findIndex((q) => !seen(q) && accept(q));
+      if (i < 0) break;
+      chosen.push(list.splice(i, 1)[0]);
+      number--;
+    }
+  }
+  if (kind === "advanced") take(6, (q) => q.id >= 2e3);
+  else {
+    take(Math.ceil(count * 0.2), (q) => q.id >= 2e3);
+    take(Math.ceil(count * (kind === "rush" ? 0.3 : 0.47)) - chosen.length, (q) => qDiff(q) === 3 && q.id < 2e3);
+    take(Math.round(count * 0.4), (q) => qDiff(q) === 2);
+    take(Math.round(count * 0.13), (q) => qDiff(q) === 1);
+  }
+  take(count, (q) => qDiff(q) > 1);
+  take(count, () => true);
+  if (chosen.length < count) chosen.push(...list.sort((a, b) => last.get(b.id) - last.get(a.id)).slice(0, count - chosen.length));
+  const initial = chosen.splice(Math.max(0, chosen.findIndex((q) => q.id >= 2e3)), 1);
+  const mixed = shuffle(chosen);
+  if (kind !== "stage") return initial.concat(mixed);
+  const end = mixed.filter((q) => qDiff(q) === 3).slice(0, 5);
+  const remain = mixed.filter((q) => !end.includes(q));
+  if (end.length < 5) end.push(...remain.splice(0, 5 - end.length));
+  return initial.concat(remain, end);
+}
+function drawStageItems(si) {
+  return variedItems(ALLQ.filter((q) => q.stage === si), stageDrawCount(si), "stage");
 }
 function newSession(mode, title, items, stageIdx, playModeName, ordered) {
   return {
@@ -7553,20 +8101,18 @@ function startStage(si) {
 function startRush() {
   if (!ensureLocalProfile()) return;
   var pool = ALLQ.filter(function(q) {
-    return qDiff(q) <= 2 && qText(q).length <= 58;
+    return qText(q).length <= 39 && (qType(q)==="j"||q.raw[3].every(x=>x.length<=15));
   });
-  var picked = shuffle(pool).slice(0, 20);
-  session = newSession("rush", "限时突袭 · 20 题抢答", picked, -1, "rush", false);
+  var picked = variedItems(pool,20,"rush");
+  session = newSession("rush", "限时突袭 · 20 题抢答", picked, -1, "rush", true);
   enterQuiz();
 }
 function startDaily() {
   if (!ensureLocalProfile()) return;
   checkDailyReset();
   var d = /* @__PURE__ */ new Date();
-  var picked = shuffle(ALLQ.filter(function(q) {
-    return !q.advOnly;
-  })).slice(0, 10);
-  session = newSession("daily", "每日挑战 · " + (d.getMonth() + 1) + " 月 " + d.getDate() + " 日", picked, -1, state.playMode, false);
+  var picked = variedItems(ALLQ,10,"daily");
+  session = newSession("daily", "每日挑战 · " + (d.getMonth() + 1) + " 月 " + d.getDate() + " 日", picked, -1, state.playMode, true);
   enterQuiz();
 }
 function startWrongPractice() {
@@ -7612,7 +8158,7 @@ function startTask(taskId) {
     return q.stage === task.stageIdx && !q.advOnly;
   });
   var count = Math.max(5, Math.min(pool.length, task.count || 15));
-  var items = shuffle(pool).slice(0, count);
+  var items = variedItems(pool,count,"task");
   session = newSession(
     "task",
     "老师任务 · 第 " + (task.stageIdx + 1) + " 关 " + STAGES[task.stageIdx].name,
@@ -7629,8 +8175,8 @@ function startAdvanced() {
   var pool = ALLQ.filter(function(q) {
     return qDiff(q) === 3;
   });
-  var items = shuffle(pool).slice(0, 15);
-  session = newSession("advanced", "进阶挑战 · 纠错与综合题", items, -1, state.playMode, false);
+  var items = variedItems(pool,15,"advanced");
+  session = newSession("advanced", "进阶挑战 · 纠错与综合题", items, -1, state.playMode, true);
   enterQuiz();
 }
 function markTaskOrAdvancedDone() {
@@ -7658,7 +8204,7 @@ function enterQuiz() {
   }
   if (session && session.fresh) {
     session.fresh = false;
-    applyAdaptiveToQueue(0);
+    applyAdaptiveToQueue(1);
   }
   show("quiz");
   var narrowTitle = window.matchMedia && window.matchMedia("(max-width:680px)").matches;
@@ -9524,7 +10070,7 @@ function renderTeacher() {
   }).join("");
   renderTeacherTasks(students);
   renderTeacherWeekly(students);
-  $("teacherBankInfo").textContent = "当前题库 v" + BANK_VERSION + "，共 1000 题、8 关。本次更新：" + BANK_CHANGELOG + "学生平板打开新版页面时会先比对本地题库版本号，有新版提示点一下更新，进度保留。";
+  $("teacherBankInfo").textContent = "当前题库 v" + BANK_VERSION + "，共 1,100 题、8 关。本次更新：" + BANK_CHANGELOG + "学生平板打开新版页面时会先比对本地题库版本号，有新版提示点一下更新，进度保留。";
   $("bankShareText").value = bankShareText();
   var stageSel = $("taskStageSelect");
   if (stageSel && !stageSel.options.length) {
@@ -10285,7 +10831,7 @@ function stageTile(st, si) {
 function refreshLobby() {
   const race = state.playMode === "race";
   $("hall").classList.toggle("carHall", race);
-  document.querySelector(".splash p").innerHTML = race ? "选好座驾，弯道超车。<span>争夺赛道冠军！</span>" : "选择角色，进阶连招。<span>挑战八大擂主！</span>";
+
   if (race) document.querySelectorAll(".stage-cover").forEach((cover, i) => {
     cover.querySelector("h3").textContent = TRACKS[i];
     cover.querySelector("small").textContent = "竞速赛道";
@@ -10293,9 +10839,10 @@ function refreshLobby() {
   document.querySelector(".avatar").style.backgroundPosition = portrait(ROSTER[state.fighter].id);
   decorateTeamLobby();
   $("mapCount").textContent = "已通关 " + state.passed.filter(Boolean).length + " / " + STAGES.length;
-  $("startLabel").textContent = savedStageRun ? "继续闯关" : state.unlocked > 1 ? "挑战第 " + (currentStage() + 1) + " 关" : "开始闯关";
+  $("startLabel").textContent = savedStageRun ? "继续闯关" : state.unlocked > 1 ? "挑战第 " + (currentStage() + 1) + " 关" : "单人闯关";
   if (race && !savedStageRun) $("startLabel").textContent = "开始赛车";
   $("dailyLabel").textContent = state.dailyDone ? "每日重练" : "每日挑战";
+  document.querySelector(".splash p").textContent="同题竞速 · 10 题决胜";
   $("wrongTotal").textContent = Object.keys(state.wrong).length;
 }
 function teacherTab(key) {
@@ -10421,6 +10968,449 @@ if (profileStoreCorrupt || teacherStoreCorrupt) {
   toast("本机保存的数据已损坏，原文已备份保留。请联系老师处理，新的进度会重新保存。");
 }
 pageReady();
+;(function() {
+  const api = "https://shiliu-duo-147258.wuzhongxiokk.chatgpt.site/duel", storeKey = "shiliu.live.2";
+  const find = (s) => document.querySelector(s), view = $("duoView");
+  const errMap = { full: "房间已满或对战尚未结束，请换一个号码。", bad: "房间信息无效，请重新输入四位数字。", gone: "房间已关闭或等待超时，请重新加入。", version: "游戏版本已更新，请刷新页面后再试。" };
+  let active = false, room = null, who = null, pending = null, scene = null, raf = 0, frame = 0;
+  let serial = 0, poll = 0, timer = 0, fighter = 0, offset = 0, drawId = "", phaseId = "", saved = [], failures = 0;
+  const questions = new Map(ALLQ.map((q) => [q.id, q]));
+  const now = () => Date.now() + offset;
+  const net = (s) => $("duoNetwork").textContent = s;
+  function hint(msg) {
+    $("duoError").textContent = msg || "";
+    $("duoError").hidden = !msg;
+  }
+  function cache(data) {
+    try {
+      if (data) sessionStorage.setItem(storeKey, JSON.stringify(data));
+      else sessionStorage.removeItem(storeKey);
+    } catch (e) {
+    }
+  }
+  function secret() {
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    return Array.from(bytes, (x) => ("0" + x.toString(16)).slice(-2)).join("");
+  }
+  function step(name) {
+    view.dataset.step = name;
+    $("duoEntry").hidden = !["entry", "waiting"].includes(name);
+    $("duoSetup").hidden = name !== "entry";
+    $("duoWaiting").hidden = name !== "waiting";
+    $("duoGame").hidden = name !== "question" && name !== "review";
+    $("duoResult").hidden = name !== "finished";
+    $("duoNo").textContent = who ? "#" + who.code : "V2.0";
+    $("duoBack").querySelector("span").textContent = name === "entry" ? "返回" : "退出";
+  }
+  function face(n) {
+    return '<i style="background-position:' + portrait(ROSTER[n].id) + '"></i>';
+  }
+  function slots(end) {
+    const a = room.players, me = room.seat;
+    return [me, 1 - me].map((k) => {
+      const p = a[k];
+      const name = p ? (k === me ? "我 · " : "对手 · ") + ROSTER[p.fighter].name : "等待好友";
+      return '<div class="playerSlot">' + (p ? face(p.fighter) : '<i style="background:none">?</i>') + "<b>" + name + "</b><small>" + (!p ? "尚未加入" : end ? p.points + " 分 · 答对 " + p.correct + " 题" : !p.online ? "正在重连" : p.ready ? "已准备" : "未准备") + "</small></div>";
+    }).join("<strong>VS</strong>");
+  }
+  function pickFighter(i) {
+    fighter = i;
+    $("myStyle").textContent = ROSTER[i].style;
+    Array.from($("duoCast").children).forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
+  }
+  $("duoCast").innerHTML = ROSTER.map((p, n) => '<button type="button" data-fighter="' + n + '">' + face(n) + "<b>" + p.name + "</b></button>").join("");
+  $("duoCast").onclick = (e) => {
+    const b = e.target.closest("[data-fighter]");
+    if (b && !who) pickFighter(+b.dataset.fighter);
+  };
+  function writeCode() {
+    const input = $("roomCode");
+    input.value = input.value.replace(/[^0-9]/g, "").slice(0, 4);
+    Array.from($("codeDigits").children).forEach((el, i) => {
+      el.textContent = input.value[i] || "";
+    });
+    $("joinRoom").disabled = !!who || input.value.length !== 4;
+  }
+  $("roomCode").oninput = writeCode;
+  $("randomRoom").onclick = () => {
+    $("roomCode").value = ("000" + Math.floor(Math.random() * 1e4)).slice(-4);
+    writeCode();
+    hint();
+  };
+  $("copyRoom").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(who.code);
+      $("copyRoom").textContent = "已复制";
+    } catch (e) {
+      $("copyRoom").textContent = "请长按房间号复制";
+    }
+  };
+  function reset(msg) {
+    serial++;
+    clearTimeout(poll);
+    clearInterval(timer);
+    stopFilm();
+    if ($("leaveRoom").open) $("leaveRoom").close();
+    who = room = pending = null;
+    phaseId = drawId = "";
+    failures = 0;
+    saved = [];
+    offset = 0;
+    cache(null);
+    step("entry");
+    hint(msg);
+    net("1 V 1");
+    $("joinRoom").textContent = "进入房间";
+    $("roomCode").disabled = $("randomRoom").disabled = false;
+    $("copyRoom").textContent = "复制房间号";
+    writeCode();
+    jumpToTop();
+  }
+  function open() {
+    if (!ensureLocalProfile()) return;
+    active = true;
+    document.body.classList.add("duo-active");
+    view.classList.remove("hidden");
+    $("roomCode").value = "";
+    pickFighter(state.fighter || 0);
+    reset();
+    if (location.protocol === "file:") {
+      hint("双人对战需要联网。请用在线版进入房间，单人模式可离线使用。");
+      const link = document.createElement("a");
+      link.href = $("scanLink").href;
+      link.textContent = " 打开在线版";
+      link.style.color = "#9fffea";
+      $("duoError").appendChild(link);
+      $("roomCode").disabled = $("randomRoom").disabled = true;
+    }
+  }
+  $("openDuo").onclick = open;
+  function begin(data) {
+    who = data;
+    cache(who);
+    hint();
+    net("连接中");
+    $("roomCode").disabled = $("randomRoom").disabled = $("joinRoom").disabled = true;
+    $("joinRoom").textContent = "连接房间中…";
+    request(data.game ? "poll" : "join");
+    clearInterval(timer);
+    timer = setInterval(tick, 100);
+  }
+  $("duoForm").onsubmit = (e) => {
+    e.preventDefault();
+    if (who || !/^\d{4}$/.test($("roomCode").value)) return;
+    begin({ code: $("roomCode").value, key: secret(), fighter });
+  };
+  function packet(op, values) {
+    return JSON.stringify(Object.assign({ v: 2, op, code: who.code, key: who.key, fighter: who.fighter, game: who.game }, values));
+  }
+  function close() {
+    if (who && who.game) fetch(api, { method: "POST", body: packet("leave"), credentials: "omit", keepalive: true }).catch(() => {
+    });
+    reset();
+    active = false;
+    view.classList.add("hidden");
+    document.body.classList.remove("duo-active");
+    renderHome();
+    jumpToTop();
+  }
+  $("duoBack").onclick = () => {
+    if (room && ["question", "review"].includes(room.phase)) openSheet($("leaveRoom"));
+    else close();
+  };
+  $("endDuo").onclick = $("confirmExit").onclick = close;
+  $("cancelExit").onclick = () => $("leaveRoom").close();
+  $("duoReady").onclick = () => {
+    $("duoReady").disabled = true;
+    request("ready");
+  };
+  $("duoAgain").onclick = () => {
+    $("duoAgain").disabled = true;
+    request("again");
+  };
+  function schedule(ms) {
+    clearTimeout(poll);
+    poll = setTimeout(() => request(pending ? "answer" : "poll"), ms);
+  }
+  async function request(op) {
+    if (!active || !who) return;
+    clearTimeout(poll);
+    const stamp = ++serial, since = Date.now();
+    let timeout;
+    try {
+      const ac = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const guard = new Promise((_, reject) => {
+        timeout = setTimeout(() => {
+          if (ac) ac.abort();
+          reject(new Error("network"));
+        }, 7500);
+      });
+      const task = fetch(api, { method: "POST", body: packet(op, pending), credentials: "omit", cache: "no-store", signal: ac ? ac.signal : void 0 }).then((res) => res.json());
+      const next = await Promise.race([task, guard]);
+      if (stamp !== serial || !active) return;
+      if (errMap[next.error]) {
+        if (room && room.phase === "finished" && next.error === "gone") {
+          $("duoAgain").textContent = "对手已离开";
+          $("duoAgain").disabled = true;
+          cache(null);
+          return;
+        }
+        reset(errMap[next.error]);
+        return;
+      }
+      if (next.error === "early") {
+        schedule(160);
+        return;
+      }
+      if (!next.players || !next.players[next.seat]) throw new Error("network");
+      failures = 0;
+      hint();
+      const rtt = Date.now() - since, delta = next.now - Date.now() + Math.min(rtt / 2, 800);
+      offset = !room || Math.abs(offset - delta) > 1500 ? delta : offset * 0.8 + delta * 0.2;
+      if (who.game !== next.game) {
+        who.game = next.game;
+        saved = [];
+        cache(who);
+      }
+      room = next;
+      if (pending && (room.game !== pending.game || room.index !== pending.index || room.phase !== "question" || room.locked[room.seat])) pending = null;
+      const foe = room.players[1 - room.seat];
+      net(!foe ? "等待好友" : foe.online ? "已连接" : "对手掉线");
+      present();
+      if (room.phase === "finished" && (!room.players[room.seat].ready || room.players.some((p) => p.departed))) return;
+      let ms = room.phase === "waiting" ? 1100 : room.phase === "question" ? room.locked[room.seat] ? 540 : 1050 : 1200;
+      if (room.phase === "review" || room.phase === "question") ms = Math.min(ms, Math.max(140, room.end - now() + 35));
+      if (pending) ms = 200;
+      schedule(ms);
+    } catch (ex) {
+      if (stamp !== serial || !active) return;
+      failures++;
+      net("重连中");
+      if (!room && failures >= 2) {
+        reset("暂时无法连接房间服务，请检查网络后重试。可返回大厅继续单人练习。");
+        return;
+      }
+      hint("正在重新连接房间，倒计时仍在继续…");
+      if (failures > 6) {
+        reset("连接中断，请重新进入房间。");
+        return;
+      }
+      clearTimeout(poll);
+      poll = setTimeout(() => request(pending ? "answer" : op), Math.min(2600, failures * 700));
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && active && room && room.phase !== "finished") request(pending ? "answer" : "poll");
+  });
+  function stopFilm() {
+    cancelAnimationFrame(raf);
+    if (scene) scene.dispose();
+    scene = null;
+    frame = 0;
+  }
+  function film() {
+    if (scene) return;
+    const c = $("duoCanvas"), g = c.getContext("2d");
+    if (!g) return;
+    const me = room.players[room.seat], foe = room.players[1 - room.seat];
+    const info = { player: me.fighter, enemy: ROSTER[foe.fighter].id - 1, stage: 0, mode: "classic", launched: true, reduced: reduceFX.matches };
+    fetchStage(0);
+    scene = createDuelScene();
+    let age = 0;
+    function stepFrame(t) {
+      if (!scene || !room) return;
+      raf = requestAnimationFrame(stepFrame);
+      if (document.hidden || t - frame < (info.reduced ? 180 : 22)) return;
+      let w = c.clientWidth, h = c.clientHeight;
+      if (!w || !h) return;
+      const dt = Math.min((t - frame) / 1e3, 0.06);
+      frame = t;
+      age += dt;
+      const ratio = Math.min(1.7, window.devicePixelRatio || 1), W = Math.round(w * ratio), H = Math.round(h * ratio);
+      if (c.width !== W || c.height !== H) {
+        c.width = W;
+        c.height = H;
+        g.setTransform(W / w, 0, 0, H / h, 0, 0);
+      }
+      try {
+        scene.draw(g, w, h, age, dt, info);
+      } catch (e) {
+        stopFilm();
+        c.classList.add("still");
+      }
+    }
+    raf = requestAnimationFrame(stepFrame);
+  }
+  function board() {
+    const me = room.seat, locked = room.locked;
+    $("duoBoard").innerHTML = [me, 1 - me].map((k) => {
+      const p = room.players[k];
+      return '<div class="duoSide' + (k === me ? "" : " foe") + '">' + face(p.fighter) + "<div><b>" + (k === me ? "我" : "对手") + " · " + ROSTER[p.fighter].name + "</b><strong>" + p.points + " 分</strong><small>" + (room.phase === "review" ? room.last.gain[k] ? "答对了" : room.last.choice[k] < 0 ? "超时" : "答错了" : locked[k] ? "已锁定" : "作答中") + "</small></div></div>";
+    }).join("");
+  }
+  function prompt(q, order) {
+    $("duoStem").textContent = qText(q);
+    $("duoKind").textContent = (q.id >= 2e3 ? "情境挑战" : qType(q) === "j" ? "判断题" : "选择题") + "　·　" + STAGES[q.stage].name;
+    const opts = qType(q) === "j" ? ["正确", "错误"] : q.raw[3];
+    $("duoOptions").className = order.length === 2 ? "binary" : "";
+    $("duoOptions").innerHTML = order.map((n, i) => '<button type="button" disabled data-dpick="' + i + '"><span>' + "ABCD"[i] + "</span><b>" + esc(opts[n]) + "</b></button>").join("");
+    $("duoReveal").hidden = true;
+    $("duoHit").hidden = true;
+    find("#duoRound b").textContent = ("0" + (room.index + 1)).slice(-2) + " / 10";
+    jumpToTop();
+  }
+  function tick() {
+    if (!room || !["question", "review"].includes(room.phase)) return;
+    const me = room.seat, begin2 = room.start - now(), left = Math.max(0, Math.ceil((room.end - now()) / 1e3)), review = room.phase === "review";
+    $("duoQuestion").style.visibility = begin2 > 0 ? "hidden" : "visible";
+    const str = begin2 > 0 ? "准备" : String(Math.min(20, left));
+    if ($("duoClock").textContent !== str) $("duoClock").textContent = str;
+    $("duoClock").classList.toggle("warn", !review && left < 6);
+    const locked = room.locked[me], off = review || begin2 > 0 || left === 0 || !!pending || locked;
+    const tag = review ? "下一回合" : begin2 > 0 ? "准备开始" : locked ? "等待对手" : "答题中";
+    find("#duoRound span").textContent = review && room.index === 9 ? "即将结算" : tag;
+    Array.from($("duoOptions").children).forEach((button, i) => {
+      if (button.disabled !== off) button.disabled = off;
+      if (!review) button.classList.toggle("picked", !!pending && pending.option === i || locked && +who.pick === i && who.index === room.index);
+    });
+    let msg = "";
+    if (review) {
+      const tail = left + " 秒后" + (room.index === 9 ? "结算" : "自动换题");
+      msg = (room.last.gain[me] ? "答对了  +" + room.last.gain[me] + " 分" : "本题未得分") + "　" + tail;
+      find("#duoReveal small").textContent = tail + "，结束后可回看解析";
+    } else if (begin2 > 0) {
+      const first = room.index === 0;
+      msg = first ? "双方已准备，倒计时结束后开始" : "准备下一题";
+      $("duoHit").hidden = !first;
+      $("duoHit").textContent = Math.min(3, Math.ceil(begin2 / 1e3));
+    } else {
+      $("duoHit").hidden = true;
+      msg = !left ? "时间到，正在结算" : pending ? "提交中…" : locked ? "已锁定，等待对手作答" : room.locked[1 - me] ? "对手已作答，轮到你了" : "选择答案，提交后不可修改";
+    }
+    if ($("duoStatus").textContent !== msg) $("duoStatus").textContent = msg;
+  }
+  function choose(n) {
+    if (!room || room.phase !== "question" || pending || room.locked[room.seat] || now() < room.start || now() >= room.end || n >= room.question.order.length) return;
+    who.pick = n;
+    who.index = room.index;
+    cache(who);
+    pending = { option: n, index: room.index, game: room.game };
+    tick();
+    request("answer");
+  }
+  $("duoOptions").onclick = (e) => {
+    const btn = e.target.closest("[data-dpick]");
+    if (btn) choose(+btn.dataset.dpick);
+  };
+  document.addEventListener("keydown", (e) => {
+    if (!active || !room || room.phase !== "question" || e.repeat || $("leaveRoom").open) return;
+    const n = "abcd1234".indexOf(e.key.toLowerCase());
+    if (n >= 0) {
+      e.preventDefault();
+      choose(n % 4);
+    }
+  });
+  function remember(entry, n) {
+    if (saved[n] !== void 0) return;
+    saved[n] = entry.gain[room.seat] > 0;
+    if (!saved[n]) {
+      const key = "shiliu.miss." + room.game + "." + n;
+      try {
+        if (sessionStorage.getItem(key)) return;
+        sessionStorage.setItem(key, "1");
+      } catch (e) {
+      }
+      registerWrong(entry.qid);
+      saveProgress();
+    }
+  }
+  function reveal(q) {
+    const { last, index, seat: me } = room, points = last.gain[me], other = last.gain[1 - me];
+    remember(last, index);
+    Array.from($("duoOptions").children).forEach((button, i) => {
+      button.className = i === last.answer ? "right" : i === last.choice[me] ? "wrong" : "";
+    });
+    $("duoReveal").hidden = !!points;
+    if (!points) {
+      find("#duoReveal b").textContent = (last.choice[me] === -1 ? "超时" : "答错了") + "　正确答案 " + "ABCD"[last.answer] + ". " + correctText(q);
+      find("#duoReveal p").textContent = qExplain(q);
+    }
+    const win = points > other || points === other && room.players[me].points >= room.players[1 - me].points;
+    if (scene && (points || other)) {
+      scene.hit({ index, actor: room.players[me].fighter, style: index % 6, right: win, super: (index + 1) % 3 === 0 || index === 9, tier: Math.min(4, index + 1), crit: true, combo: 3, last: index === 9, win });
+    }
+    $("duoHit").hidden = false;
+    $("duoHit").textContent = points === other ? points ? "平分秋色" : "双方未得分" : win ? "命中  +" + points : "对手命中  +" + other;
+    if (points) sndHit(index % 3 === 2);
+    else sndHurt();
+    jumpToTop();
+  }
+  function finish() {
+    stopFilm();
+    if ($("leaveRoom").open) $("leaveRoom").close();
+    const me = room.seat, mine = room.players[me], opp = room.players[1 - me], diff = mine.points - opp.points;
+    const left = room.abandoned != null;
+    find("#finishHero h2").textContent = left ? room.abandoned === me ? "已离开对战" : "对手离开，你赢了" : diff === 0 ? "平分秋色" : diff > 0 ? "对战胜利" : "惜败一局";
+    $("duoTotals").innerHTML = slots(true);
+    find("#finishHero p").textContent = mine.ready ? "等待对手接受再战" : left ? "本局已结束" : opp.ready ? "对手邀请你再战" : "本局共 " + room.log.length + " 题";
+    $("duoAgain").hidden = left;
+    $("duoAgain").disabled = mine.ready || !!opp.departed;
+    $("duoAgain").textContent = opp.departed ? "对手已离开" : mine.ready ? "已准备" : "再来一局";
+    if (opp.departed && !left) find("#finishHero p").textContent = "对手已离开，战绩仍可查看";
+    $("duoReview").innerHTML = "<h3>本局回顾</h3>" + room.log.map((h, i) => {
+      remember(h, i);
+      const q = questions.get(h.qid);
+      return "<details><summary>" + (h.gain[me] ? "✓ " : "× ") + (i + 1) + ". " + esc(qText(q)) + "</summary><p>正确答案　" + "ABCD"[h.answer] + ". " + esc(correctText(q)) + "</p><p>" + esc(qExplain(q)) + "</p></details>";
+    }).join("");
+    saveProgress();
+  }
+  function present() {
+    const name = room.phase, id = room.game + "-" + room.index, update = phaseId !== id + name;
+    step(name);
+    if (name === "waiting") {
+      const mine = room.players[room.seat];
+      $("waitingNumber").textContent = who.code;
+      $("waitingPair").innerHTML = slots(false);
+      $("waitingPrompt").textContent = room.players.length === 1 ? "把上面的房间号告诉好友，等对方加入。" : mine.ready ? "等待好友准备…" : "好友已到，双方准备后自动开赛。";
+      $("duoReady").disabled = mine.ready;
+      $("duoReady").textContent = mine.ready ? "已准备" : "准备对战";
+      if (update) jumpToTop();
+    } else if (name === "finished") {
+      finish();
+      if (update) jumpToTop();
+    } else {
+      const q = questions.get(room.question.qid);
+      if (!q) {
+        reset(errMap.version);
+        return;
+      }
+      film();
+      if (drawId !== id) {
+        drawId = id;
+        prompt(q, room.question.order);
+      }
+      board();
+      if (name === "review" && update) reveal(q);
+      $("duoTrack").innerHTML = Array.from({ length: room.total }, (_, i) => '<i class="' + (saved[i] != null ? saved[i] ? "hit" : "miss" : i === room.index ? "current" : "") + '"></i>').join("");
+      tick();
+    }
+    phaseId = id + name;
+  }
+  try {
+    const x = JSON.parse(sessionStorage.getItem(storeKey));
+    if (x && /^\d{4}$/.test(x.code) && /^[a-f0-9]{32}$/.test(x.key) && x.game && location.protocol !== "file:") {
+      open();
+      $("roomCode").value = x.code;
+      pickFighter(x.fighter);
+      writeCode();
+      begin(x);
+    }
+  } catch (e) {
+  }
+})();
+
 </script>
 </body>
 </html>
