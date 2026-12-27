@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>石榴体育竞技场 2.1.1 · 双人对战</title>
-<meta name="application-version" content="2.1.1">
+<title>石榴体育竞技场 2.2.0 · 双人对战</title>
+<meta name="application-version" content="2.2.0">
 <meta name="description" content="双人同题对战，四位房间号。1,100 道体育理论练习题，答对自动换题，答错查看解析。可选经典对战、极速赛车、机甲夺点、峡谷推塔和限时突袭，进度保存在本机。">
 <style>
 :root{
@@ -1746,7 +1746,7 @@ setTimeout(function(){
    <div class="welcome">
     <section class="splash">
      <div class="versus-art" aria-hidden="true"><i></i><b>VS</b><i></i></div>
-     <div class="season"><i data-icon="trophy"></i>好友擂台<span>V2.1.1</span></div>
+     <div class="season"><i data-icon="trophy"></i>好友擂台<span>V2.2.0</span></div>
      <h1>双人<em>对战</em></h1>
      <p>同题竞速 · 最多 10 题</p>
      <div class="hero-cta">
@@ -1800,6 +1800,13 @@ setTimeout(function(){
     <h2>闯关地图</h2><span class="map-count" id="mapCount"></span>
     <button class="buff-btn" id="buffBtn"><i data-icon="shield"></i><span id="buffLabel"></span><i data-icon="down"></i></button>
    </div>
+      <details id="cloudPanel" hidden style="margin:0 0 14px;padding:10px 14px;background:#191a32;border:1px solid #343754;border-radius:14px;color:#cac5ef;font-size:14px;line-height:1.7">
+       <summary style="cursor:pointer;color:#98f4dd">我的存档 · <span id="syncInfo" role="status">正在检查备份</span></summary>
+       <p>闯关进度自动保存在本机，联网时加密备份。每次同步后保留 30 天。请单独保存恢复码，清理缓存或更换浏览器时用它找回进度。请勿分享。</p>
+       <button class="btn ghost" id="saveCode">复制恢复码</button>
+       <button class="btn ghost" id="recoverCloud">用恢复码找回</button>
+       <input hidden readonly id="privateCode" aria-label="私人恢复码" style="width:100%;font-size:15px;margin-top:8px">
+      </details>
    <div id="stageGrid" class="stages"></div>
    <div class="mini-links"><button data-go="train"><i data-icon="book"></i>先学后练<i data-icon="right"></i></button><button id="wrongShortcut"><i data-icon="wrong"></i>错题本<span id="wrongTotal"></span><i data-icon="right"></i></button><button id="advancedShortcut"><i data-icon="bolt"></i>进阶挑战<i data-icon="right"></i></button></div>
   </div>
@@ -2156,7 +2163,7 @@ setTimeout(function(){
 <section id="duoView" class="hidden" aria-label="双人对战">
  <div class="duo-nav">
   <button id="duoBack" type="button" aria-label="退出双人对战"><i data-icon="back"></i><span>返回</span></button>
-  <h1>双人对战 <small id="duoNo">V2.1.1</small></h1>
+  <h1>双人对战 <small id="duoNo">V2.2.0</small></h1>
   <span id="duoNetwork">1 V 1</span>
  </div>
  <div id="duoError" role="status" hidden></div>
@@ -2994,7 +3001,7 @@ exp8-65", 1564]], ["j", 2, "排球轮到后排后，队员就不能再拦网和�
 "运动恢复通识：恢复的必要性。", ["睡眠与恢复", "exp6-44", 1413]], ["j", 2, "心理压力大、睡不好，也会影响运动表现。", 1, "压力大、睡不好会让注意力下降，运动时动作容易失误，要学会放松。", "心理健康通识：压力、睡眠与运动表现。", ["睡眠与恢复", "exp6-45", 1414]], ["j", 2, "深睡时生长激素分泌较多，有助于生长发育。", 1, "深睡时生长激素分泌较多，能帮助长高和修复肌肉，所以要睡得深。", "运动科学通识：深睡与生长激素。", ["睡眠与恢复", "exp6-46", 1415]], ["j", 2, "运动后大量喝冰水能加快恢复。", 0, "大量喝冰水不能加快恢复，还可能刺激肠胃，少量多次喝温水更好。", "运动营养通识：运动后补水的误区。", ["睡眠与恢复", "exp6-47", 1416]], ["j", 3, "疲劳时坚持高强度训练是意志坚强的表现，值得提倡。", 0, "疲劳时硬撑高强度训练容易受伤，真正的坚强是懂得减量休息、科学恢复。", "运动安全通识：疲劳时硬撑的危害。", ["睡眠与恢复", "exp6-48", 1417]], ["j", 3, "睡眠不足会让情绪变差、容易急躁。", 1, "睡不够情绪容易变差，运动时更急躁，学会保证睡眠就是管理情绪。", "心理健康通识：睡眠与情绪的关系。", ["睡眠与恢复", "exp6-49", 1418]], ["j", 3, "运动时间越晚越好，半夜运动不影响睡眠。", 0, "半夜运动会打乱生物钟，让人更难入睡，运动最好安排在白天或傍晚。", "作息通识：运动时间的误区。", ["睡眠与恢复", "exp6-50", 1419]], ["j", 3, "轻活动和拉伸属于积极恢复，能帮助身体恢复。", 1, "慢走、轻拉伸能促进血液循环，属于积极恢复，比一直躺着效果更好。", "运动恢复通识：积极恢复的作用。", ["睡眠与恢复", "exp6-51", 1420]], ["j", 3, "睡前看手机不会影响入睡。", 0, "手机蓝光会抑制褪黑素，让大脑以为还是白天，睡前看手机更难入睡。", "运动科学通识：蓝光对入睡的影响。", ["睡眠与恢复", "exp6-52", 1421]], ["j", 3, "长期过度训练、休息不够，会让成绩下滑、容易生病。", 1, "练太多睡不够会让身体一直疲劳，成绩下滑还容易生病，要及时减量。", "运动训练通识：过度训练的危害。", ["睡眠与恢复", "exp6-53", 1422]], ["j", 3, "运动后肌肉酸痛一两天内逐渐缓解是常见现象。", 1, "运动后酸痛一两\
 天内逐渐缓解是常见现象，拉伸和轻活动能帮助恢复。", "运动恢复通识：延迟性肌肉酸痛。", ["睡眠与恢复", "exp6-54", 1423]], ["j", 3, "睡眠对记住新学的运动动作有帮助。", 1, "睡觉时大脑会整理白天学的动作，新学的动作记得更牢，要睡好觉。", "运动科学通识：睡眠与动作记忆。", ["睡眠与恢复", "exp6-55", 1424]], ["j", 3, "只要周末补觉一次，就能还清一周的睡眠债。", 0, "每天少睡攒下的睡眠债，一次补觉还不清，恢复规律作息才最重要。", "作息通识：睡眠债的误区。", ["睡眠与恢复", "exp6-56", 1425]], ["j", 3, "运动损伤后保证睡眠，有助于伤口和组织修复。", 1, "睡眠充足时身体修复组织更快，受伤后好好睡觉，恢复也会更快，别熬夜。", "运动康复通识：睡眠与损伤恢复。", ["睡眠与恢复", "exp6-57", 1426]], ["j", 3, "经常熬夜的人免疫力会下降，更容易感冒。", 1, "长期熬夜会让免疫力下降，更容易感冒生病，运动状态也会跟着变差。", "健康通识：熬夜与免疫力。", ["睡眠与恢复", "exp6-58", 1427]], ["j", 3, "睡前喝浓茶、浓咖啡有助于睡眠。", 0, "浓茶、浓咖啡含咖啡因，会让人兴奋、推迟入睡，睡前别喝这些，以免失眠。", "运动营养通识：咖啡因与睡眠。", ["睡眠与恢复", "exp6-59", 1428]], ["j", 3, "固定时间睡觉和起床，比每天时间乱睡更有利于恢复。", 1, "固定时间睡觉和起床，能让生物钟稳定，身体恢复得更好、状态更稳。", "作息通识：规律作息的好处。", ["睡眠与恢复", "exp6-60", 1429]], ["c", 2, "太极拳练习时，最讲究的是什么？", ["动作缓慢连贯、呼吸配合、重心平稳转移", "动作越快越好", "只练手臂不动腿", "屏住呼吸发力"], 0, "太极拳讲究动作缓慢连贯、呼吸配合、重心平稳转移，练得快、屏住呼吸都会失去太极拳锻炼身心的作用。", "太极拳通识", ["进阶专项 · 传统体育", "exp8-44", 1543]], ["c", 3, "踢毽子想练出连续花式，最关键的基础是什么？", ["先把单脚连续踢稳，再加花式动作", "直接练最难的花式", "踢得越高越好", "只用一只脚踢"], 0, "踢毽子练花式要先把单脚连续踢稳，有了稳定的基本功再加花式动作，直接练最难的容易摔倒还练不成。", "踢毽子进阶通识", ["进阶专项 · 传统体育",
 "exp8-45", 1544]], ["c", 2, "赛龙舟时全队划桨最整齐，关键靠什么？", ["听鼓点统一节奏，全队动作一致", "各人按自己的速度划", "只看前排队员", "划得越快越好"], 0, "赛龙舟要听鼓点统一节奏、全队动作一致，各人按自己速度划会互相抵消力量，船反而跑得更慢。", "赛龙舟配合通识", ["进阶专项 · 传统体育", "exp8-46", 1545]], ["c", 1, "观看高水平比赛时，观众在运动员准备关键动作时应该怎么做？", ["保持安静，不发出突然的声响干扰运动员", "大声喊加油", "用闪光灯拍照", "站起来挡住别人"], 0, "运动员准备关键动作时观众要保持安静，不发出突然声响干扰，大声喊叫或闪光灯都可能影响运动员发挥。", "观赛礼仪通识", ["进阶专项 · 传统体育", "exp8-47", 1546]], ["c", 1, "奥运会颁奖仪式上奏国歌时，观众和运动员最得体的表现是？", ["起立肃立、面向国旗，表达尊重", "继续聊天走动", "拿出手机大声说话", "提前离场"], 0, "奏国歌时要起立肃立、面向国旗表达尊重，聊天走动或提前离场都是对仪式和运动员的不尊重。", "颁奖礼仪通识", ["进阶专项 · 传统体育", "exp8-48", 1547]], ["j", 3, "太极拳讲究动作缓慢连贯、呼吸配合、重心平稳转移，练得越快效果越好。", 0, "太极拳讲究动作缓慢连贯、呼吸配合、重心平稳转移，练得快、屏住呼吸都会失去太极拳锻炼身心的作用。", "太极拳通识", ["进阶专项 · 传统体育", "exp8-79", 1578]], ["j", 3, "赛龙舟时全队听鼓点统一节奏、动作一致，比各人按自己速度划更有效。", 1, "赛龙舟要听鼓点统一节奏、全队动作一致，各人按自己速度划会互相抵消力量，船反而跑得更慢。", "赛龙舟配合通识", ["进阶专项 · 传统体育", "exp8-80", 1579]]]];
-const ARENA_VERSION="2.1.1";
+const ARENA_VERSION="2.2.0";
 const CASES_V2=[[["c",3,"接力队想比较两种交接方法。哪组测试最能判断方法本身的效果？",["同组队员同距离，交替测试两种方法","甲组练旧法，乙组练新法各跑一次","旧法跑直道，新法跑弯道各三次","旧法在训练前测，新法在结束时测"],0,"交替测试能减少顺序和疲劳的影响，人员、距离等条件也要尽量相同。","目标与评价",["情境挑战 · 目标与评价","v2-2000",2000]],
 ["c",3,"定点投篮从 20 投 8 中变成 30 投 15 中，命中率提高了多少个百分点？",["7 个","10 个","15 个","25 个"],1,"两次命中率是 40% 和 50%，相差 10 个百分点。","目标与评价",["情境挑战 · 目标与评价","v2-2001",2001]],
 ["c",3,"达标规则是连续三次每次至少跳 90 个。谁已达标？",["89、96、98","97、98、88","92、90、91","90、89、99"],2,"这里看的是每一次是否达标，等于 90 也算，不能用平均数代替。","目标与评价",["情境挑战 · 目标与评价","v2-2002",2002]],
@@ -3363,6 +3370,7 @@ function applyStateData(s) {
     return !!x;
   });
   var o;
+  state.passed.forEach((pass,i)=>{if(pass)state.unlocked=Math.max(state.unlocked,Math.min(STAGES.length,i+2))});
   if (o = obj(s.wrong)) state.wrong = o;
   if (o = obj(s.medals)) state.medals = o;
   state.hadWrong = !!s.hadWrong;
@@ -3535,7 +3543,9 @@ function persistProfileStore() {
     }
   }
 }
+var progressGuard=null,progressSaved=null,progressReset=null;
 function saveProgress() {
+  if(progressGuard&&progressGuard())return false;
   if (!currentProfile) return;
   try {
     var run = null;
@@ -3553,6 +3563,7 @@ function saveProgress() {
     profileStore.currentId = currentProfile.id;
     var ok = persistProfileStore();
     setSaveStatus(ok);
+    if(progressSaved)progressSaved();
     return ok;
   } catch (e) {
     setSaveStatus(false);
@@ -3668,7 +3679,9 @@ function loadProfiles() {
   profileStore.currentId = rec.id;
   try {
     applyProfile(rec);
+    if (!rec.progress) rec.updatedAt=0;
   } catch (e) {
+    backupCorruptStore(PROFILE_KEY,raw);rec.updatedAt=0;
     currentProfile = { id: rec.id, name: rec.name, className: rec.className, auto: !!rec.auto };
     state = freshState();
     savedStageRun = null;
@@ -3678,7 +3691,7 @@ function loadProfiles() {
     state.bankVersion = BANK_VERSION;
     delete rec._freshBank;
   }
-  saveProgress();
+  if(!rec.progress){rec.progress=serializeState();persistProfileStore()}
 }
 function makeSalt() {
   var a = new Uint8Array(8);
@@ -11060,7 +11073,8 @@ function refreshLobby() {
   decorateTeamLobby();
   $("mapCount").textContent = "已通关 " + state.passed.filter(Boolean).length + " / " + STAGES.length;
   $("startLabel").textContent = savedStageRun ? "继续闯关" : state.unlocked > 1 ? "挑战第 " + (currentStage() + 1) + " 关" : "单人闯关";
-  if (race && !savedStageRun) $("startLabel").textContent = "开始赛车";
+  if (race && !savedStageRun && state.unlocked===1) $("startLabel").textContent = "开始赛车";
+  if(savedStageRun)$("startLabel").textContent="继续第 "+(savedStageRun.stageIdx+1)+" 关";
   $("freshCount").textContent="剩余新题 "+(allGroups.size-seenGroupsNow().size)+" 道 · 相同题意合并计算";
   $("dailyLabel").textContent = state.dailyDone ? "每日重练" : "每日挑战";
   document.querySelector(".splash p").textContent="同题竞速 · 最多 10 题";
@@ -11090,7 +11104,7 @@ function closeResetModal() {
 var rb = $("resetBtn");
 if (rb) rb.addEventListener("click", function() {
   if (!ensureLocalProfile()) return;
-  $("resetModalText").textContent = "将清空本机的经验、金币、星级、勋章、错题本、每日挑战和未完成的关卡。已见题号会保留，重新开始也会避开旧题。清除后无法撤销。";
+  $("resetModalText").textContent = "将清空本机的经验、金币、星级、勋章、错题本、每日挑战和未完成的关卡。已见题号会保留。本机将改用新恢复码，如需保留旧云存档，请先复制原恢复码。";
   $("resetModal").classList.remove("hidden");
   $("resetCancelBtn").focus();
 });
@@ -11105,6 +11119,7 @@ $("resetConfirmBtn").addEventListener("click", function() {
   stopTimer();
   var sound = state.sound, bankVersion = state.bankVersion, bankUpdatedAt = state.bankUpdatedAt;
   state = freshState();
+  if(progressReset)progressReset();
   state.sound = sound;
   state.bankVersion = bankVersion;
   state.bankUpdatedAt = bankUpdatedAt;
@@ -11189,8 +11204,181 @@ show("home");
 if (profileStoreCorrupt || teacherStoreCorrupt) {
   toast("本机保存的数据已损坏，原文已备份保留。请联系老师处理，新的进度会重新保存。");
 }
+// One independent backup per local learner. No names or analytics identifiers go online.
+function installContinuity(){
+  const id=currentProfile.id, hash=sha256Hex(id), slot="shiliu.checkpoint."+hash;
+  const cloud=location.origin==="https://boy147258.github.io"&&!window.SHILIU_LAN&&window.crypto&&crypto.subtle;
+  let db,seed="",stamp=0,rev=null,ready=false,stale=false,busy=false,dirty=false,timer,epoch=0,waiting=null;
+  const msg=t=>$("syncInfo").textContent=t;
+  const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+  const put=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+  const parse=v=>{try{return JSON.parse(v)}catch(e){return null}};
+  const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
+  const valid=v=>/^[0-9a-f]{32}$/.test(v);
+  const record=()=>profileStore.profiles[id];
+  const pack=()=>{
+    const rec=record(),p=Object.assign({},rec.progress);
+    for(const k of ["records","taskDone","dailyCounts","wrongMeta","qStats"])delete p[k];
+    return {p,run:rec.savedRun,seen:[...seenQuestionIds()],stamp};
+  };
+  function active(){return session||pendingMatch||document.body.classList.contains("duo-active")}
+  function better(x){
+    const p=x.p;
+    return p.unlocked>state.unlocked||p.unlocked===state.unlocked&&
+      (p.totalAnswered>state.totalAnswered||p.totalAnswered===state.totalAnswered&&x.stamp>stamp);
+  }
+  function apply(x){
+    if(!x||!x.p||!Array.isArray(x.seen)||!Number.isSafeInteger(x.stamp))throw Error();
+    rememberSeen(x.seen);
+    if(!better(x))return;
+    if(active()){waiting=x;msg("发现更高进度，返回大厅后恢复");return}
+    const rec=record(),p=rec.progress||{};
+    const next=Object.assign({},p,x.p);
+    next.wrong=Object.assign({},p.wrong,x.p.wrong);
+    applyStateData(next);
+    savedStageRun=restoreRun(x.run);
+    stamp=x.stamp;rec.progress=serializeState();rec.savedRun=snapshotRun(savedStageRun);rec.updatedAt=stamp;
+    persistProfileStore();if(ready)last=get(PROFILE_KEY);renderHome();toast("已恢复进度 · 第 "+(currentStage()+1)+" 关");
+  }
+  function local(){
+    if(stale||!ready||currentProfile.id!==id)return;
+    const row={seed,data:pack()};
+    put(slot,JSON.stringify(row));
+    if(db)try{db.transaction("backups","readwrite").objectStore("backups").put(row,slot)}catch(e){}
+  }
+  function backupDB(){
+    return new Promise(resolve=>{
+      const r=indexedDB.open("shiliu-progress",1);
+      r.onupgradeneeded=()=>r.result.createObjectStore("backups");
+      r.onerror=r.onblocked=()=>resolve(null);
+      r.onsuccess=()=>{db=r.result;const q=db.transaction("backups").objectStore("backups").get(slot);
+        q.onsuccess=()=>resolve(q.result);q.onerror=()=>resolve(null)};
+    });
+  }
+  const enc=new TextEncoder();
+  async function cipher(code){
+    const raw=await crypto.subtle.digest("SHA-256",enc.encode("shiliu-save-v1/"+code));
+    return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["encrypt","decrypt"]);
+  }
+  async function rpc(code,extra){
+    const api=window.ARENA_METRICS;
+    if(!api)throw Error();
+    const ctrl=typeof AbortController==="function"?new AbortController():null;
+    const timeout=setTimeout(()=>{if(ctrl)ctrl.abort()},12500);
+    let res;try{res=await fetch(api.url+"/rest/v1/rpc/arena_save",{signal:ctrl?ctrl.signal:undefined,method:"POST",credentials:"omit",cache:"no-store",keepalive:true,
+      headers:{apikey:api.key,"Content-Type":"application/json"},
+      body:JSON.stringify(Object.assign({ticket:sha256Hex("shiliu-slot/"+code)},extra))});}finally{clearTimeout(timeout)}
+    if(!res.ok)throw Error();
+    return res.json();
+  }
+  async function read(code){
+    const x=await rpc(code);
+    if(!x.payload)return null;
+    const buf=Uint8Array.from(atob(x.payload),c=>c.charCodeAt(0));
+    const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(0,12)},await cipher(code),buf.slice(12));
+    return {data:JSON.parse(new TextDecoder().decode(plain)),rev:x.revision};
+  }
+  function schedule(ms){clearTimeout(timer);timer=setTimeout(sync,ms)}
+  async function sync(){
+    if(!ready||busy||stale||!cloud||!dirty||currentProfile.id!==id)return;
+    const code=seed,generation=epoch;
+    busy=true;dirty=false;
+    try{
+      if(rev===null){
+        const old=await read(code);
+        if(generation!==epoch||stale)return;
+        if(old){rev=old.rev;apply(old.data);local()}
+        if(!old&&record().progress.totalAnswered===0&&!record().savedRun&&record().progress.playMode==="classic"&&!seenQuestionIds().size){msg("开始闯关后自动备份");return}
+      }
+      if(waiting)return;
+      const data=pack();
+      if(!data.p.totalAnswered&&!data.run&&data.p.unlocked<=1&&data.p.playMode==="classic"&&!data.seen.length&&!rev){msg("开始闯关后自动备份");return}
+      const iv=crypto.getRandomValues(new Uint8Array(12));
+      let text=JSON.stringify(data);
+      if(enc.encode(text).length>35000){delete data.p.wrong;delete data.p.questClaimed;delete data.p.weeklyClaimed;text=JSON.stringify(data)}
+      const encrypted=await crypto.subtle.encrypt({name:"AES-GCM",iv},await cipher(code),enc.encode(text));
+      if(generation!==epoch||stale)return;
+      const payload=btoa(String.fromCharCode(...iv,...new Uint8Array(encrypted)));
+      const result=await rpc(code,{payload,expected:rev});
+      if(generation!==epoch)return;
+      if(result.conflict){rev=null;dirty=true;schedule(2000);return}
+      rev=result.revision;
+      msg("云端已备份 · 有效期 30 天");
+    }catch(e){
+      if(generation===epoch){dirty=true;msg("云端暂未同步，联网后重试");schedule(45000);return}
+    }finally{busy=false;if(dirty&&generation!==epoch)schedule(500)}
+    if(dirty)schedule(1500);
+  }
+  const prior=parse(get(slot));
+  stamp=record().updatedAt||0;
+  seed=prior&&valid(prior.seed)?prior.seed:"";
+  if(prior&&prior.data)try{apply(prior.data)}catch(e){}
+  let last=get(PROFILE_KEY);
+  function conflict(){
+    if(stale)return true;
+    const raw=get(PROFILE_KEY);
+    if(raw&&raw!==last){
+      const other=parse(raw);
+      if(other&&other.profiles&&other.profiles[id]&&other.profiles[id].updatedAt>=stamp){
+        stale=true;msg("另一页面已更新进度，请刷新后继续");return true;
+      }
+    }
+    return false;
+  }
+  progressGuard=conflict;
+  progressSaved=function(){
+    if(stale||!record())return;
+    last=get(PROFILE_KEY);
+    stamp=record().updatedAt;
+    local();dirty=true;schedule(document.hidden||session&&session._settled?0:800);
+  };
+  progressReset=function(){
+    $("privateCode").hidden=true;$("privateCode").value="";epoch++;seed=cloud?uid():"";rev=null;waiting=null;
+    stamp=Date.now();ready=true;stale=false;
+  };
+  window.addEventListener("online",()=>{dirty=true;sync()});
+  window.addEventListener("pagehide",()=>{if(!conflict())sync()});
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden){if(session&&session.mode==="stage")saveProgress();sync()}
+    else if(!active()&&conflict())location.reload();
+  });
+  window.addEventListener("pageshow",e=>{if(e.persisted&&!active()&&conflict())location.reload()});
+  window.addEventListener("storage",e=>{if(e.key===PROFILE_KEY&&e.newValue&&!active()&&!document.hidden&&conflict())location.reload()});
+  setInterval(()=>{if(waiting&&!active()&&!stale&&document.body.dataset.view==="home"){const x=waiting;waiting=null;apply(x);last=get(PROFILE_KEY);local();dirty=true;sync()}},2000);
+  $("cloudPanel").hidden=!cloud;
+  $("saveCode").onclick=async()=>{
+    if(!ready||!seed){toast("正在检查本机存档，请稍后再试");return}
+    $("privateCode").value=seed;$("privateCode").hidden=false;$("privateCode").select();
+    try{await navigator.clipboard.writeText(seed);toast("恢复码已复制，请私下保存")}catch(e){}
+    dirty=true;sync();
+  };
+  $("recoverCloud").onclick=async()=>{
+    let code=prompt("输入本人的 32 位恢复码。只会恢复更高或更新的进度。");
+    if(!code)return;
+    code=code.trim().toLowerCase();
+    if(!ready||!valid(code)){toast("请检查恢复码，稍后再试");return}
+    try{
+      const old=await read(code);
+      if(!old){toast("没有找到有效存档，请检查恢复码或有效期");return}
+      if(active()||stale||!better(old.data)){toast("本机进度已更新，未覆盖");return}
+      if(!confirm("恢复到第 "+old.data.p.unlocked+" 关，已答 "+old.data.p.totalAnswered+" 题。确认继续？"))return;
+      $("privateCode").hidden=true;$("privateCode").value="";epoch++;seed=code;rev=old.rev;apply(old.data);last=get(PROFILE_KEY);local();dirty=true;sync();
+    }catch(e){toast("恢复未成功，请检查网络和恢复码")}
+  };
+  Promise.race([backupDB().catch(()=>null),new Promise(resolve=>setTimeout(resolve,2500))]).then(row=>{
+    if(stale)return; if(epoch){local();return}
+    if(row&&row.data&&(!seed||seed===row.seed)){
+      if(valid(row.seed))seed=row.seed;
+      try{apply(row.data)}catch(e){}
+    }
+    if(cloud&&!seed)seed=uid();
+    ready=true;last=get(PROFILE_KEY);local();dirty=true;sync();
+  });
+}
+
 pageReady();
 loadGameMetrics();
+try{installContinuity()}catch(e){}
 ;var __defProp = Object.defineProperty;
 var __defProps = Object.defineProperties;
 var __getOwnPropDescs = Object.getOwnPropertyDescriptors;
@@ -11755,7 +11943,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     $("duoWaiting").hidden = name !== "waiting";
     $("duoGame").hidden = name !== "question" && name !== "review";
     $("duoResult").hidden = name !== "finished";
-    $("duoNo").textContent = who ? "#" + who.code : "V2.1.1";
+    $("duoNo").textContent = who ? "#" + who.code : "V2.2.0";
     $("duoBack").querySelector("span").textContent = name === "entry" ? "返回" : "退出";
   }
   function face(n) {
@@ -12194,7 +12382,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       const mine = room.players[room.seat];
       $("waitingNumber").textContent = who.code;
       $("waitingPair").innerHTML = slots(false);
-      $("waitingPrompt").textContent = room.players.length === 1 ? "请好友用相同房间号加入。两台手机都要显示 V2.1.1。" : mine.ready ? "等待好友准备…" : "好友已到，双方准备后自动开赛。";
+      $("waitingPrompt").textContent = room.players.length === 1 ? "请好友用相同房间号加入。两台手机都要显示 V2.2.0。" : mine.ready ? "等待好友准备…" : "好友已到，双方准备后自动开赛。";
       $("duoReady").disabled = mine.ready;
       $("duoReady").textContent = mine.ready ? "已准备" : "准备对战";
       if (update) jumpToTop();
