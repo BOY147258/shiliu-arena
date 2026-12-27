@@ -1,10 +1,14 @@
-# 石榴体育理论竞技场 2.2.0
+# 石榴体育理论竞技场 2.2.1
 
 [进入竞技大厅](https://boy147258.github.io/shiliu-arena/play/) · [下载高清二维码](https://boy147258.github.io/shiliu-arena/play/qr.png) · [下载完整项目](https://github.com/BOY147258/shiliu-arena/archive/refs/heads/main.zip)
 
 <a href="https://boy147258.github.io/shiliu-arena/play/"><img src="play/qr.png" alt="扫码游玩石榴体育竞技场" width="204"></a>
 
-八个关卡，1,100 道体育知识题，无需学生账号。游戏版本 2.2.0，题库版本 3.1。
+八个关卡，1,100 道体育知识题，无需学生账号。游戏版本 2.2.1，题库版本 3.2。
+
+## 2.2.1 运动常识更新
+
+替换 80 道计算、数据解读等题目，增加运动科普、场地器材和比赛规则。保留题号和判分键，跨版本统计可能包含旧题作答。
 
 ## 2.2.0 闯关续玩
 
