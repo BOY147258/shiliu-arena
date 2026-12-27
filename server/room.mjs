@@ -7,23 +7,45 @@ function mix(a) {
   for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
   return a;
 }
-function newDeck(history) {
-  const avoid=new Set(history), result=[];
-  const lists=[0,1,2].map(type=>mix(pool.filter(([qid,n,key,diff])=>!avoid.has(qid)&&(type===2?qid>=2000:qid<2000&&diff===type+2))));
-  // Six scenarios, three challenging items and a mid-level question, across topics.
-  for(const type of [2,0,2,1,2,1,2,2,1,2]){
-    const a=lists[type];
-    const k=a.findIndex(item=>!result.slice(-4).some(q=>q.stage===item[4])&&(type===2||item[1]===4));
-    const [qid,n,correct,,stage]=a.splice(Math.max(0,k),1)[0];
+// A 525-character bit field covers the stable IDs 0..2099, including gaps.
+// No names or correctness flags are needed to form the union of the two histories.
+const equivalentQuestions = /* GROUPS */[[7,717,1538,1573],[9,719],[103,1242],[118,1165],[126,1149,1191,1272],[151,1184],[152,1296,1344],[311,1333],[320,1094],[335,1090,1118,1327,1362],[501,524],[502,529],[548,1502,1549],[651,1511,1555],[1010,1051],[1011,1063],[1015,1049],[1016,1064],[1021,1054],[1032,1061],[1034,1068],[1039,1065],[1041,1066],[1077,1121],[1081,1114],[1085,1116],[1087,1131],[1089,1117],[1091,1119],[1095,1123],[1109,1239,1405],[1111,1133],[1157,1198],[1159,1192],[1163,1195],[1181,1394],[1221,1265],[1223,1264],[1225,1263],[1228,1274],[1229,1271],[1232,1268],[1234,1269],[1235,1270],[1236,1273],[1243,1275],[1248,1279],[1252,1282],[1253,1278],[1255,1283],[1256,1289],[1259,1285],[1260,1287],[1290,1338],[1298,1345],[1302,1354],[1304,1346],[1306,1350],[1309,1351],[1312,1355],[1313,1342],[1315,1352],[1317,1356],[1320,1368],[1322,1360],[1330,1364],[1334,1369],[1336,1366],[1374,1409],[1385,1422],[1386,1424],[1389,1420],[1392,1425],[1395,1423],[1397,1427],[1401,1426],[1454,1487],[1471,1492],[1509,1553],[1510,1554],[1513,1556],[1514,1557],[1515,1558],[1516,1559],[1517,1560],[1518,1561],[1524,1562],[1525,1563],[1526,1564],[1527,1565],[1528,1566],[1530,1567],[1531,1568],[1532,1569],[1533,1570],[1537,1572],[1539,1574],[1540,1575],[1541,1576],[1542,1577],[1545,1579]];
+const family=new Map();
+for(const group of equivalentQuestions)for(const q of group)family.set(q,group[0]);
+const groupOf=q=>family.get(q)??q;
+const validMask=m=>typeof m==="string"&&/^[0-9a-f]{525}$/.test(m);
+function newDeck(history,players=[]) {
+  const avoid=new Set(history.map(groupOf)), result=[];
+  for(const p of players)if(validMask(p.seen)){
+    for(const [qid] of pool)if(parseInt(p.seen[qid>>2],16)&(1<<(qid&3)))avoid.add(groupOf(qid));
+  }
+  const lists=[[],[],[],[]];
+  for(const item of mix(pool.slice())){
+    const [qid,,,diff]=item;
+    if(!avoid.has(groupOf(qid)))lists[qid>=2000?0:4-diff].push(item);
+  }
+  // Prefer scenarios and hard questions. Exhaust all fresh bands before stopping.
+  for(const wanted of [0,2,0,1,0,1,0,0,1,0]){
+    let pick;
+    for(const type of new Set([wanted,0,1,2,3])){
+      const a=lists[type];
+      const k=a.findIndex(x=>!avoid.has(groupOf(x[0]))&&!result.slice(-4).some(q=>q.stage===x[4])&&(type===0||x[1]===4));
+      const i=k>=0?k:a.findIndex(x=>!avoid.has(groupOf(x[0])));
+      if(i>=0){pick=a.splice(i,1)[0];break}
+    }
+    if(!pick)break;
+    const [qid,n,correct,,stage]=pick;
+    avoid.add(groupOf(qid));
     const order=n===2?[0,1]:mix([0,1,2,3]);
     result.push({qid,stage,order,answer:order.indexOf(correct)});
   }
   return result;
 }
 function start(r,t){
-  r.previous=(r.previous||[]).concat((r.deck||[]).map(q=>q.qid)).slice(-30);
-  r.game=id();r.deck=newDeck(r.previous);r.log=[];r.abandoned=null;
+  r.previous=[...new Set([...(r.previous||[]),...(r.log||[]).map(q=>q.qid)])];
+  r.game=id();r.deck=newDeck(r.previous,r.players);r.log=[];r.abandoned=null;
   r.players.forEach(p=>{p.points=p.correct=0;p.ready=false});
+  if(!r.deck.length){r.phase="finished";r.exhausted=true;r.index=0;r.picks=[null,null];return}
   next(r,t+3400);
 }
 function next(r,when){
@@ -48,7 +70,7 @@ function progress(r,t){
   if(r.phase==="finished")return;
   if(r.phase==="question"&&(r.end<=t||r.picks.every(Boolean)))settle(r,Math.min(t,r.end));
   if(r.phase==="review"&&t>=r.end){
-    if(r.log.length===N)r.phase="finished";
+    if(r.log.length===r.deck.length)r.phase="finished";
     else next(r,r.end+450);
   }
   if(r.phase!=="finished"){
@@ -58,7 +80,7 @@ function progress(r,t){
 }
 function reply(r,seat,now){
   const q=r.deck?.[r.index];
-  return {now,seat,game:r.game,phase:r.phase,start:r.start,end:r.end,index:r.index,total:N,
+  return {now,seat,game:r.game,phase:r.phase,start:r.start,end:r.end,index:r.index,total:r.deck?.length??N,exhausted:!!r.exhausted,
     players:r.players.map(p=>({fighter:p.fighter,ready:p.ready,points:p.points,correct:p.correct,online:now-p.at<12000,departed:!!p.departed})),
     locked:r.picks?.map(Boolean),abandoned:r.abandoned,
     question:q?{qid:q.qid,order:q.order}:undefined,
@@ -67,6 +89,7 @@ function reply(r,seat,now){
 async function handle(db,input){
   const {op,code,key,fighter,game,index,option}=input;
   if(input.v!==2)fail("version");
+  if(input.seen!==undefined&&!validMask(input.seen))fail("bad");
   if(!/^[0-9]{4}$/.test(code)||typeof code!=="string"||typeof key!=="string"||!/^[a-f0-9]{32}$/.test(key))fail("bad");
   if(!["join","poll","ready","answer","leave","again"].includes(op))fail("bad");
   const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(key));
@@ -101,6 +124,7 @@ async function handle(db,input){
       }
       changed=true;
     }else if((op==="ready"&&current&&r.phase==="waiting")||(op==="again"&&current&&r.phase==="finished"&&r.abandoned==null&&!r.players.some(p=>p.departed))){
+      if(input.seen!==undefined)player.seen=input.seen;
       player.ready=true;player.at=t;changed=true;
       if(r.players.length===2&&r.players.every(p=>p.ready&&t-p.at<AWAY))start(r,t);
     }else if(op==="answer"&&current&&r.phase==="question"&&r.index===index&&!r.picks[seat]){
@@ -133,7 +157,7 @@ export default {
     if(origin&&origin!=="https://boy147258.github.io"&&origin!==u.origin&&!/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin))return json({error:"origin"},403);
     if(origin)headers["Access-Control-Allow-Origin"]=origin;
     if(req.method==="OPTIONS")return new Response(null,{status:204,headers:{...headers,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type"}});
-    if(req.method!=="POST")return json({service:"shiliu-duo",v:2,count:pool.length});
+    if(req.method!=="POST")return json({service:"shiliu-duo",v:2,revision:"2.0.2",count:pool.length});
     if(+(req.headers.get("Content-Length")||0)>1024)return json({error:"bad"},413);
     try{
       const value=await req.text();

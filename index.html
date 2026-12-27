@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>石榴体育竞技场 2.0.1 · 双人对战</title>
-<meta name="application-version" content="2.0.1">
+<title>石榴体育竞技场 2.0.2 · 双人对战</title>
+<meta name="application-version" content="2.0.2">
 <meta name="description" content="双人同题对战，四位房间号。1,100 道体育理论练习题，答对自动换题，答错查看解析。可选经典对战、极速赛车、机甲夺点、峡谷推塔和限时突袭，进度保存在本机。">
 <style>
 :root{
@@ -1744,9 +1744,9 @@ setTimeout(function(){
    <div class="welcome">
     <section class="splash">
      <div class="versus-art" aria-hidden="true"><i></i><b>VS</b><i></i></div>
-     <div class="season"><i data-icon="trophy"></i>好友擂台<span>V2.0.1</span></div>
+     <div class="season"><i data-icon="trophy"></i>好友擂台<span>V2.0.2</span></div>
      <h1>双人<em>对战</em></h1>
-     <p>同题竞速 · 10 题决胜</p>
+     <p>同题竞速 · 最多 10 题</p>
      <div class="hero-cta">
       <button id="openDuo" class="btn">进入房间</button>
       <button id="startNow" class="btn ghost"><i data-icon="play"></i><span id="startLabel">单人闯关</span></button>
@@ -1818,6 +1818,7 @@ setTimeout(function(){
     <article><b id="masteredNum"></b>已掌握题目</article>
     <article><b id="earned"></b>已获勋章</article>
    </div>
+   <p id="freshCount" style="text-align:center;color:#c6c5ea;line-height:1.7;font-size:14px"></p>
    <div class="section-head"><h2>赛季通行证</h2></div><div id="passTrack"></div>
    <div class="section-head"><h2>勋章墙</h2></div><div class="medals" id="medalGrid"></div>
   </div>
@@ -1851,9 +1852,11 @@ setTimeout(function(){
  <dialog id="ruleSheet" class="sheet">
   <h2>竞赛规则</h2>
   <h3>双人对战</h3>
-  <p>两人各选一名角色，输入相同的四位房间号，点击准备。每局 10 题，每题 20 秒，双方答完或时间到后公布结果并自动换题。答对得 100 分，按剩余时间每 2 秒加 1 分，不足 2 秒按 2 秒算。总分相同则平局。中途退出判负。</p>
+  <p>两人各选一名角色，输入相同的四位房间号，点击准备。每局最多 10 题，每题 20 秒，双方答完或时间到后公布结果并自动换题。答对得 100 分，按剩余时间每 2 秒加 1 分，不足 2 秒按 2 秒算。总分相同则平局。中途退出判负。</p>
+  <h3>新题与错题</h3>
+  <p>同一浏览器里，单人和双人模式共用已见题号。清除游戏进度会保留这些题号，错题只在错题复习中重练。双人每局选双方都没见过的题。新题不足时会缩短对局，用完后不再出旧题。更换浏览器或清除网站数据后，已见题号无法自动恢复。</p>
   <h3>单人闯关</h3>
-  <p>选择一种对战模式，进入已解锁的关卡。判断题左侧为正确，右侧为错误。每关优先从近期没做过的题里抽取 30 题，每题限时 20 秒，超时按答错记录。答对自动进入下一题，答错或超时可阅读解析，点「下一回合」继续。</p>
+  <p>选择一种对战模式，进入已解锁的关卡。判断题左侧为正确，右侧为错误。每关最多 30 题，本关新题不足时会补充其他关卡的新题，每题限时 20 秒，超时按答错记录。答对自动进入下一题，答错或超时可阅读解析，点「下一回合」继续。</p>
   <dl><dt>经典对战</dt><dd>选择角色，每题可切换招式。每名角色的六种招式各自累计命中 2、5、9 次后进阶。每答对 3 题即可蓄力，下一次答对释放必杀。</dd>
   <dt>极速赛车</dt><dd>冲刺、漂移、尾流、防护、弹射和干扰各有四阶。你驾驶左侧赛车，失误会被反超。积满 3 格可开启氮气，下一次答对时释放。技能不改变判分。</dd>
   <dt>战术行动</dt><dd>选择机甲队长，使用光束扫射、飞翼支援等六种战术。答对 5、10、16 题依次占领 A、B、C 点，18 题拿下据点。</dd>
@@ -2146,14 +2149,14 @@ setTimeout(function(){
 <section id="duoView" class="hidden" aria-label="双人对战">
  <div class="duo-nav">
   <button id="duoBack" type="button" aria-label="退出双人对战"><i data-icon="back"></i><span>返回</span></button>
-  <h1>双人对战 <small id="duoNo">V2.0.1</small></h1>
+  <h1>双人对战 <small id="duoNo">V2.0.2</small></h1>
   <span id="duoNetwork">1 V 1</span>
  </div>
  <div id="duoError" role="status" hidden></div>
  <div id="duoEntry">
   <div id="duoVisual">
    <div class="versus-art"><i></i><b>VS</b><i></i></div>
-   <div class="duo-caption"><small>SHILIU ARENA  /  2.0</small><h2>好友擂台</h2><p>10 道同题　·　每题 20 秒</p></div>
+   <div class="duo-caption"><small>SHILIU ARENA  /  2.0</small><h2>好友擂台</h2><p>同题竞速　·　每题 20 秒</p></div>
   </div>
   <div class="join-panel">
    <div id="duoSetup">
@@ -2165,7 +2168,7 @@ setTimeout(function(){
       <input id="roomCode" name="roomCode" inputmode="numeric" autocomplete="off" pattern="[0-9]{4}" maxlength="4" enterkeyhint="go" aria-describedby="codeHelp" required>
       <div aria-hidden="true" id="codeDigits"><span></span><span></span><span></span><span></span></div>
      </div>
-     <p id="codeHelp">两台手机输入相同的四位数字。系统自动匹配线路，无需设置端口。</p>
+     <p id="codeHelp">输入相同的四位房间号。只出两人都没见过的题。</p>
      <button class="duo-go" id="joinRoom" type="submit">进入房间</button>
     </form>
    </div>
@@ -2176,7 +2179,7 @@ setTimeout(function(){
     <p id="waitingPrompt" aria-live="polite"></p>
     <button id="duoReady" class="duo-go">准备对战</button>
    </div>
-   <p class="duo-rules">答对得 100 分，速度奖励最多 10 分。双方都作答或倒计时结束后公布结果，总分高者获胜。<br>联机时自动检测兼容线路，备用通道通过 itty.ws 转发加密对战数据。</p>
+   <p class="duo-rules">每局最多 10 题。准备时同步已见题号用于排重。答对得 100 分，速度奖励最多 10 分。双方都作答或倒计时结束后公布结果，总分高者获胜。<br>联机时自动检测兼容线路，备用通道通过 itty.ws 转发加密对战数据。</p>
   </div>
  </div>
  <div id="duoGame" hidden>
@@ -2909,7 +2912,7 @@ exp8-65", 1564]], ["j", 2, "排球轮到后排后，队员就不能再拦网和�
 "运动恢复通识：恢复的必要性。", ["睡眠与恢复", "exp6-44", 1413]], ["j", 2, "心理压力大、睡不好，也会影响运动表现。", 1, "压力大、睡不好会让注意力下降，运动时动作容易失误，要学会放松。", "心理健康通识：压力、睡眠与运动表现。", ["睡眠与恢复", "exp6-45", 1414]], ["j", 2, "深睡时生长激素分泌较多，有助于生长发育。", 1, "深睡时生长激素分泌较多，能帮助长高和修复肌肉，所以要睡得深。", "运动科学通识：深睡与生长激素。", ["睡眠与恢复", "exp6-46", 1415]], ["j", 2, "运动后大量喝冰水能加快恢复。", 0, "大量喝冰水不能加快恢复，还可能刺激肠胃，少量多次喝温水更好。", "运动营养通识：运动后补水的误区。", ["睡眠与恢复", "exp6-47", 1416]], ["j", 3, "疲劳时坚持高强度训练是意志坚强的表现，值得提倡。", 0, "疲劳时硬撑高强度训练容易受伤，真正的坚强是懂得减量休息、科学恢复。", "运动安全通识：疲劳时硬撑的危害。", ["睡眠与恢复", "exp6-48", 1417]], ["j", 3, "睡眠不足会让情绪变差、容易急躁。", 1, "睡不够情绪容易变差，运动时更急躁，学会保证睡眠就是管理情绪。", "心理健康通识：睡眠与情绪的关系。", ["睡眠与恢复", "exp6-49", 1418]], ["j", 3, "运动时间越晚越好，半夜运动不影响睡眠。", 0, "半夜运动会打乱生物钟，让人更难入睡，运动最好安排在白天或傍晚。", "作息通识：运动时间的误区。", ["睡眠与恢复", "exp6-50", 1419]], ["j", 3, "轻活动和拉伸属于积极恢复，能帮助身体恢复。", 1, "慢走、轻拉伸能促进血液循环，属于积极恢复，比一直躺着效果更好。", "运动恢复通识：积极恢复的作用。", ["睡眠与恢复", "exp6-51", 1420]], ["j", 3, "睡前看手机不会影响入睡。", 0, "手机蓝光会抑制褪黑素，让大脑以为还是白天，睡前看手机更难入睡。", "运动科学通识：蓝光对入睡的影响。", ["睡眠与恢复", "exp6-52", 1421]], ["j", 3, "长期过度训练、休息不够，会让成绩下滑、容易生病。", 1, "练太多睡不够会让身体一直疲劳，成绩下滑还容易生病，要及时减量。", "运动训练通识：过度训练的危害。", ["睡眠与恢复", "exp6-53", 1422]], ["j", 3, "运动后肌肉酸痛一两天内逐渐缓解是常见现象。", 1, "运动后酸痛一两\
 天内逐渐缓解是常见现象，拉伸和轻活动能帮助恢复。", "运动恢复通识：延迟性肌肉酸痛。", ["睡眠与恢复", "exp6-54", 1423]], ["j", 3, "睡眠对记住新学的运动动作有帮助。", 1, "睡觉时大脑会整理白天学的动作，新学的动作记得更牢，要睡好觉。", "运动科学通识：睡眠与动作记忆。", ["睡眠与恢复", "exp6-55", 1424]], ["j", 3, "只要周末补觉一次，就能还清一周的睡眠债。", 0, "每天少睡攒下的睡眠债，一次补觉还不清，恢复规律作息才最重要。", "作息通识：睡眠债的误区。", ["睡眠与恢复", "exp6-56", 1425]], ["j", 3, "运动损伤后保证睡眠，有助于伤口和组织修复。", 1, "睡眠充足时身体修复组织更快，受伤后好好睡觉，恢复也会更快，别熬夜。", "运动康复通识：睡眠与损伤恢复。", ["睡眠与恢复", "exp6-57", 1426]], ["j", 3, "经常熬夜的人免疫力会下降，更容易感冒。", 1, "长期熬夜会让免疫力下降，更容易感冒生病，运动状态也会跟着变差。", "健康通识：熬夜与免疫力。", ["睡眠与恢复", "exp6-58", 1427]], ["j", 3, "睡前喝浓茶、浓咖啡有助于睡眠。", 0, "浓茶、浓咖啡含咖啡因，会让人兴奋、推迟入睡，睡前别喝这些，以免失眠。", "运动营养通识：咖啡因与睡眠。", ["睡眠与恢复", "exp6-59", 1428]], ["j", 3, "固定时间睡觉和起床，比每天时间乱睡更有利于恢复。", 1, "固定时间睡觉和起床，能让生物钟稳定，身体恢复得更好、状态更稳。", "作息通识：规律作息的好处。", ["睡眠与恢复", "exp6-60", 1429]], ["c", 2, "太极拳练习时，最讲究的是什么？", ["动作缓慢连贯、呼吸配合、重心平稳转移", "动作越快越好", "只练手臂不动腿", "屏住呼吸发力"], 0, "太极拳讲究动作缓慢连贯、呼吸配合、重心平稳转移，练得快、屏住呼吸都会失去太极拳锻炼身心的作用。", "太极拳通识", ["进阶专项 · 传统体育", "exp8-44", 1543]], ["c", 3, "踢毽子想练出连续花式，最关键的基础是什么？", ["先把单脚连续踢稳，再加花式动作", "直接练最难的花式", "踢得越高越好", "只用一只脚踢"], 0, "踢毽子练花式要先把单脚连续踢稳，有了稳定的基本功再加花式动作，直接练最难的容易摔倒还练不成。", "踢毽子进阶通识", ["进阶专项 · 传统体育",
 "exp8-45", 1544]], ["c", 2, "赛龙舟时全队划桨最整齐，关键靠什么？", ["听鼓点统一节奏，全队动作一致", "各人按自己的速度划", "只看前排队员", "划得越快越好"], 0, "赛龙舟要听鼓点统一节奏、全队动作一致，各人按自己速度划会互相抵消力量，船反而跑得更慢。", "赛龙舟配合通识", ["进阶专项 · 传统体育", "exp8-46", 1545]], ["c", 1, "观看高水平比赛时，观众在运动员准备关键动作时应该怎么做？", ["保持安静，不发出突然的声响干扰运动员", "大声喊加油", "用闪光灯拍照", "站起来挡住别人"], 0, "运动员准备关键动作时观众要保持安静，不发出突然声响干扰，大声喊叫或闪光灯都可能影响运动员发挥。", "观赛礼仪通识", ["进阶专项 · 传统体育", "exp8-47", 1546]], ["c", 1, "奥运会颁奖仪式上奏国歌时，观众和运动员最得体的表现是？", ["起立肃立、面向国旗，表达尊重", "继续聊天走动", "拿出手机大声说话", "提前离场"], 0, "奏国歌时要起立肃立、面向国旗表达尊重，聊天走动或提前离场都是对仪式和运动员的不尊重。", "颁奖礼仪通识", ["进阶专项 · 传统体育", "exp8-48", 1547]], ["j", 3, "太极拳讲究动作缓慢连贯、呼吸配合、重心平稳转移，练得越快效果越好。", 0, "太极拳讲究动作缓慢连贯、呼吸配合、重心平稳转移，练得快、屏住呼吸都会失去太极拳锻炼身心的作用。", "太极拳通识", ["进阶专项 · 传统体育", "exp8-79", 1578]], ["j", 3, "赛龙舟时全队听鼓点统一节奏、动作一致，比各人按自己速度划更有效。", 1, "赛龙舟要听鼓点统一节奏、全队动作一致，各人按自己速度划会互相抵消力量，船反而跑得更慢。", "赛龙舟配合通识", ["进阶专项 · 传统体育", "exp8-80", 1579]]]];
-const ARENA_VERSION="2.0.1";
+const ARENA_VERSION="2.0.2";
 const CASES_V2=[[["c",3,"接力队想比较两种交接方法。哪组测试最能判断方法本身的效果？",["同组队员同距离，交替测试两种方法","甲组练旧法，乙组练新法各跑一次","旧法跑直道，新法跑弯道各三次","旧法在训练前测，新法在结束时测"],0,"交替测试能减少顺序和疲劳的影响，人员、距离等条件也要尽量相同。","目标与评价",["情境挑战 · 目标与评价","v2-2000",2000]],
 ["c",3,"定点投篮从 20 投 8 中变成 30 投 15 中，命中率提高了多少个百分点？",["7 个","10 个","15 个","25 个"],1,"两次命中率是 40% 和 50%，相差 10 个百分点。","目标与评价",["情境挑战 · 目标与评价","v2-2001",2001]],
 ["c",3,"达标规则是连续三次每次至少跳 90 个。谁已达标？",["89、96、98","97、98、88","92、90、91","90、89、99"],2,"这里看的是每一次是否达标，等于 90 也算，不能用平均数代替。","目标与评价",["情境挑战 · 目标与评价","v2-2002",2002]],
@@ -7017,7 +7020,7 @@ function rosterFor(game) {
   $("demo").textContent = race ? "试驾氮气" : "试放必杀";
   const total = game.queue.length;
   const target = game.mode === "wrong" ? total : Math.ceil(total * 0.6);
-  $("draftRules").textContent = total + " 题 · 答对 " + target + " 题达标";
+  $("draftRules").textContent = total + " 题 · 答对 " + target + " 题达标"+(game.mode==="stage"&&game.queue.some(it=>it.q.stage!==game.stageIdx)?" · 含跨关新题":"");
   $("draftTip").textContent = "每题 " + (game.playMode === "rush" ? "10 秒，冻结可加 3 秒" : "20 秒") + "。点击技能试用，开局后答对即发动。命中 2、5、9 次进阶，攒满 3 格可蓄力" + (race ? "氮气。" : "必杀。");
   if (team) {
     const goals = checkpoints(mode, target);
@@ -8004,35 +8007,109 @@ function stageDrawCount(si) {
 function stageTargetCount(si) {
   return Math.ceil(stageDrawCount(si) * 0.6);
 }
-function variedItems(pool, count, kind) {
-  count = Math.min(count, pool.length);
-  const last = /* @__PURE__ */ new Map(), allow = new Set(pool.map((q) => q.id));
-  for (let n = state.records.length - 1; n >= 0 && last.size < Math.min(count, pool.length - count); n--) {
-    const id = state.records[n].q;
-    if (allow.has(id) && !last.has(id)) last.set(id, last.size);
+const seenGroups = [[7, 717, 1538, 1573], [9, 719], [103, 1242], [118, 1165], [126, 1149, 1191, 1272], [151, 1184], [152, 1296, 1344], [311, 1333], [320, 1094], [335, 1090, 1118, 1327, 1362], [501, 524], [502, 529], [548, 1502, 1549], [651, 1511, 1555], [1010, 1051], [1011, 1063], [1015, 1049], [1016, 1064], [1021, 1054], [1032, 1061], [1034, 1068], [1039, 1065], [1041, 1066], [1077, 1121], [1081, 1114], [1085, 1116], [1087, 1131], [1089, 1117], [1091, 1119], [1095, 1123], [1109, 1239, 1405], [1111, 1133], [1157, 1198], [1159, 1192], [1163, 1195], [1181, 1394], [1221, 1265], [1223, 1264], [1225, 1263], [1228, 1274], [1229, 1271], [1232, 1268], [1234, 1269], [1235, 1270], [1236, 1273], [1243, 1275], [1248, 1279], [1252, 1282], [1253, 1278], [1255, 1283], [1256, 1289], [1259, 1285], [1260, 1287], [1290, 1338], [1298, 1345], [1302, 1354], [1304, 1346], [1306, 1350], [1309, 1351], [1312, 1355], [1313, 1342], [1315, 1352], [1317, 1356], [1320, 1368], [1322, 1360], [1330, 1364], [1334, 1369], [1336, 1366], [1374, 1409], [1385, 1422], [1386, 1424], [1389, 1420], [1392, 1425], [1395, 1423], [1397, 1427], [1401, 1426], [1454, 1487], [1471, 1492], [1509, 1553], [1510, 1554], [1513, 1556], [1514, 1557], [1515, 1558], [1516, 1559], [1517, 1560], [1518, 1561], [1524, 1562], [1525, 1563], [1526, 1564], [1527, 1565], [1528, 1566], [1530, 1567], [1531, 1568], [1532, 1569], [1533, 1570], [1537, 1572], [1539, 1574], [1540, 1575], [1541, 1576], [1542, 1577], [1545, 1579]];
+const questionGroup = /* @__PURE__ */ new Map(), knownIds = new Set(ALLQ.map((q) => q.id));
+for (const group of seenGroups) for (const id of group) questionGroup.set(id, group[0]);
+const groupFor = (id) => {
+  var _a;
+  return (_a = questionGroup.get(id)) != null ? _a : id;
+};
+const allGroups = new Set(ALLQ.map((q) => groupFor(q.id)));
+const seenMemory = /* @__PURE__ */ new Map();
+let storageNotice = false;
+function historyKey() {
+  return "shiliu.seen.v1." + sha256Hex(currentProfile.id);
+}
+function seenQuestionIds() {
+  const key = historyKey(), set = seenMemory.get(key) || /* @__PURE__ */ new Set();
+  seenMemory.set(key, set);
+  try {
+    const ids = JSON.parse(localStorage.getItem(key) || "[]");
+    if (Array.isArray(ids)) {
+      for (const id of ids) if (knownIds.has(id)) set.add(id);
+    }
+  } catch (e) {
   }
-  const visits = (q) => (state.qStats[q.id] || [0])[0];
-  const list = shuffle(pool.slice()).sort((a, b) => visits(a) - visits(b));
-  const seen = (q) => last.has(q.id);
-  const chosen = [];
-  function take(number, accept) {
-    while (number > 0 && chosen.length < count) {
-      const i = list.findIndex((q) => !seen(q) && accept(q));
-      if (i < 0) break;
-      chosen.push(list.splice(i, 1)[0]);
-      number--;
+  return new Set(set);
+}
+function rememberSeen(ids) {
+  const key = historyKey(), set = seenQuestionIds();
+  const before = set.size;
+  for (const id of ids) if (knownIds.has(id)) set.add(id);
+  if (before === set.size) return;
+  seenMemory.set(key, set);
+  try {
+    localStorage.setItem(key, JSON.stringify([...set]));
+  } catch (e) {
+    if (!storageNotice) {
+      storageNotice = true;
+      toast("无法保存已见题目，请检查浏览器存储空间。关闭页面后可能重题。");
     }
   }
-  if (kind === "advanced") take(6, (q) => q.id >= 2e3);
-  else {
-    take(Math.ceil(count * 0.2), (q) => q.id >= 2e3);
-    take(Math.ceil(count * (kind === "rush" ? 0.3 : 0.47)) - chosen.length, (q) => qDiff(q) === 3 && q.id < 2e3);
-    take(Math.round(count * 0.4), (q) => qDiff(q) === 2);
-    take(Math.round(count * 0.13), (q) => qDiff(q) === 1);
+}
+function seenGroupsNow() {
+  return new Set(Array.from(seenQuestionIds(), groupFor));
+}
+function seenMask() {
+  const mask = new Uint8Array(525);
+  for (const id of seenQuestionIds()) mask[id >> 2] |= 1 << (id & 3);
+  return Array.from(mask, (x) => x.toString(16)).join("");
+}
+function importExistingHistory() {
+  var _a, _b;
+  const ids = state.records.map((r) => r.q).concat(Object.keys(state.qStats).map(Number), Object.keys(state.wrong).map(Number), Object.keys(state.wrongMeta).map(Number));
+  if (savedStageRun) savedStageRun.queue.forEach((item, i) => {
+    if (item.picked !== -1 || i === savedStageRun.pos && item.spentMs > 0) ids.push(item.q.id);
+  });
+  try {
+    const old = JSON.parse(sessionStorage.getItem("shiliu.live.2") || "null");
+    if (old) {
+      for (const log of [old.recent, (_a = old.localGame) == null ? void 0 : _a.log]) {
+        if (Array.isArray(log)) {
+          for (const row of log) if (row) ids.push(row.qid);
+        }
+      }
+      if (Array.isArray((_b = old.localGame) == null ? void 0 : _b.previous)) ids.push(...old.localGame.previous);
+    }
+  } catch (e) {
   }
-  take(count, (q) => qDiff(q) > 1);
-  take(count, () => true);
-  if (chosen.length < count) chosen.push(...list.sort((a, b) => last.get(b.id) - last.get(a.id)).slice(0, count - chosen.length));
+  rememberSeen(ids);
+}
+function modePool(mode, si) {
+  if (mode === "advanced") return ALLQ.filter((q) => qDiff(q) === 3);
+  if (mode === "stage" || mode === "task") return ALLQ.filter((q) => q.stage === si && !q.advOnly);
+  if (mode === "rush") return ALLQ.filter((q) => qText(q).length <= 39 && (qType(q) === "j" || q.raw[3].every((x) => x.length <= 15)));
+  return ALLQ;
+}
+function variedItems(pool, count, kind, skip = []) {
+  const blocked = seenGroupsNow(), chosen = [];
+  for (const id of skip) blocked.add(groupFor(id));
+  function fill(source) {
+    const list = shuffle(source.filter((q) => !blocked.has(groupFor(q.id))));
+    function take(number, accept) {
+      for (const q of list) {
+        if (number <= 0 || chosen.length >= count) break;
+        const k = groupFor(q.id);
+        if (!blocked.has(k) && accept(q)) {
+          blocked.add(k);
+          chosen.push(q);
+          number--;
+        }
+      }
+    }
+    if (kind === "advanced") take(6, (q) => q.id >= 2e3);
+    else {
+      take(Math.ceil(count * 0.2), (q) => q.id >= 2e3);
+      take(Math.ceil(count * (kind === "rush" ? 0.3 : 0.47)) - chosen.length, (q) => qDiff(q) === 3 && q.id < 2e3);
+      take(Math.round(count * 0.4), (q) => qDiff(q) === 2);
+      take(Math.round(count * 0.13), (q) => qDiff(q) === 1);
+    }
+    take(count, (q) => qDiff(q) > 1);
+    take(count, () => true);
+  }
+  fill(pool);
+  if (kind === "stage" && chosen.length < count) fill(ALLQ);
+  if (!chosen.length) return [];
   const initial = chosen.splice(Math.max(0, chosen.findIndex((q) => q.id >= 2e3)), 1);
   const mixed = shuffle(chosen);
   if (kind !== "stage") return initial.concat(mixed);
@@ -8042,7 +8119,41 @@ function variedItems(pool, count, kind) {
   return initial.concat(remain, end);
 }
 function drawStageItems(si) {
-  return variedItems(ALLQ.filter((q) => q.stage === si), stageDrawCount(si), "stage");
+  return variedItems(modePool("stage", si), stageDrawCount(si), "stage");
+}
+function refreshUnseenQueue(game) {
+  if (game.mode === "wrong") return;
+  const occupied = seenGroupsNow(), replace = [], keep = [];
+  game.queue.forEach((it, i) => {
+    const k = groupFor(it.q.id);
+    if (i >= game.pos && it.picked === -1 && occupied.has(k)) {
+      replace.push(i);
+      return;
+    }
+    occupied.add(k);
+    keep.push(it.q.id);
+  });
+  if (!replace.length) return;
+  const repl = buildQueue(variedItems(modePool(game.mode, game.stageIdx), replace.length, game.mode, keep), true);
+  replace.forEach((i, n) => {
+    const item = repl[n];
+    if (item) item.special = game.queue[i].special;
+    game.queue[i] = item;
+  });
+  game.queue = game.queue.filter(Boolean);
+}
+function noMoreItems(game) {
+  if (game.pos < game.queue.length) return false;
+  if (game.queue.length) {
+    finishSession();
+    return true;
+  }
+  session = null;
+  saveProgress();
+  renderHome();
+  show("home");
+  toast(seenGroupsNow().size === allGroups.size ? "新题已全部完成，可以去错题本复习。" : "这个模式的新题已做完，请试试其他模式或错题复习。");
+  return true;
 }
 function newSession(mode, title, items, stageIdx, playModeName, ordered) {
   return {
@@ -8104,7 +8215,7 @@ function startRush() {
     return qText(q).length <= 39 && (qType(q)==="j"||q.raw[3].every(x=>x.length<=15));
   });
   var picked = variedItems(pool,20,"rush");
-  session = newSession("rush", "限时突袭 · 20 题抢答", picked, -1, "rush", true);
+  session = newSession("rush", "限时突袭 · "+picked.length+" 题抢答", picked, -1, "rush", true);
   enterQuiz();
 }
 function startDaily() {
@@ -8140,6 +8251,8 @@ function startWrongPractice() {
     }).slice(0, 10);
     toast("今天没有到期错题，先提前练习；到期练对才推进进度");
   }
+  const wrongGroups=new Set();
+  items=items.filter(q=>{const group=groupFor(q.id);if(wrongGroups.has(group))return false;wrongGroups.add(group);return true});
   session = newSession("wrong", "错题复仇战 · 间隔复现", items, -1, state.playMode, true);
   enterQuiz();
 }
@@ -8159,6 +8272,7 @@ function startTask(taskId) {
   });
   var count = Math.max(5, Math.min(pool.length, task.count || 15));
   var items = variedItems(pool,count,"task");
+  if(items.length<count){toast("本关只剩 "+items.length+" 道新题，无法组成这份任务。请换一个任务。");return;}
   session = newSession(
     "task",
     "老师任务 · 第 " + (task.stageIdx + 1) + " 关 " + STAGES[task.stageIdx].name,
@@ -8198,6 +8312,8 @@ function markTaskOrAdvancedDone() {
   }
 }
 function enterQuiz() {
+  refreshUnseenQueue(session);
+  if(noMoreItems(session))return;
   if (session && session.actor == null) {
     rosterFor(session);
     return;
@@ -8222,6 +8338,8 @@ function stopTimer() {
 }
 function renderQuestion() {
   stopTimer();
+  refreshUnseenQueue(session);
+  if(noMoreItems(session))return;
   var cur = session.queue[session.pos];
   session.answered = false;
   session.hintUsed = false;
@@ -8233,6 +8351,7 @@ function renderQuestion() {
   $("battleSpeech").textContent = roundMessage(bst);
   var diffName = ["", "简单", "中等", "较难"][qDiff(cur.q)];
   $("qTags").innerHTML = '<span class="tag type">' + (qType(cur.q) === "c" ? "选择题" : "判断题") + "</span>" + (cur.q.topic ? '<span class="tag">' + esc(cur.q.topic) + "</span>" : "") + '<span class="tag' + (qDiff(cur.q) === 3 ? " diff-hard" : "") + '">' + diffName + "</span>" + (cur.special ? '<span class="tag diff-hard">' + specialLabel(cur) + " · 额外奖励</span>" : "");
+  rememberSeen([cur.q.id]);
   $("qText").textContent = qText(cur.q);
   $("hintNote").classList.add("hidden");
   $("hintNote").textContent = "";
@@ -8620,16 +8739,16 @@ function finishSession() {
       beep(330, 0.28, 0.16);
     }
   } else if (mode === "daily") {
-    title = session.correct >= 6 ? "每日挑战达成！" : "每日擂台挑战完成";
-    sub = "今天 10 道题答对 " + session.correct + " 道，正确率 " + acc + "%。";
+    title = session.correct >= battleTarget() ? "每日挑战达成！" : "每日擂台挑战完成";
+    sub = "今天 "+total+" 道题答对 " + session.correct + " 道，正确率 " + acc + "%。";
     if (!state.chestOpened) {
       chestHTML = '<button class="chest" id="chestBtn" aria-label="打开宝箱"><svg viewBox="0 0 120 96"><rect x="10" y="38" width="100" height="50" rx="8" fill="#b06a1e"/><path d="M10 46a50 34 0 0 1 100 0z" fill="#d98a2b"/><rect x="10" y="42" width="100" height="10" fill="#8a4f12"/><rect x="52" y="38" width="16" height="26" rx="4" fill="#f5b301" stroke="#d99a00" stroke-width="2"/><circle cx="60" cy="50" r="4" fill="#7a5200"/></svg></button><div class="chest-note" id="chestNote">点开宝箱，领取 50 金币</div>';
     }
     sndFanfare();
     confetti();
   } else if (mode === "rush") {
-    title = session.correct >= 16 ? "突袭王者，冲线成功！" : session.correct >= 12 ? "限时突袭目标达成！" : "限时突袭完成";
-    sub = "20 道抢答题答对 " + session.correct + " 道，正确率 " + acc + "%，超时 " + (session.timeouts || 0) + " 次。错题和超时题已进错题本，练完再来刷速度。";
+    title = session.correct >= 16 ? "突袭王者，冲线成功！" : session.correct >= battleTarget() ? "限时突袭目标达成！" : "限时突袭完成";
+    sub = total+" 道抢答题答对 " + session.correct + " 道，正确率 " + acc + "%，超时 " + (session.timeouts || 0) + " 次。错题和超时题已进错题本，练完再来刷速度。";
     extraBtns = '<button class="btn danger" id="resRush">再来一局突袭</button>';
     sndFanfare();
     if (session.correct >= 12) confetti();
@@ -8639,8 +8758,8 @@ function finishSession() {
     sndFanfare();
     confetti();
   } else if (mode === "advanced") {
-    title = session.correct >= 12 ? "进阶挑战成功，太强了！" : "进阶挑战完成";
-    sub = "15 道纠错与综合题答对 " + session.correct + " 道，正确率 " + acc + "%，奖励已按 1.5 倍结算。普通关卡难度不变，想冲分时再来进阶。";
+    title = session.correct >= Math.ceil(total*.8) ? "进阶挑战成功，太强了！" : "进阶挑战完成";
+    sub = total+" 道纠错与综合题答对 " + session.correct + " 道，正确率 " + acc + "%，奖励已按 1.5 倍结算。普通关卡难度不变，想冲分时再来进阶。";
     extraBtns = '<button class="btn" id="resAdvanced">再战进阶挑战</button>';
     sndFanfare();
     if (session.correct >= 12) confetti();
@@ -10841,8 +10960,9 @@ function refreshLobby() {
   $("mapCount").textContent = "已通关 " + state.passed.filter(Boolean).length + " / " + STAGES.length;
   $("startLabel").textContent = savedStageRun ? "继续闯关" : state.unlocked > 1 ? "挑战第 " + (currentStage() + 1) + " 关" : "单人闯关";
   if (race && !savedStageRun) $("startLabel").textContent = "开始赛车";
+  $("freshCount").textContent="剩余新题 "+(allGroups.size-seenGroupsNow().size)+" 道 · 相同题意合并计算";
   $("dailyLabel").textContent = state.dailyDone ? "每日重练" : "每日挑战";
-  document.querySelector(".splash p").textContent="同题竞速 · 10 题决胜";
+  document.querySelector(".splash p").textContent="同题竞速 · 最多 10 题";
   $("wrongTotal").textContent = Object.keys(state.wrong).length;
 }
 function teacherTab(key) {
@@ -10862,13 +10982,14 @@ document.querySelectorAll("[data-teacher]").forEach(function(btn) {
   };
 });
 loadProfiles();
+importExistingHistory();
 function closeResetModal() {
   $("resetModal").classList.add("hidden");
 }
 var rb = $("resetBtn");
 if (rb) rb.addEventListener("click", function() {
   if (!ensureLocalProfile()) return;
-  $("resetModalText").textContent = "将清空本机的经验、金币、星级、勋章、错题本、每日挑战和中途退出的关卡局。此操作无法撤销。";
+  $("resetModalText").textContent = "将清空本机的经验、金币、星级、勋章、错题本、每日挑战和未完成的关卡。已见题号会保留，重新开始也会避开旧题。清除后无法撤销。";
   $("resetModal").classList.remove("hidden");
   $("resetCancelBtn").focus();
 });
@@ -10894,7 +11015,7 @@ $("resetConfirmBtn").addEventListener("click", function() {
   renderSound();
   renderHome();
   show("home");
-  toast("本机进度已清除，重新开始");
+  toast("进度已清除，已见题号已保留");
 });
 Array.prototype.forEach.call(document.querySelectorAll("[data-loadout]"), function(b) {
   b.addEventListener("click", function() {
@@ -10990,7 +11111,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
 (function() {
   let link = null, late = 0;
   const lan = !!window.SHILIU_LAN;
-  const api = lan ? "/duel" : "https://shiliu-duo-147258.wuzhongxiokk.chatgpt.site/duel", storeKey = "shiliu.live.2";
+  const api = lan ? "/duel" : "https://shiliu-duo-147258.wuzhongxiokk.chatgpt.site/duel", storeKey = "shiliu.live.202";
   const find = (s) => document.querySelector(s), view = $("duoView");
   const errMap = { full: "房间已满或对战尚未结束，请换一个号码。", bad: "房间信息无效，请重新输入四位数字。", gone: "房间已关闭或等待超时，请重新加入。", version: "游戏版本已更新，请刷新页面后再试。" };
   let active = false, room = null, who = null, pending = null, scene = null, raf = 0, frame = 0;
@@ -11014,7 +11135,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     return Array.from(bytes, (x) => ("0" + x.toString(16)).slice(-2)).join("");
   }
   function alternateSession(user) {
-    const pool = [...questions.values()].filter((q) => qDiff(q) > 1).map((q) => [q.id, qType(q) === "j" ? 2 : 4, qType(q) === "j" ? 1 - q.raw[3] : q.raw[4], qDiff(q), q.stage]);
+    const pool = [...questions.values()].map((q) => [q.id, qType(q) === "j" ? 2 : 4, qType(q) === "j" ? 1 - q.raw[3] : q.raw[4], qDiff(q), q.stage]);
     const N = 10, LIMIT = 2e4, AWAY = 32e3, KEEP = 135e3;
     const id = () => secret();
     const fail = (code) => {
@@ -11027,28 +11148,63 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       }
       return a;
     }
-    function newDeck(history) {
-      const avoid = new Set(history), result = [];
-      const lists = [0, 1, 2].map((type) => mix(pool.filter(([qid, n, key, diff]) => !avoid.has(qid) && (type === 2 ? qid >= 2e3 : qid < 2e3 && diff === type + 2))));
-      for (const type of [2, 0, 2, 1, 2, 1, 2, 2, 1, 2]) {
-        const a = lists[type];
-        const k = a.findIndex((item) => !result.slice(-4).some((q) => q.stage === item[4]) && (type === 2 || item[1] === 4));
-        const [qid, n, correct, , stage] = a.splice(Math.max(0, k), 1)[0];
+    const equivalentQuestions = (
+      /* GROUPS */
+      [[7, 717, 1538, 1573], [9, 719], [103, 1242], [118, 1165], [126, 1149, 1191, 1272], [151, 1184], [152, 1296, 1344], [311, 1333], [320, 1094], [335, 1090, 1118, 1327, 1362], [501, 524], [502, 529], [548, 1502, 1549], [651, 1511, 1555], [1010, 1051], [1011, 1063], [1015, 1049], [1016, 1064], [1021, 1054], [1032, 1061], [1034, 1068], [1039, 1065], [1041, 1066], [1077, 1121], [1081, 1114], [1085, 1116], [1087, 1131], [1089, 1117], [1091, 1119], [1095, 1123], [1109, 1239, 1405], [1111, 1133], [1157, 1198], [1159, 1192], [1163, 1195], [1181, 1394], [1221, 1265], [1223, 1264], [1225, 1263], [1228, 1274], [1229, 1271], [1232, 1268], [1234, 1269], [1235, 1270], [1236, 1273], [1243, 1275], [1248, 1279], [1252, 1282], [1253, 1278], [1255, 1283], [1256, 1289], [1259, 1285], [1260, 1287], [1290, 1338], [1298, 1345], [1302, 1354], [1304, 1346], [1306, 1350], [1309, 1351], [1312, 1355], [1313, 1342], [1315, 1352], [1317, 1356], [1320, 1368], [1322, 1360], [1330, 1364], [1334, 1369], [1336, 1366], [1374, 1409], [1385, 1422], [1386, 1424], [1389, 1420], [1392, 1425], [1395, 1423], [1397, 1427], [1401, 1426], [1454, 1487], [1471, 1492], [1509, 1553], [1510, 1554], [1513, 1556], [1514, 1557], [1515, 1558], [1516, 1559], [1517, 1560], [1518, 1561], [1524, 1562], [1525, 1563], [1526, 1564], [1527, 1565], [1528, 1566], [1530, 1567], [1531, 1568], [1532, 1569], [1533, 1570], [1537, 1572], [1539, 1574], [1540, 1575], [1541, 1576], [1542, 1577], [1545, 1579]]
+    );
+    const family = /* @__PURE__ */ new Map();
+    for (const group of equivalentQuestions) for (const q of group) family.set(q, group[0]);
+    const groupOf = (q) => {
+      var _a;
+      return (_a = family.get(q)) != null ? _a : q;
+    };
+    const validMask = (m) => typeof m === "string" && /^[0-9a-f]{525}$/.test(m);
+    function newDeck(history, players = []) {
+      const avoid = new Set(history.map(groupOf)), result = [];
+      for (const p of players) if (validMask(p.seen)) {
+        for (const [qid] of pool) if (parseInt(p.seen[qid >> 2], 16) & 1 << (qid & 3)) avoid.add(groupOf(qid));
+      }
+      const lists = [[], [], [], []];
+      for (const item of mix(pool.slice())) {
+        const [qid, , , diff] = item;
+        if (!avoid.has(groupOf(qid))) lists[qid >= 2e3 ? 0 : 4 - diff].push(item);
+      }
+      for (const wanted of [0, 2, 0, 1, 0, 1, 0, 0, 1, 0]) {
+        let pick;
+        for (const type of /* @__PURE__ */ new Set([wanted, 0, 1, 2, 3])) {
+          const a = lists[type];
+          const k = a.findIndex((x) => !avoid.has(groupOf(x[0])) && !result.slice(-4).some((q) => q.stage === x[4]) && (type === 0 || x[1] === 4));
+          const i = k >= 0 ? k : a.findIndex((x) => !avoid.has(groupOf(x[0])));
+          if (i >= 0) {
+            pick = a.splice(i, 1)[0];
+            break;
+          }
+        }
+        if (!pick) break;
+        const [qid, n, correct, , stage] = pick;
+        avoid.add(groupOf(qid));
         const order = n === 2 ? [0, 1] : mix([0, 1, 2, 3]);
         result.push({ qid, stage, order, answer: order.indexOf(correct) });
       }
       return result;
     }
     function start(r, t) {
-      r.previous = (r.previous || []).concat((r.deck || []).map((q) => q.qid)).slice(-30);
+      r.previous = [.../* @__PURE__ */ new Set([...r.previous || [], ...(r.log || []).map((q) => q.qid)])];
       r.game = id();
-      r.deck = newDeck(r.previous);
+      r.deck = newDeck(r.previous, r.players);
       r.log = [];
       r.abandoned = null;
       r.players.forEach((p) => {
         p.points = p.correct = 0;
         p.ready = false;
       });
+      if (!r.deck.length) {
+        r.phase = "finished";
+        r.exhausted = true;
+        r.index = 0;
+        r.picks = [null, null];
+        return;
+      }
       next(r, t + 3400);
     }
     function next(r, when) {
@@ -11081,7 +11237,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       if (r.phase === "finished") return;
       if (r.phase === "question" && (r.end <= t || r.picks.every(Boolean))) settle(r, Math.min(t, r.end));
       if (r.phase === "review" && t >= r.end) {
-        if (r.log.length === N) r.phase = "finished";
+        if (r.log.length === r.deck.length) r.phase = "finished";
         else next(r, r.end + 450);
       }
       if (r.phase !== "finished") {
@@ -11093,7 +11249,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       }
     }
     function reply(r, seat, now2) {
-      var _a, _b;
+      var _a, _b, _c, _d;
       const q = (_a = r.deck) == null ? void 0 : _a[r.index];
       return {
         now: now2,
@@ -11103,9 +11259,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         start: r.start,
         end: r.end,
         index: r.index,
-        total: N,
+        total: (_c = (_b = r.deck) == null ? void 0 : _b.length) != null ? _c : N,
+        exhausted: !!r.exhausted,
         players: r.players.map((p) => ({ fighter: p.fighter, ready: p.ready, points: p.points, correct: p.correct, online: now2 - p.at < 12e3, departed: !!p.departed })),
-        locked: (_b = r.picks) == null ? void 0 : _b.map(Boolean),
+        locked: (_d = r.picks) == null ? void 0 : _d.map(Boolean),
         abandoned: r.abandoned,
         question: q ? { qid: q.qid, order: q.order } : void 0,
         last: r.phase === "review" ? r.log.at(-1) : void 0,
@@ -11216,15 +11373,19 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       if (!valid() || !game || !user.compat || !user.host) return;
       const t = Date.now();
       game.players[0].at = t;
-      if (from) game.players[1].at = t;
+      if (from) {
+        game.players[1].at = t;
+        if (validMask(from.seen)) game.players[1].seen = from.seen;
+      }
+      if (from && (game.phase === "waiting" || game.phase === "finished")) game.players[0].seen = seenMask();
       if (game.phase === "waiting") {
         game.players[0].ready = ready;
         if (from == null ? void 0 : from.ready) game.players[1].ready = true;
-        if (game.players.every((p) => p.ready) && from) start(game, t);
+        if (game.players.every((p) => p.ready) && from && validMask(from.seen)) start(game, t);
       } else if (game.phase === "finished") {
         if (another === game.game) game.players[0].ready = true;
         if ((from == null ? void 0 : from.again) === game.game) game.players[1].ready = true;
-        if (game.players.every((p) => p.ready && !p.departed) && game.abandoned == null && from) start(game, t);
+        if (game.players.every((p) => p.ready && !p.departed) && game.abandoned == null && from && validMask(from.seen)) start(game, t);
       } else {
         takeAnswer(0, pending, t);
         takeAnswer(1, from == null ? void 0 : from.pick, t);
@@ -11255,11 +11416,12 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
           drive();
         }
       } else {
-        transmit({ fighter: user.fighter, ready, again: another, pick: pending, at: lastSent, bye });
+        const seen = ready || another ? seenMask() : void 0;
+        transmit({ fighter: user.fighter, ready, again: another, pick: pending, at: lastSent, bye, seen });
       }
     }
     function validSnapshot(s) {
-      if (!s || s.seat !== 1 || s.total !== 10 || !Number.isFinite(s.now) || typeof s.game !== "string" || s.game.length > 60 || !Array.isArray(s.players) || s.players.length !== 2 || !s.players.every((p) => Number.isInteger(p.fighter) && !!ROSTER[p.fighter] && Number.isInteger(p.points) && p.points >= 0 && p.points <= 1100 && Number.isInteger(p.correct) && p.correct >= 0 && p.correct <= 10)) return false;
+      if (!s || s.seat !== 1 || !Number.isInteger(s.total) || s.total > 10 || s.total < 0 || !s.total && !(s.exhausted && s.phase === "finished") || !Number.isFinite(s.now) || typeof s.game !== "string" || s.game.length > 60 || !Array.isArray(s.players) || s.players.length !== 2 || !s.players.every((p) => Number.isInteger(p.fighter) && !!ROSTER[p.fighter] && Number.isInteger(p.points) && p.points >= 0 && p.points <= 1100 && Number.isInteger(p.correct) && p.correct >= 0 && p.correct <= 10)) return false;
       if (!["waiting", "question", "review", "finished"].includes(s.phase)) return false;
       if (s.phase === "waiting") return true;
       function good(q) {
@@ -11269,7 +11431,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       }
       const ok = (q) => good(q) && q.order.indexOf(questions.get(q.qid).raw[0] === "j" ? 1 - questions.get(q.qid).raw[3] : questions.get(q.qid).raw[4]) === q.answer && Array.isArray(q.choice) && q.choice.length === 2 && q.choice.every((x) => Number.isInteger(x) && x >= -1 && x < q.order.length) && Array.isArray(q.gain) && q.gain.length === 2 && q.gain.every((x, k) => Number.isInteger(x) && (q.choice[k] === q.answer ? x > 0 && x <= 110 : x === 0));
       if (s.phase === "finished") return Array.isArray(s.log) && s.log.length <= 10 && s.log.every(ok);
-      return good(s.question) && Number.isInteger(s.index) && s.index >= 0 && s.index < 10 && Number.isFinite(s.start) && Number.isFinite(s.end) && Array.isArray(s.locked) && (s.phase === "question" || ok(s.last));
+      return good(s.question) && Number.isInteger(s.index) && s.index >= 0 && s.index < s.total && Number.isFinite(s.start) && Number.isFinite(s.end) && Array.isArray(s.locked) && (s.phase === "question" || ok(s.last));
     }
     function remoteLeft() {
       if (!room || room.phase === "waiting") {
@@ -11405,7 +11567,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       };
     }
     async function init() {
-      const bytes = await subtle.digest("SHA-256", enc.encode("shiliu-match-v201/" + user.code));
+      const bytes = await subtle.digest("SHA-256", enc.encode("shiliu-match-v202/" + user.code));
       path = "wss://itty.ws/c/sla-" + Array.from(new Uint8Array(bytes).slice(0, 14), (x) => ("0" + x.toString(16)).slice(-2)).join("") + "?announce=1&list=true";
       pair = await subtle.generateKey(algo, true, ["deriveKey"]);
       publicPart = to64(await subtle.exportKey("raw", pair.publicKey));
@@ -11478,7 +11640,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     $("duoWaiting").hidden = name !== "waiting";
     $("duoGame").hidden = name !== "question" && name !== "review";
     $("duoResult").hidden = name !== "finished";
-    $("duoNo").textContent = who ? "#" + who.code : "V2.0.1";
+    $("duoNo").textContent = who ? "#" + who.code : "V2.0.2";
     $("duoBack").querySelector("span").textContent = name === "entry" ? "返回" : "退出";
   }
   function face(n) {
@@ -11596,7 +11758,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     begin({ code: $("roomCode").value, key: secret(), fighter });
   };
   function packet(op, values) {
-    return JSON.stringify(Object.assign({ v: 2, op, code: who.code, key: who.key, fighter: who.fighter, game: who.game }, values));
+    const seen = ["ready", "again"].includes(op) ? seenMask() : void 0;
+    return JSON.stringify(Object.assign({ v: 2, op, code: who.code, key: who.key, fighter: who.fighter, game: who.game, seen }, values));
   }
   function close() {
     if (link) link.dispose(true);
@@ -11773,26 +11936,30 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     $("duoOptions").innerHTML = order.map((n, i) => '<button type="button" disabled data-dpick="' + i + '"><span>' + "ABCD"[i] + "</span><b>" + esc(opts[n]) + "</b></button>").join("");
     $("duoReveal").hidden = true;
     $("duoHit").hidden = true;
-    find("#duoRound b").textContent = ("0" + (room.index + 1)).slice(-2) + " / 10";
+    find("#duoRound b").textContent = ("0" + (room.index + 1)).slice(-2) + " / " + room.total;
     jumpToTop();
   }
   function tick() {
     if (!room || !["question", "review"].includes(room.phase)) return;
     const me = room.seat, begin2 = room.start - now(), left = Math.max(0, Math.ceil((room.end - now()) / 1e3)), review = room.phase === "review";
     $("duoQuestion").style.visibility = begin2 > 0 ? "hidden" : "visible";
+    if (begin2 <= 0 && who.shown !== drawId) {
+      rememberSeen([room.question.qid]);
+      who.shown = drawId;
+    }
     const str = begin2 > 0 ? "准备" : String(Math.min(20, left));
     if ($("duoClock").textContent !== str) $("duoClock").textContent = str;
     $("duoClock").classList.toggle("warn", !review && left < 6);
     const locked = room.locked[me], off = review || begin2 > 0 || left === 0 || !!pending || locked;
     const tag = review ? "下一回合" : begin2 > 0 ? "准备开始" : locked ? "等待对手" : "答题中";
-    find("#duoRound span").textContent = review && room.index === 9 ? "即将结算" : tag;
+    find("#duoRound span").textContent = review && room.index === room.total - 1 ? "即将结算" : tag;
     Array.from($("duoOptions").children).forEach((button, i) => {
       if (button.disabled !== off) button.disabled = off;
       if (!review) button.classList.toggle("picked", !!pending && pending.option === i || locked && +who.pick === i && who.index === room.index);
     });
     let msg = "";
     if (review) {
-      const tail = left + " 秒后" + (room.index === 9 ? "结算" : "自动换题");
+      const tail = left + " 秒后" + (room.index === room.total - 1 ? "结算" : "自动换题");
       msg = (room.last.gain[me] ? "答对了  +" + room.last.gain[me] + " 分" : "本题未得分") + "　" + tail;
       find("#duoReveal small").textContent = tail + "，结束后可回看解析";
     } else if (begin2 > 0) {
@@ -11854,7 +12021,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     }
     const win = points > other || points === other && room.players[me].points >= room.players[1 - me].points;
     if (scene && (points || other)) {
-      scene.hit({ index, actor: room.players[me].fighter, style: index % 6, right: win, super: (index + 1) % 3 === 0 || index === 9, tier: Math.min(4, index + 1), crit: true, combo: 3, last: index === 9, win });
+      scene.hit({ index, actor: room.players[me].fighter, style: index % 6, right: win, super: (index + 1) % 3 === 0 || index === room.total - 1, tier: Math.min(4, index + 1), crit: true, combo: 3, last: index === room.total - 1, win });
     }
     $("duoHit").hidden = false;
     $("duoHit").textContent = points === other ? points ? "平分秋色" : "双方未得分" : win ? "命中  +" + points : "对手命中  +" + other;
@@ -11867,6 +12034,16 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     if ($("leaveRoom").open) $("leaveRoom").close();
     const me = room.seat, mine = room.players[me], opp = room.players[1 - me], diff = mine.points - opp.points;
     const left = room.abandoned != null;
+    if (room.exhausted) {
+      find("#finishHero h2").textContent = "共同新题已完成";
+      find("#finishHero p").textContent = "两人都没见过的题已用完，可以回大厅复习错题。";
+      $("duoTotals").innerHTML = "";
+      $("duoAgain").hidden = true;
+      $("duoReview").innerHTML = "";
+      cache(null);
+      return;
+    }
+    rememberSeen(room.log.map((h) => h.qid));
     find("#finishHero h2").textContent = left ? room.abandoned === me ? "已离开对战" : "对手离开，你赢了" : diff === 0 ? "平分秋色" : diff > 0 ? "对战胜利" : "惜败一局";
     $("duoTotals").innerHTML = slots(true);
     find("#finishHero p").textContent = mine.ready ? "等待对手接受再战" : left ? "本局已结束" : opp.ready ? "对手邀请你再战" : "本局共 " + room.log.length + " 题";
@@ -11888,7 +12065,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       const mine = room.players[room.seat];
       $("waitingNumber").textContent = who.code;
       $("waitingPair").innerHTML = slots(false);
-      $("waitingPrompt").textContent = room.players.length === 1 ? "请好友用相同房间号加入。两台手机都要显示 V2.0.1。" : mine.ready ? "等待好友准备…" : "好友已到，双方准备后自动开赛。";
+      $("waitingPrompt").textContent = room.players.length === 1 ? "请好友用相同房间号加入。两台手机都要显示 V2.0.2。" : mine.ready ? "等待好友准备…" : "好友已到，双方准备后自动开赛。";
       $("duoReady").disabled = mine.ready;
       $("duoReady").textContent = mine.ready ? "已准备" : "准备对战";
       if (update) jumpToTop();
