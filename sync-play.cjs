@@ -8,6 +8,9 @@ const image = /\bassets\/[a-zA-Z0-9_-]+\.jpg\b/g;
 const direct = source.replace(image, (name) => {
   if (!files.has(name)) files.set(name, read(name));
   return "../" + name;
+}).replace(/\bassets\/analytics(?:-config)?\.js\b/g, (name) => {
+  if(!read(name).length)throw Error("Empty file: "+name);
+  return "../" + name;
 });
 if (!files.size || source.includes("../assets/")) throw Error("Check asset paths in index.html");
 if (process.argv[2] === "--check") {

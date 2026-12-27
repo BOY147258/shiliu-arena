@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://lthzpjiykazozpryozut.supabase.co">
+  <title>数据管理 · 石榴体育竞技场</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="../assets/analytics-config.js" defer></script>
+  <script src="questions.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <svg class="defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <linearGradient id="logoG" x2=".7" y2="1"><stop stop-color="#d2afff"/><stop offset="1" stop-color="#8650ff"/></linearGradient>
+      <linearGradient id="underLine" x1="0" x2="0" y2="1"><stop stop-color="#9877ff" stop-opacity=".48"/><stop offset="1" stop-color="#8650ff" stop-opacity=".02"/></linearGradient>
+      <symbol id="lock" viewBox="0 0 24 24"><rect width="16" height="12" x="4" y="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+      <symbol id="game" viewBox="0 0 24 24"><path d="M8 6h8c3 0 4 2 5 6l1 5a2.5 2.5 0 0 1-4 2l-3-3H9l-3 3a2.5 2.5 0 0 1-4-2l1-5c1-4 2-6 5-6Zm-2 5h4M8 9v4m7-1h.1M18 10h.1"/></symbol>
+      <symbol id="exit" viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5m-1-8h12m-5-5 5 5-5 5"/></symbol>
+      <symbol id="refresh" viewBox="0 0 24 24"><path d="M3 5v5h5M21 19v-5h-5M3.5 10A9 9 0 0 1 20 7M20.5 14A9 9 0 0 1 4 17"/></symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+      <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 20a7 6 0 0 1 14 0M16 4a4 4 0 0 1 0 8m2 3a6 6 0 0 1 4 5"/></symbol>
+      <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+      <symbol id="chart" viewBox="0 0 24 24"><path d="M4 19v-5m5 5V9m6 10V5m5 14v-8"/></symbol>
+      <symbol id="prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    </defs>
+  </svg>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <svg width="38" height="40" viewBox="0 0 48 50" aria-hidden="true">
+          <path fill="url(#logoG)" d="M7 3 18 8 24 0 30 8 42 3 38 13Q49 21 45 33T24 49Q6 44 3 32T10 13Z"/>
+          <path fill="#201543" d="M12 15 39 15 35 22 26 22 31 19H21L15 26 28 25 13 41 17 31H8Z"/>
+          <path fill="#fff" d="M12 13H39L32 20H21L19 22H34L14 40 21 28H7L16 18Z"/>
+        </svg>
+        <b>石榴体育<small>SHILIU ARENA</small></b>
+      </div>
+      <span class="divider" aria-hidden="true"></span><span class="navTitle">数据管理</span>
+      <a class="action home" href="../play/" aria-label="返回游戏"><svg class="ico"><use href="#game"/></svg><span>返回游戏</span></a>
+      <button id="logout" class="action" hidden><svg class="ico"><use href="#exit"/></svg>退出登录</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="gate" aria-labelledby="gateTitle">
+      <div class="loginPanel">
+        <div class="art" aria-hidden="true">
+          <div><strong>石榴体育竞技场</strong><span>SHILIU ARENA</span></div>
+        </div>
+        <div class="loginBody">
+          <h1 id="gateTitle">管理员登录</h1>
+          <p>使用已授权的管理员邮箱查看游戏统计。</p>
+          <form id="authForm" method="post" action="">
+            <label for="email">邮箱</label>
+            <input id="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="请输入管理员邮箱" required>
+            <label for="password">密码</label>
+            <input id="password" type="password" autocomplete="current-password" placeholder="请输入管理员密码" required>
+            <button class="primary" id="signin" type="submit" disabled>登录并查看数据</button>
+            <p id="loginNotice" role="alert"></p>
+            <noscript>请启用 JavaScript 后重新加载此页面。</noscript>
+          </form>
+          <small class="access"><svg class="ico"><use href="#lock"/></svg>刷新或关闭页面后需重新登录</small>
+        </div>
+      </div>
+    </section>
+    <section id="panel" hidden aria-labelledby="heading">
+      <div class="toolbar">
+        <div>
+          <h1 id="heading" tabindex="-1">游戏数据总览</h1>
+          <p id="stamp" role="status"></p>
+        </div>
+        <div class="tools">
+          <select id="period" aria-label="统计范围">
+            <option value="0">全部时间</option>
+            <option value="7">近 7 天</option>
+            <option value="30">近 30 天</option>
+          </select>
+          <button id="reload" class="outline" title="刷新数据" aria-label="刷新数据"><svg class="ico"><use href="#refresh"/></svg></button>
+          <div class="downloads">
+            <button id="export" class="primary" aria-expanded="false" aria-controls="options"><svg class="ico"><use href="#download"/></svg>导出表格</button>
+            <div id="options" hidden>
+              <button data-file="all">全部报表 · CSV</button>
+              <button data-file="daily">每日使用人数</button>
+              <button data-file="modes">版面使用次数</button>
+              <button data-file="hardest">高错题排行</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p id="status" role="alert" hidden></p>
+      <div id="reports">
+        <section class="summary" aria-label="核心数据">
+          <article><h2><svg class="ico"><use href="#users"/></svg>匿名用户数</h2><b id="people"></b><p>按浏览器随机编号去重</p></article>
+          <article><h2><svg class="ico"><use href="#clock"/></svg>人均游玩时长</h2><b id="duration"></b><p id="active"></p></article>
+          <article><h2><svg class="ico"><use href="#game"/></svg>实际开局数</h2><b id="runs"></b><p>续关与重连不重复计数</p></article>
+          <article><h2><svg class="ico"><use href="#chart"/></svg>游戏打开次数</h2><b id="opens"></b><p>返回大厅不重复计数</p></article>
+        </section>
+        <div class="charts">
+          <section class="box" aria-labelledby="dailyTitle">
+            <div class="boxHead">
+              <h2 id="dailyTitle">每日使用人数</h2>
+              <div class="paging">
+                <button id="previous" class="outline" aria-label="上一段日期"><svg class="ico"><use href="#prev"/></svg></button>
+                <button id="next" class="outline" aria-label="下一段日期"><svg class="ico"><use href="#prev"/></svg></button>
+              </div>
+            </div>
+            <p id="range"></p>
+            <div id="plot"></div>
+            <div id="cursor" aria-live="polite"></div>
+            <details id="dates">
+              <summary>查看本段每日明细</summary>
+              <table>
+                <thead><tr><th>日期</th><th>人数</th><th>打开次数</th><th>总时长</th></tr></thead>
+                <tbody id="days"></tbody>
+              </table>
+            </details>
+          </section>
+          <section class="box" aria-labelledby="modeTitle">
+            <div class="boxHead">
+              <h2 id="modeTitle">版面使用次数</h2>
+              <span class="legend"><i></i>实际开局</span>
+            </div>
+            <div id="bars"></div>
+          </section>
+        </div>
+        <section class="box errors" aria-labelledby="errorsTitle">
+          <div class="boxHead"><h2 id="errorsTitle">错误率最高的 20 道题</h2></div>
+          <p>错误率按答错次数除以作答次数计算，超时计错。作答次数较少时，请结合样本量判断。</p>
+          <table id="ranking">
+            <thead><tr><th>排名</th><th>题号</th><th>题目</th><th>答错次数</th><th>作答次数</th><th>错误率</th></tr></thead>
+            <tbody id="hardRows"></tbody>
+          </table>
+          <p id="emptyRank" class="empty" hidden>当前范围内还没有错题数据</p>
+        </section>
+      </div>
+      <footer>时间按北京时间（UTC+8）统计。更换浏览器或清除网站数据后，匿名编号可能改变。</footer>
+    </section>
+  </main>
+</body>
+</html>
