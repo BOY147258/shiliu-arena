@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="dashboard.css">
   <script src="../assets/analytics-config.js" defer></script>
   <script src="questions.js" defer></script>
-  <script src="dashboard.js" defer></script>
+  <script src="dashboard.js?v=300" defer></script>
 </head>
 <body>
   <svg class="defs" width="0" height="0" aria-hidden="true">
@@ -94,9 +94,9 @@
       <p id="status" role="alert" hidden></p>
       <div id="reports">
         <section class="summary" aria-label="核心数据">
-          <article><h2><svg class="ico"><use href="#users"/></svg>匿名用户数</h2><b id="people"></b><p>按浏览器随机编号去重</p></article>
+          <article><h2><svg class="ico"><use href="#users"/></svg>匿名用户数</h2><b id="people"></b><p><span id="activation">按浏览器随机编号去重</span></p></article>
           <article><h2><svg class="ico"><use href="#clock"/></svg>人均游玩时长</h2><b id="duration"></b><p id="active"></p></article>
-          <article><h2><svg class="ico"><use href="#game"/></svg>实际开局数</h2><b id="runs"></b><p>续关与重连不重复计数</p></article>
+          <article><h2><svg class="ico"><use href="#game"/></svg>实际开局数</h2><b id="runs"></b><p><span id="perRun">续关与重连不重复计数</span></p></article>
           <article><h2><svg class="ico"><use href="#chart"/></svg>游戏打开次数</h2><b id="opens"></b><p>返回大厅不重复计数</p></article>
         </section>
         <div class="charts">

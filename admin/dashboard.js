@@ -176,6 +176,8 @@
       $("people").textContent=num(report.users);
       $("opens").textContent=num(report.opens);
       $("runs").textContent=num(report.runs);
+      $("activation").textContent=report.users?"有时长 "+report.active+" 人 · "+(report.active/report.users*100).toFixed(1)+"%（浏览器去重）":"按浏览器随机编号去重";
+      $("perRun").textContent=report.runs?"总时长 ÷ 开局数 ≈ "+time(report.daily.reduce((a,d)=>a+d.active_ms,0)/report.runs):"续关与重连不重复计数";
       $("active").textContent="按 "+num(report.active)+" 名实际游玩用户计算";
       const parts=report.active?time(report.avg).split(/(小时|秒|分)/):["—"];
       $("duration").replaceChildren(...parts.map((s,i)=>i%2?el("small",s):s));

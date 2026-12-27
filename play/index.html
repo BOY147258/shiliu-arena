@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>石榴体育竞技场 2.2.1 · 双人对战</title>
-<meta name="application-version" content="2.2.1">
+<title>石榴体育竞技场 3.0.0 · 冠军之路</title>
+<meta name="application-version" content="3.0.0">
 <meta name="description" content="双人同题对战，四位房间号。1,100 道体育理论练习题，答对自动换题，答错查看解析。可选经典对战、极速赛车、机甲夺点、峡谷推塔和限时突袭，进度保存在本机。">
 <style>
 :root{
@@ -1700,9 +1700,31 @@ body.duo-active[data-view]{padding-bottom:env(safe-area-inset-bottom);background
 }
 
 </style>
-</head>
+<style>
+#hall #startNow{order:-1;background:linear-gradient(110deg,#ffe662,#ffad50);color:#181322;border:none;box-shadow:0 5px 20px #f9903833}
+#openDuo{background:#172447;color:white;border:1px solid #7890d2;font-size:14px;box-shadow:none}
+#roadBoard,.roadEnd,#roadPick{color:white;background:linear-gradient(120deg,#16294b,#131831 78%);border:1px solid #364b77;border-radius:20px;padding:16px;margin:14px 0}
+.roadRow,.roadPath,.roadCards{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#roadBoard button,.roadEnd button,#roadPick button{color:#dbf5ff;background:#24395e;border:1px solid #405882;border-radius:12px;padding:10px;cursor:pointer;font-weight:700}
+.roadPath{margin:14px 0;display:grid;grid-template-columns:repeat(8,1fr);background:linear-gradient(#52729e,#52729e) center 15px/90% 2px no-repeat}
+#roadBoard .roadPath button{background:none;padding:0;border:0;display:grid;justify-items:center;gap:5px}
+.roadPath b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#284e71;border:2px solid #65dfe1}
+.roadPath .current b{color:#14152d;background:#ffdf68;border-color:#fff2a8;box-shadow:0 0 16px #ffbd4255}
+.roadPath button:disabled b{border-color:#445678;background:#202d48}
+.roadPath button:disabled small{color:#9caecb}
+#roadBoard small{display:block;font-size:12px}
+#roadBoard summary{cursor:pointer;font-size:13px;color:#93e5fa}
+.roadCards{flex-wrap:wrap;margin:12px 0}
+#roadPick{margin:auto;width:min(92vw,390px);padding:22px;max-height:90dvh;overflow:auto}
+#roadPick::backdrop{background:#04091dc9}
+#roadPick button{display:block;width:100%;text-align:left;margin:10px 0;font-size:13px}
+#roadPick b,.roadEnd strong{color:#ffdc60}
+#roadPick button:hover{border-color:#ffdc60}
+.roadEnd p{color:white}
+@media(max-width:700px){.roadPath{grid-template-columns:repeat(4,1fr);background:none;row-gap:12px}.roadRow{font-size:13px}#roadToday{font-size:12px}#openDuo{font-size:12px}}
+</style></head>
 <body class="booting">
-<div id="gameBoot" role="status"><div><b>SHILIU ARENA　2.0</b><h2>石榴体育竞技场</h2><div class="sweep"></div>
+<div id="gameBoot" role="status"><div><b>SHILIU ARENA　3.0</b><h2>石榴体育竞技场</h2><div class="sweep"></div>
 <p id="bootTip">正在载入体育题库…</p>
 <noscript>需要浏览器启用 JavaScript 才能答题。</noscript>
 <a href="" id="reloadGame" hidden>重新加载</a></div></div>
@@ -1722,7 +1744,7 @@ setTimeout(function(){
     <path fill="url(#logoG)" d="M7 3 18 8 24 0 30 8 42 3 38 13Q49 21 45 33T24 49Q6 44 3 32T10 13Z"/>
     <path fill="#201543" d="M12 15 39 15 35 22 26 22 31 19H21L15 26 28 25 13 41 17 31H8Z"/>
     <path fill="#fff" d="M12 13H39L32 20H21L19 22H34L14 40 21 28H7L16 18Z"/></svg>
-   <span>石榴体育<small>SHILIU ARENA 2.0</small></span>
+   <span>石榴体育<small>SHILIU ARENA 3.0</small></span>
   </button>
   <nav class="mainnav" aria-label="主导航">
    <button data-go="hall" aria-current="page"><i data-icon="game"></i>竞技大厅</button>
@@ -1741,16 +1763,16 @@ setTimeout(function(){
  </div>
 </header>
 <main class="wrap">
- <section id="view-home">
+ <dialog id="roadPick"></dialog><section id="view-home">
   <div id="hall">
    <div class="welcome">
     <section class="splash">
      <div class="versus-art" aria-hidden="true"><i></i><b>VS</b><i></i></div>
-     <div class="season"><i data-icon="trophy"></i>好友擂台<span>V2.2.1</span></div>
-     <h1>双人<em>对战</em></h1>
-     <p>同题竞速 · 最多 10 题</p>
+     <div class="season"><i data-icon="trophy"></i>赛季 01<span>V3.0.0</span></div>
+     <h1>冠军<em>之路</em></h1>
+     <p id="roadInfo">首战 5 题 · 答对 3 题晋级</p>
      <div class="hero-cta">
-      <button id="openDuo" class="btn">进入房间</button>
+      <button id="openDuo" class="btn">双人组队 / 对战</button>
       <button id="startNow" class="btn ghost"><i data-icon="play"></i><span id="startLabel">单人闯关</span></button>
      </div>
     </section>
@@ -1769,7 +1791,7 @@ setTimeout(function(){
      <div id="questGrid"></div>
     </aside>
    </div>
-   <div id="bankUpdateBox"></div>
+   <section id="roadBoard"></section><div id="bankUpdateBox"></div>
    <section class="panel-card" id="taskPanel" aria-label="老师布置的任务"></section>
    <div id="weeklyCard" class="panel-card"></div><div id="restCard"></div>
    <div class="section-head" id="secStages">
@@ -1870,14 +1892,14 @@ setTimeout(function(){
   <h3>新题与错题</h3>
   <p>同一浏览器里，单人和双人模式共用已见题号。清除游戏进度会保留这些题号，错题只在错题复习中重练。双人每局选双方都没见过的题。新题不足时会缩短对局，用完后不再出旧题。更换浏览器或清除网站数据后，已见题号无法自动恢复。</p>
   <h3>单人闯关</h3>
-  <p>选择一种对战模式，进入已解锁的关卡。判断题左侧为正确，右侧为错误。每关最多 30 题，本关新题不足时会补充其他关卡的新题，每题限时 20 秒，超时按答错记录。答对自动进入下一题，答错或超时可阅读解析，点「下一回合」继续。</p>
+  <p>选择一种对战模式，进入已解锁的关卡。判断题左侧为正确，右侧为错误。新赛季各关 5 至 12 题，每 3 题可选强化，未选自动充能，本关新题不足时会补充其他关卡的新题，每题限时 20 秒，超时按答错记录。答对自动进入下一题，答错或超时可阅读解析，点「下一回合」继续。</p>
   <dl><dt>经典对战</dt><dd>选择角色，每题可切换招式。每名角色的六种招式各自累计命中 2、5、9 次后进阶。每答对 3 题即可蓄力，下一次答对释放必杀。</dd>
   <dt>极速赛车</dt><dd>冲刺、漂移、尾流、防护、弹射和干扰各有四阶。你驾驶左侧赛车，失误会被反超。积满 3 格可开启氮气，下一次答对时释放。技能不改变判分。</dd>
-  <dt>战术行动</dt><dd>选择机甲队长，使用光束扫射、飞翼支援等六种战术。答对 5、10、16 题依次占领 A、B、C 点，18 题拿下据点。</dd>
-  <dt>推塔对线</dt><dd>选择英雄，跟随小兵推进，使用月牙斩、天雷破等六种技能。每答对 6 题攻破一层防线，攻破三层即可通关。</dd>
+  <dt>战术行动</dt><dd>选择机甲队长，使用光束扫射、飞翼支援等六种战术。随答对进度占领据点，达到本关目标即获胜。</dd>
+  <dt>推塔对线</dt><dd>选择英雄，跟随小兵推进，使用月牙斩、天雷破等六种技能。答对推进，达到本关目标即可通关。</dd>
   <dt>限时突袭</dt><dd>六种竞速技能任选。共 20 题，每题 10 秒。答对 12 题达标，16 题授勋。冻结技能可延长 3 秒。</dd></dl>
   <h3>得分与评级</h3>
-  <p>闯关答对 18 题即可解锁下一关。正确率达到 60%、75%、90% 分别获得一至三星，95% 获得 S 评级。难度、速度与连击影响得分，8 秒内答对触发暴击，关键题和最后 5 道首领题有额外奖励。</p>
+  <p>闯关答对至少 60%即可解锁下一关。正确率达到 60%、75%、90% 分别获得一至三星，95% 获得 S 评级。难度、速度与连击影响得分，8 秒内答对触发暴击，关键题和最后 5 道首领题有额外奖励。</p>
   <form method="dialog"><button class="btn">知道了</button></form>
  </dialog>
  <dialog id="buffSheet" class="sheet">
@@ -2155,7 +2177,7 @@ setTimeout(function(){
 
     <div class="teacher-panel">
       <h3>防通题与抽题逻辑</h3>
-      <details class="more"><summary>抽题逻辑</summary><p>每名学生每局独立随机抽题：每关从本关题库随机抽 30 题（新增难度 3 题只进进阶挑战，不进普通关卡、老师任务和每日挑战）；题目顺序每人随机，选择题四个选项顺序每人打乱，判断题“正确 / 错误”顺序也打乱，所以同班邻座拿到的题集、题序和选项位置都不一样。每题限时作答（限时突袭 10 秒，使用冻结后最多 13 秒，其他玩法每题 20 秒），超时按答错记录；点选答案后立即锁定，答对自动进入下一题，答错或超时显示解析，不能返回修改，也没有上一题按钮。先答完的学生把答案告诉别人，对方也很难对上题号和选项位置。</p></details>
+      <details class="more"><summary>抽题逻辑</summary><p>每名学生每局独立随机抽题：每关抽 5 至 12 道新题，首关优先短题。选择题打乱选项，判断题固定左正确、右错误。每题限时作答（限时突袭 10 秒，使用冻结后最多 13 秒，其他玩法每题 20 秒），超时按答错记录；点选答案后立即锁定，答对自动进入下一题，答错或超时显示解析，不能返回修改，也没有上一题按钮。先答完的学生把答案告诉别人，对方也很难对上题号和选项位置。</p></details>
     </div>
   </section>
 
@@ -2163,14 +2185,14 @@ setTimeout(function(){
 <section id="duoView" class="hidden" aria-label="双人对战">
  <div class="duo-nav">
   <button id="duoBack" type="button" aria-label="退出双人对战"><i data-icon="back"></i><span>返回</span></button>
-  <h1>双人对战 <small id="duoNo">V2.2.1</small></h1>
+  <h1>双人对战 <small id="duoNo">V3.0.0</small></h1>
   <span id="duoNetwork">1 V 1</span>
  </div>
  <div id="duoError" role="status" hidden></div>
  <div id="duoEntry">
   <div id="duoVisual">
    <div class="versus-art"><i></i><b>VS</b><i></i></div>
-   <div class="duo-caption"><small>SHILIU ARENA  /  2.0</small><h2>好友擂台</h2><p>同题竞速　·　每题 20 秒</p></div>
+   <div class="duo-caption"><small>SHILIU ARENA  /  3.0</small><h2>好友擂台</h2><p>同题竞速　·　每题 20 秒</p></div>
   </div>
   <div class="join-panel">
    <div id="duoSetup">
@@ -2182,7 +2204,7 @@ setTimeout(function(){
       <input id="roomCode" name="roomCode" inputmode="numeric" autocomplete="off" pattern="[0-9]{4}" maxlength="4" enterkeyhint="go" aria-describedby="codeHelp" required>
       <div aria-hidden="true" id="codeDigits"><span></span><span></span><span></span><span></span></div>
      </div>
-     <p id="codeHelp">输入相同的四位房间号。只出两人都没见过的题。</p>
+     <p id="codeHelp">同号加入。9 开头组队打首领，合计答对 70% 获胜。其余号码为对战。</p>
      <button class="duo-go" id="joinRoom" type="submit">进入房间</button>
     </form>
    </div>
@@ -3001,7 +3023,7 @@ exp8-65", 1564]], ["j", 2, "排球轮到后排后，队员就不能再拦网和�
 "运动恢复通识：恢复的必要性。", ["睡眠与恢复", "exp6-44", 1413]], ["j", 2, "心理压力大、睡不好，也会影响运动表现。", 1, "压力大、睡不好会让注意力下降，运动时动作容易失误，要学会放松。", "心理健康通识：压力、睡眠与运动表现。", ["睡眠与恢复", "exp6-45", 1414]], ["j", 2, "深睡时生长激素分泌较多，有助于生长发育。", 1, "深睡时生长激素分泌较多，能帮助长高和修复肌肉，所以要睡得深。", "运动科学通识：深睡与生长激素。", ["睡眠与恢复", "exp6-46", 1415]], ["j", 2, "运动后大量喝冰水能加快恢复。", 0, "大量喝冰水不能加快恢复，还可能刺激肠胃，少量多次喝温水更好。", "运动营养通识：运动后补水的误区。", ["睡眠与恢复", "exp6-47", 1416]], ["j", 3, "疲劳时坚持高强度训练是意志坚强的表现，值得提倡。", 0, "疲劳时硬撑高强度训练容易受伤，真正的坚强是懂得减量休息、科学恢复。", "运动安全通识：疲劳时硬撑的危害。", ["睡眠与恢复", "exp6-48", 1417]], ["j", 3, "睡眠不足会让情绪变差、容易急躁。", 1, "睡不够情绪容易变差，运动时更急躁，学会保证睡眠就是管理情绪。", "心理健康通识：睡眠与情绪的关系。", ["睡眠与恢复", "exp6-49", 1418]], ["j", 3, "运动时间越晚越好，半夜运动不影响睡眠。", 0, "半夜运动会打乱生物钟，让人更难入睡，运动最好安排在白天或傍晚。", "作息通识：运动时间的误区。", ["睡眠与恢复", "exp6-50", 1419]], ["j", 3, "轻活动和拉伸属于积极恢复，能帮助身体恢复。", 1, "慢走、轻拉伸能促进血液循环，属于积极恢复，比一直躺着效果更好。", "运动恢复通识：积极恢复的作用。", ["睡眠与恢复", "exp6-51", 1420]], ["j", 3, "睡前看手机不会影响入睡。", 0, "手机蓝光会抑制褪黑素，让大脑以为还是白天，睡前看手机更难入睡。", "运动科学通识：蓝光对入睡的影响。", ["睡眠与恢复", "exp6-52", 1421]], ["j", 3, "长期过度训练、休息不够，会让成绩下滑、容易生病。", 1, "练太多睡不够会让身体一直疲劳，成绩下滑还容易生病，要及时减量。", "运动训练通识：过度训练的危害。", ["睡眠与恢复", "exp6-53", 1422]], ["j", 3, "运动后肌肉酸痛一两天内逐渐缓解是常见现象。", 1, "运动后酸痛一两\
 天内逐渐缓解是常见现象，拉伸和轻活动能帮助恢复。", "运动恢复通识：延迟性肌肉酸痛。", ["睡眠与恢复", "exp6-54", 1423]], ["j", 3, "睡眠对记住新学的运动动作有帮助。", 1, "睡觉时大脑会整理白天学的动作，新学的动作记得更牢，要睡好觉。", "运动科学通识：睡眠与动作记忆。", ["睡眠与恢复", "exp6-55", 1424]], ["j", 3, "只要周末补觉一次，就能还清一周的睡眠债。", 0, "每天少睡攒下的睡眠债，一次补觉还不清，恢复规律作息才最重要。", "作息通识：睡眠债的误区。", ["睡眠与恢复", "exp6-56", 1425]], ["j", 3, "运动损伤后保证睡眠，有助于伤口和组织修复。", 1, "睡眠充足时身体修复组织更快，受伤后好好睡觉，恢复也会更快，别熬夜。", "运动康复通识：睡眠与损伤恢复。", ["睡眠与恢复", "exp6-57", 1426]], ["j", 3, "经常熬夜的人免疫力会下降，更容易感冒。", 1, "长期熬夜会让免疫力下降，更容易感冒生病，运动状态也会跟着变差。", "健康通识：熬夜与免疫力。", ["睡眠与恢复", "exp6-58", 1427]], ["j", 3, "睡前喝浓茶、浓咖啡有助于睡眠。", 0, "浓茶、浓咖啡含咖啡因，会让人兴奋、推迟入睡，睡前别喝这些，以免失眠。", "运动营养通识：咖啡因与睡眠。", ["睡眠与恢复", "exp6-59", 1428]], ["j", 3, "固定时间睡觉和起床，比每天时间乱睡更有利于恢复。", 1, "固定时间睡觉和起床，能让生物钟稳定，身体恢复得更好、状态更稳。", "作息通识：规律作息的好处。", ["睡眠与恢复", "exp6-60", 1429]], ["c", 2, "太极拳练习时，最讲究的是什么？", ["动作缓慢连贯、呼吸配合、重心平稳转移", "动作越快越好", "只练手臂不动腿", "屏住呼吸发力"], 0, "太极拳讲究动作缓慢连贯、呼吸配合、重心平稳转移，练得快、屏住呼吸都会失去太极拳锻炼身心的作用。", "太极拳通识", ["进阶专项 · 传统体育", "exp8-44", 1543]], ["c", 3, "踢毽子想练出连续花式，最关键的基础是什么？", ["先把单脚连续踢稳，再加花式动作", "直接练最难的花式", "踢得越高越好", "只用一只脚踢"], 0, "踢毽子练花式要先把单脚连续踢稳，有了稳定的基本功再加花式动作，直接练最难的容易摔倒还练不成。", "踢毽子进阶通识", ["进阶专项 · 传统体育",
 "exp8-45", 1544]], ["c", 2, "赛龙舟时全队划桨最整齐，关键靠什么？", ["听鼓点统一节奏，全队动作一致", "各人按自己的速度划", "只看前排队员", "划得越快越好"], 0, "赛龙舟要听鼓点统一节奏、全队动作一致，各人按自己速度划会互相抵消力量，船反而跑得更慢。", "赛龙舟配合通识", ["进阶专项 · 传统体育", "exp8-46", 1545]], ["c", 1, "观看高水平比赛时，观众在运动员准备关键动作时应该怎么做？", ["保持安静，不发出突然的声响干扰运动员", "大声喊加油", "用闪光灯拍照", "站起来挡住别人"], 0, "运动员准备关键动作时观众要保持安静，不发出突然声响干扰，大声喊叫或闪光灯都可能影响运动员发挥。", "观赛礼仪通识", ["进阶专项 · 传统体育", "exp8-47", 1546]], ["c", 1, "奥运会颁奖仪式上奏国歌时，观众和运动员最得体的表现是？", ["起立肃立、面向国旗，表达尊重", "继续聊天走动", "拿出手机大声说话", "提前离场"], 0, "奏国歌时要起立肃立、面向国旗表达尊重，聊天走动或提前离场都是对仪式和运动员的不尊重。", "颁奖礼仪通识", ["进阶专项 · 传统体育", "exp8-48", 1547]], ["j", 3, "太极拳讲究动作缓慢连贯、呼吸配合、重心平稳转移，练得越快效果越好。", 0, "太极拳讲究动作缓慢连贯、呼吸配合、重心平稳转移，练得快、屏住呼吸都会失去太极拳锻炼身心的作用。", "太极拳通识", ["进阶专项 · 传统体育", "exp8-79", 1578]], ["j", 3, "赛龙舟时全队听鼓点统一节奏、动作一致，比各人按自己速度划更有效。", 1, "赛龙舟要听鼓点统一节奏、全队动作一致，各人按自己速度划会互相抵消力量，船反而跑得更慢。", "赛龙舟配合通识", ["进阶专项 · 传统体育", "exp8-80", 1579]]]];
-const ARENA_VERSION="2.2.1";
+const ARENA_VERSION="3.0.0";
 const REVISED_32 = new Set([2001,2002,2004,2005,2006,2007,2008,2009,2011,2013,2014,2015,2016,2017,2018,2020,2021,2022,2024,2025,2027,2028,2029,2030,2031,2032,2033,2034,2035,2036,2037,2038,2039,2040,2041,2042,2043,2044,2045,2047,2048,2049,2050,2051,2052,2053,2054,2055,2056,2057,2058,2059,2061,2062,2065,2066,2068,2070,2071,2072,2073,2074,2075,2076,2077,2078,2079,2080,2081,2082,2083,2086,2087,2089,2090,2094,2096,2097,2098,2099]);
 const CASES_V2=[[["c",3,"接力队想比较两种交接方法。哪组测试最能判断方法本身的效果？",["同组队员同距离，交替测试两种方法","甲组练旧法，乙组练新法各跑一次","旧法跑直道，新法跑弯道各三次","旧法在训练前测，新法在结束时测"],0,"交替测试能减少顺序和疲劳的影响，人员、距离等条件也要尽量相同。","体育常识与规则",["情境挑战 · 体育常识与规则","v2-2000",2000]],
 ["c",3,"篮球场上，篮板上的小方框有什么用？",["标记罚球地点","帮助瞄准擦板位置","显示剩余时间","划定防守范围"],1,"投篮时可用小方框作为擦板的瞄准参照。","体育常识与规则",["情境挑战 · 体育常识与规则","v2-2001",2001]],
@@ -3201,6 +3223,7 @@ function snapshotRun(s) {
     timeouts: s.timeouts || 0,
     score: s.score || 0,
     buff: s.buff || state.loadout,
+    perk: s.perk||"",
     shieldUsed: !!s.shieldUsed,
     revengeMark: !!s.revengeMark,
     queue: s.queue.map(function(it, i) {
@@ -3279,6 +3302,7 @@ function restoreRun(snap) {
     }).length,
     score: Math.max(0, Number.isFinite(snap.score) ? snap.score : 0),
     buff: ["shield", "coins", "insight"].indexOf(snap.buff) >= 0 ? snap.buff : state.loadout,
+    perk: ["guard","turbo","chain"].includes(snap.perk)?snap.perk:"",
     shieldUsed: !!snap.shieldUsed,
     revengeMark: !!snap.revengeMark,
     answered: false,
@@ -7256,7 +7280,7 @@ function updateBattle() {
   $("playerName").textContent = actor.name;
   $("playerLevel").textContent = race ? "1P" : "LV." + levelInfo().lv;
   $("playerHpText").textContent = race ? "赛程 " + Math.round(st.answered / st.total * 100) + "%" : "体力 " + (done && !st.defeated ? 0 : st.playerHp);
-  $("buffName").textContent = session.shieldUsed ? "护盾已用" : BUFF_NAMES[session.buff];
+  $("buffName").textContent = ({guard:"连击防护",turbo:"必杀就绪",chain:"连击增幅"})[session.perk] || (session.shieldUsed ? "护盾已用" : BUFF_NAMES[session.buff]);
   $("bossTitle").textContent = race ? "RIVAL" : pm === "classic" ? "BOSS" : modeCfg().enemy;
   $("bossName").textContent = race ? "疾速车手" : b.name;
   $("bossHpText").textContent = done ? st.defeated ? t.win : "挑战结束" : st.defeated ? "达标 · " + session.correct + " 题" : "答对 " + session.correct + " / " + st.target;
@@ -7300,9 +7324,10 @@ function clearBattleFx() {
 }
 function prepareHit(right, crit) {
   let s = session, actor = s.actor, style = s.style, race = isRace(playMode()), key = moveKey(playMode(), actor, style);
-  const oldTier = tierOf(state.skills[key]), special = s.armed && s.charge >= 3 && right;
+  const oldTier = tierOf(state.skills[key]), special = right && ((s.armed && s.charge >= 3) || s.perk==="turbo" || (s.perk==="chain" && state.combo>=2));
   if (right) {
     state.skills[key] = Math.min(9999999, state.skills[key] + 1);
+    if(s.perk==="turbo")s.perk="";
     s.charge = special ? 0 : Math.min(3, s.charge + 1);
     s.armed = false;
   }
@@ -7312,6 +7337,7 @@ function prepareHit(right, crit) {
   let title = right ? special ? race ? "氮气爆发" : actorList(playMode())[actor].fin : levelName(actor, style) : race ? style === 3 ? "护盾破碎" : "打滑 · 对手超车" : "对手反击";
   if (last) title = event.win ? race ? "率先冲线" : "擂台胜利" : race ? "对手先冲线" : "对手获胜";
   if (!last && right && tier > oldTier && !special) title = "进阶 · " + title;
+  if(!last && right && race && !special && state.combo>1)title=["漂移出弯","尾流超车","连续超越","极速领跑"][Math.min(3,state.combo-2)];
   event.label = title;
   fieldLabel(event);
   return event;
@@ -7692,6 +7718,7 @@ function adaptOnAnswer(right) {
   return msg;
 }
 function applyAdaptiveToQueue(fromPos) {
+  if(session && session.mode==="stage" && session.stageIdx===0 && session.queue.length<=5)return;
   if (!session || session.mode === "wrong" || session.mode === "advanced") return;
   var level = state.adapt ? state.adapt.level : 0;
   if(session._adaptLevelApplied===level || (session._adaptLevelApplied==null && !level)){session._adaptLevelApplied=level;return;}
@@ -8060,6 +8087,51 @@ function renderExtraPanels() {
   $("restCard").innerHTML = "";
   $("advancedBest").textContent = state.advancedBest ? "你的进阶最佳：答对 " + state.advancedBest + " / 15 题" : "";
 }
+function roadMap(si){
+ const modes=["classic","race","tactical","moba"],day=new Date().getDay(),m=modes[[0,1,0,2,3,1,2][day]];
+ const names=["校园训练营","海岸公路","极光码头","云端球场","峡谷要塞","未来战场","熔岩之巅","冠军决赛"];
+ const stars=state.stars.reduce((a,b)=>a+b,0);
+ const link=location.hash.match(/^#record-([0-7])-(\d{1,3})-(classic|race|moba|tactical)$/);
+ const board=$("roadBoard");
+ board.innerHTML='<div class="roadRow"><strong>赛季路线　★ '+stars+'/24</strong><button id="roadToday">今日推荐 · '+PLAY_MODES[m].name+' ›</button></div><div class="roadPath">'+names.map((x,i)=>'<button data-leg="'+i+'" '+(i>=state.unlocked?'disabled':'')+' class="'+(i===si?'current':'')+'"><b>'+(state.passed[i]?'★':i+1)+'</b><small>'+x+'</small></button>').join("")+'</div><details><summary>我的图鉴 · '+actorList(state.playMode).length+' 位选手 / 载具</summary><div class="roadCards">'+actorList(state.playMode).map((a,i)=>{
+ const xp=Array.from({length:6},(_,k)=>discipline(i,k,state.playMode)).reduce((a,b)=>a+b,0);
+ return '<button data-rider="'+i+'">'+esc(a.name)+'<small>'+ (xp>=20?'金章':xp>=10?'银章':xp>=3?'铜章':'见习')+' · '+xp+' 次命中</small></button>';
+ }).join("")+'</div>选中后点立即开赛。累计命中 3 / 10 / 20 次获得铜、银、金章。</details>';
+ board.querySelectorAll("[data-leg]").forEach(b=>b.onclick=()=>chooseStage(+b.dataset.leg));
+ board.querySelectorAll("[data-rider]").forEach(b=>b.onclick=()=>{state[state.playMode==="race"?"car":state.playMode==="classic"?"fighter":state.playMode]=+b.dataset.rider;saveProgress();toast("已选择 "+b.firstChild.textContent);jumpToTop()});
+ const cup=["综合运动会","极速赛车杯","格斗擂台赛","球场知识赛","峡谷攻防赛","城市竞速赛","机甲挑战赛"][day];
+ $("roadToday").textContent="今日 · "+cup+" ›";
+ $("roadToday").onclick=()=>{state.playMode=m; $("dailyBtn").click()};
+ if(link && +link[2]<=100){
+   const b=document.createElement("button");b.className="btn";b.textContent="好友第 "+(+link[1]+1)+" 关 · 挑战 "+link[2]+"% 正确率";
+   b.onclick=()=>{state.playMode=link[3];chooseStage(+link[1])};board.prepend(b);
+ }
+}
+function roadPick(){
+ const game=session,d=$("roadPick"),names={race:["氮气喷射","防撞装甲","尾流加速"],classic:["烈焰重拳","格挡架势","连环追击"],tactical:["轨道打击","能量护壁","协同突击"],moba:["破塔重击","守护结界","兵线压制"]}[game.playMode];
+ if(!names){renderQuestion();return}
+ arenaMetric("pause");stopTimer();
+ d.innerHTML='<small>第 '+game.pos+' 回合完成　·　可更换强化</small><h2>选择你的战术</h2>'+names.map((n,i)=>'<button><b>'+n+'</b>　'+["下次答对自动放大招","抵消一次断连","连对两题起放大招并加 4 金币"][i]+'</button>').join("")+'<small>5 秒后默认首项 · 不影响答题时间</small>';
+ let done=false;
+ function pick(i){
+ if(done)return;done=true;clearTimeout(timer);if(d.open)d.close();
+ if(session!==game)return;
+ game.perk=["turbo","guard","chain"][i];arenaMetric("resume");renderQuestion();jumpToTop();toast(names[i]+" 已装备");
+ }
+ const timer=setTimeout(()=>pick(0),5000);
+ d.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>pick(i));
+ d.oncancel=e=>{e.preventDefault();pick(0)};openSheet(d)
+}
+function roadFinish(g,grade){
+ const pct=Math.round(100*g.correct/g.queue.length),box=document.createElement("div");
+ box.className="roadEnd";
+ const url="https://boy147258.github.io/shiliu-arena/play/#record-"+g.stageIdx+"-"+pct+"-"+g.playMode;
+ const link=location.hash.match(/^#record-([0-7])-(\d{1,3})-(classic|race|moba|tactical)$/);
+ const rival=link && +link[1]===g.stageIdx && link[3]===g.playMode;
+ box.innerHTML='<strong>'+grade+' 级　·　'+pct+'% 正确　·　最高 '+g.maxCombo+' 连击</strong><p>'+(rival?(pct>+link[2]?"超越好友纪录":pct===+link[2]?"和好友打平":"好友纪录 "+link[2]+"%"):pct>=60?(g.stageIdx===7?"冠军之路全线通关":"下一站 · "+STAGES[g.stageIdx+1].name):"再试一次，挑战 60% 正确率")+'</p><button>复制好友挑战链接</button>';
+ box.querySelector("button").onclick=async()=>{try{await navigator.clipboard.writeText(url);toast("已复制 · 好友用新题挑战你的正确率")}catch{prompt("复制挑战链接",url)}};
+ $("resultBox").prepend(box)
+}
 function renderHome() {
   checkDailyReset();
   renderExtraPanels();
@@ -8112,7 +8184,7 @@ function buildQueue(items, ordered) {
   });
 }
 function stageDrawCount(si) {
-  return STAGES[si].questions.length >= 60 ? 30 : 20;
+  return [5,8,8,8,10,10,10,12][si] || 8;
 }
 function stageTargetCount(si) {
   return Math.ceil(stageDrawCount(si) * 0.6);
@@ -8229,7 +8301,11 @@ function variedItems(pool, count, kind, skip = []) {
   return initial.concat(remain, end);
 }
 function drawStageItems(si) {
-  return variedItems(modePool("stage", si), stageDrawCount(si), "stage");
+  const pool=modePool("stage",si), n=stageDrawCount(si);
+  if(si!==0)return variedItems(pool,n,"stage");
+  const easy=pool.filter(q=>qDiff(q)<3 && qText(q).length<=36 && (qType(q)==="j"||q.raw[3].every(a=>a.length<=16)));
+  const first=variedItems(easy,n,"intro").sort((a,b)=>qDiff(a)-qDiff(b));
+  return first.length===n?first:first.concat(variedItems(pool,n-first.length,"stage",first.map(q=>q.id)));
 }
 function refreshUnseenQueue(game) {
   if (game.mode === "wrong") return;
@@ -8334,7 +8410,8 @@ function startDaily() {
   arenaMetric("select", "daily");
   checkDailyReset();
   var d = /* @__PURE__ */ new Date();
-  var picked = variedItems(ALLQ,10,"daily");
+  var picked = variedItems(d.getDay()===3?ALLQ.filter(q=>/篮球|足球|排球|羽毛球|乒乓球/.test(qText(q))):ALLQ,10,"daily");
+  if(picked.length<10)picked=picked.concat(variedItems(ALLQ,10-picked.length,"daily",picked.map(q=>q.id)));
   session = newSession("daily", "每日挑战 · " + (d.getMonth() + 1) + " 月 " + d.getDate() + " 日", picked, -1, state.playMode, true);
   enterQuiz();
 }
@@ -8443,6 +8520,9 @@ function enterQuiz() {
   $("quizTitle").title = session.title;
   renderHUD();
   setupBattle();
+  const mastery=Array.from({length:6},(_,i)=>discipline(session.actor,i,playMode())).reduce((a,b)=>a+b,0);
+  $("gameFrame").style.boxShadow=mastery>=3?"inset 0 0 24px "+(mastery>=20?"#ffd44e":mastery>=10?"#d4f2ff":"#ffa357"):"";
+  $("arena").style.outline=mastery>=3?"2px solid "+(mastery>=20?"#ffd44e":mastery>=10?"#d4f2ff":"#ffa357"):"";
   renderQuestion();
 }
 function stopTimer() {
@@ -8620,6 +8700,7 @@ function answer(pick, timedOut) {
       coins += 5;
       session.revengeMark = false;
     }
+    if(session.perk==="chain" && state.combo>=2)coins+=4;
     if (session.buff === "coins") coins *= 2;
     var scoreBase = qType(cur.q) === "c" ? [0, 100, 150, 220][qDiff(cur.q)] : [0, 80, 120, 180][qDiff(cur.q)];
     var scoreSpeed = playMode() === "rush" ? sec <= 4 ? 50 : sec <= 7 ? 30 : 10 : sec <= 8 ? 50 : sec <= 15 ? 30 : sec <= 25 ? 10 : 0;
@@ -8648,7 +8729,8 @@ function answer(pick, timedOut) {
     if (state.xp >= 1e3) awardMedal("xp");
   } else {
     shieldSaved = session.buff === "shield" && !session.shieldUsed && state.combo > 0;
-    if (shieldSaved) session.shieldUsed = true;
+    if(session.perk==="guard"){shieldSaved=true;session.perk="";}
+    else if (shieldSaved) session.shieldUsed = true;
     else state.combo = 0;
     session.revengeMark = true;
     registerWrong(cur.q.id);
@@ -8752,6 +8834,7 @@ function nextQuestion() {
     finishSession();
     return;
   }
+  if(session.mode==="stage" && session.pos%3===0 && session.queue.length<=12){roadPick();return;}
   renderQuestion();
   jumpToTop();
 }
@@ -8784,7 +8867,7 @@ document.addEventListener("keydown", function(e) {
   var t = e.target;
   if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
   if (document.querySelector(".modal-overlay:not(.hidden)")) return;
-  if (e.repeat) return;
+  if (e.repeat || $("roadPick").open) return;
   if (session.answered) {
     if (e.key === "Enter" && !t.closest("summary,#quitBtn,#battleSound,#repeatMove,#closeReview,#openReview")) {
       e.preventDefault();
@@ -8902,6 +8985,7 @@ function finishSession() {
   winnerPanel();
   renderHUD();
   saveProgress();
+  if(session.mode==="stage")roadFinish(session,grade);
   var doneSession = session;
   session = null;
   var home = $("resHome");
@@ -11012,7 +11096,15 @@ $("wrongShortcut").onclick = function() {
 };
 $("advancedShortcut").onclick = startAdvanced;
 $("startNow").onclick = function() {
-  chooseStage(currentStage());
+  if (!ensureLocalProfile()) return;
+  let si=currentStage();
+  if(!savedStageRun){
+    arenaMetric("select",state.playMode);
+    session=newSession("stage","第 "+(si+1)+" 关 · "+STAGES[si].name,drawStageItems(si),si,state.playMode,true);
+    session.actor=state[state.playMode==="race"?"car":state.playMode==="classic"?"fighter":state.playMode]||0;
+    session.style=0;session.armed=false;session.charge=0;
+  }
+  startStage(si);
 };
 $("openRules").onclick = function() {
   openSheet($("ruleSheet"));
@@ -11086,9 +11178,13 @@ function refreshLobby() {
   $("startLabel").textContent = savedStageRun ? "继续闯关" : state.unlocked > 1 ? "挑战第 " + (currentStage() + 1) + " 关" : "单人闯关";
   if (race && !savedStageRun && state.unlocked===1) $("startLabel").textContent = "开始赛车";
   if(savedStageRun)$("startLabel").textContent="继续第 "+(savedStageRun.stageIdx+1)+" 关";
+  const si=currentStage(),n=savedStageRun?savedStageRun.queue.length:stageDrawCount(si);
+  $("roadInfo").textContent=PLAY_MODES[savedStageRun?savedStageRun.playMode:state.playMode].name+" · "+n+" 题 · 答对 "+Math.ceil(.6*n)+" 题晋级";
+  if(!savedStageRun)$("startLabel").textContent=si?"挑战第 "+(si+1)+" 关":"立即开赛";
+  roadMap(si);
   $("freshCount").textContent="剩余新题 "+(allGroups.size-seenGroupsNow().size)+" 道 · 相同题意合并计算";
   $("dailyLabel").textContent = state.dailyDone ? "每日重练" : "每日挑战";
-  document.querySelector(".splash p").textContent="同题竞速 · 最多 10 题";
+
   $("wrongTotal").textContent = Object.keys(state.wrong).length;
 }
 function teacherTab(key) {
@@ -11954,7 +12050,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     $("duoWaiting").hidden = name !== "waiting";
     $("duoGame").hidden = name !== "question" && name !== "review";
     $("duoResult").hidden = name !== "finished";
-    $("duoNo").textContent = who ? "#" + who.code : "V2.2.1";
+    $("duoNo").textContent = who ? "#" + who.code : "V3.0.0";
     $("duoBack").querySelector("span").textContent = name === "entry" ? "返回" : "退出";
   }
   function face(n) {
@@ -12232,7 +12328,24 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         g.setTransform(W / w, 0, 0, H / h, 0, 0);
       }
       try {
-        scene.draw(g, w, h, age, dt, info);
+        if(String(who.code).startsWith("9")){
+          const hits=room.players.reduce((a,p)=>a+p.correct,0),goal=Math.ceil(room.total*1.4);
+          const t=info.reduced?0:age, x=w/2,y=h*.59+Math.sin(t*3)*4,k=Math.min(w/390,h/204);
+          g.save();
+          const sky=g.createLinearGradient(0,0,0,h);sky.addColorStop(0,"#0c1531");sky.addColorStop(1,"#493074");g.fillStyle=sky;g.fillRect(0,0,w,h);
+          g.strokeStyle="#9359f866";for(let j=-10;j<=10;j++){g.beginPath();g.moveTo(x+j*w/32,h*.65);g.lineTo(x+j*w/10,h);g.stroke()}
+          g.translate(x,y);g.scale(k,k);
+          g.lineWidth=3;g.strokeStyle="#b793ff";g.fillStyle="#23174b";
+          g.beginPath();for(let j=0;j<6;j++){const a=Math.PI*j/3;g.lineTo(46*Math.cos(a),46*Math.sin(a))}g.closePath();g.fill();g.stroke();
+          for(const side of [-1,1]){
+            const c=side<0?"#48eaff":"#ffd56a";g.fillStyle=c;g.shadowColor=c;g.shadowBlur=12;
+            g.beginPath();g.moveTo(side*107,12);g.lineTo(side*150,-5);g.lineTo(side*144,12);g.lineTo(side*150,25);g.fill();
+            if(room.phase==="review" && room.last?.gain[side<0?room.seat:1-room.seat])g.fillRect(side*12,8,side*99,5);
+          }
+          g.fillStyle="#ff567f";g.shadowColor="#ff3050";g.beginPath();g.arc(0,0,13+Math.sin(t*5)*3,0,7);g.fill();g.shadowBlur=0;
+          g.fillStyle="#15102f";g.fillRect(-87,48,174,7);g.fillStyle="#fc6680";g.fillRect(-87,48,174*Math.max(0,1-hits/goal),7);
+          g.restore();
+        }else scene.draw(g, w, h, age, dt, info);
       } catch (e) {
         stopFilm();
         c.classList.add("still");
@@ -12242,9 +12355,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   }
   function board() {
     const me = room.seat, locked = room.locked;
+    if(String(who.code).startsWith("9")) $("duoNo").textContent="组队命中 "+room.players.reduce((a,p)=>a+p.correct,0)+" / "+Math.ceil(room.total*1.4);
     $("duoBoard").innerHTML = [me, 1 - me].map((k) => {
       const p = room.players[k];
-      return '<div class="duoSide' + (k === me ? "" : " foe") + '">' + face(p.fighter) + "<div><b>" + (k === me ? "我" : "对手") + " · " + ROSTER[p.fighter].name + "</b><strong>" + p.points + " 分</strong><small>" + (room.phase === "review" ? room.last.gain[k] ? "答对了" : room.last.choice[k] < 0 ? "超时" : "答错了" : locked[k] ? "已锁定" : "作答中") + "</small></div></div>";
+      return '<div class="duoSide' + (k === me ? "" : " foe") + '">' + face(p.fighter) + "<div><b>" + (k === me ? "我" : String(who.code).startsWith("9")?"队友":"对手") + " · " + ROSTER[p.fighter].name + "</b><strong>" + p.points + " 分</strong><small>" + (room.phase === "review" ? room.last.gain[k] ? "答对了" : room.last.choice[k] < 0 ? "超时" : "答错了" : locked[k] ? "已锁定" : "作答中") + "</small></div></div>";
     }).join("");
   }
   function prompt(q, order) {
@@ -12347,7 +12461,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       scene.hit({ index, actor: room.players[me].fighter, style: index % 6, right: win, super: (index + 1) % 3 === 0 || index === room.total - 1, tier: Math.min(4, index + 1), crit: true, combo: 3, last: index === room.total - 1, win });
     }
     $("duoHit").hidden = false;
-    $("duoHit").textContent = points === other ? points ? "平分秋色" : "双方未得分" : win ? "命中  +" + points : "对手命中  +" + other;
+    $("duoHit").textContent = String(who.code).startsWith("9") ? (points&&other?"合击 · 双重命中":points||other?"击中首领":"首领格挡") : points === other ? points ? "平分秋色" : "双方未得分" : win ? "命中  +" + points : "对手命中  +" + other;
     if (points) sndHit(index % 3 === 2);
     else sndHurt();
     jumpToTop();
@@ -12374,13 +12488,18 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     $("duoAgain").disabled = mine.ready || !!opp.departed;
     $("duoAgain").textContent = opp.departed ? "对手已离开" : mine.ready ? "已准备" : "再来一局";
     if (opp.departed && !left) find("#finishHero p").textContent = "对手已离开，战绩仍可查看";
+    if(!left && who && String(who.code).startsWith("9")){
+      const hits=mine.correct+opp.correct,goal=Math.ceil(room.total*1.4);
+      find("#finishHero h2").textContent=hits>=goal?"合力击败首领":"首领守住了防线";
+      find("#finishHero p").textContent="团队命中 "+hits+" / 目标 "+goal+" · "+find("#finishHero p").textContent;
+    }
     $("duoReview").innerHTML = "<h3>本局回顾</h3>" + room.log.map((h, i) => {
       remember(h, i);
       const q = questions.get(h.qid);
       return "<details><summary>" + (h.gain[me] ? "✓ " : "× ") + (i + 1) + ". " + esc(qText(q)) + "</summary><p>正确答案　" + "ABCD"[h.answer] + ". " + esc(correctText(q)) + "</p><p>" + esc(qExplain(q)) + "</p></details>";
     }).join("");
     if (room.log.length || trackedDuel && who.metricGame === room.game) {
-      const outcome = left ? room.abandoned === me ? "loss" : "win" : diff === 0 ? "draw" : diff > 0 ? "win" : "loss";
+      const outcome = !left && String(who.code).startsWith("9") ? (mine.correct+opp.correct>=Math.ceil(room.total*1.4)?"win":"loss") : left ? room.abandoned === me ? "loss" : "win" : diff === 0 ? "draw" : diff > 0 ? "win" : "loss";
       arenaMetric("finish", duelMetrics(), outcome, mine.correct, room.total);
       cache(who);
     }
@@ -12393,9 +12512,9 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       const mine = room.players[room.seat];
       $("waitingNumber").textContent = who.code;
       $("waitingPair").innerHTML = slots(false);
-      $("waitingPrompt").textContent = room.players.length === 1 ? "请好友用相同房间号加入。两台手机都要显示 V2.2.1。" : mine.ready ? "等待好友准备…" : "好友已到，双方准备后自动开赛。";
+      $("waitingPrompt").textContent = room.players.length === 1 ? "请好友用相同房间号加入。两台手机都要显示 V3.0.0。" : mine.ready ? "等待好友准备…" : "好友已到，双方准备后自动开赛。";
       $("duoReady").disabled = mine.ready;
-      $("duoReady").textContent = mine.ready ? "已准备" : "准备对战";
+      $("duoReady").textContent = mine.ready ? "已准备" : String(who.code).startsWith("9")?"准备组队":"准备对战";
       if (update) jumpToTop();
     } else if (name === "finished") {
       finish();
