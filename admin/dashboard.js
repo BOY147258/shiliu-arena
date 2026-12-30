@@ -5,7 +5,7 @@
   const origin = "https://lthzpjiykazozpryozut.supabase.co";
   const questions = window.ARENA_QUESTIONS || {};
   const modes = {
-    classic:"经典对战",race:"极速赛车",tactical:"战术行动",moba:"推塔对线",duo:"双人对战",
+    classic:"经典对战",race:"极速赛车",tactical:"战术行动（含三角洲）",moba:"推塔对线",duo:"双人对战",
     daily:"每日挑战",rush:"限时突袭",advanced:"进阶挑战",wrong:"错题复习",task:"教师任务"
   };
   const num = n => Number(n).toLocaleString("zh-CN");

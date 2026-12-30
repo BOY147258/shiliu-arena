@@ -1,10 +1,14 @@
-# 石榴体育理论竞技场 3.0.0
+# 石榴体育理论竞技场 3.1.0
 
 [进入竞技大厅](https://boy147258.github.io/shiliu-arena/play/) · [下载高清二维码](https://boy147258.github.io/shiliu-arena/play/qr.png) · [下载完整项目](https://github.com/BOY147258/shiliu-arena/archive/refs/heads/main.zip)
 
 <a href="https://boy147258.github.io/shiliu-arena/play/"><img src="play/qr.png" alt="扫码游玩石榴体育竞技场" width="204"></a>
 
-八个关卡，1,100 道体育知识题，无需学生账号。游戏版本 3.0.0，题库版本 3.2。
+八个关卡，1,100 道体育知识题，无需学生账号。游戏版本 3.1.0，题库版本 3.2。
+
+## 3.1.0 三角洲 · 潮汐撤离
+
+[进入搜救模式](https://boy147258.github.io/shiliu-arena/play/?v=310#delta)。原创单人答题模式。选一名队员，轻装保留背包容量，护甲占两格并抵消首次 20 点损伤。每区两题，完成两区后可从码头撤离。高危区两题全对可获得电台，直接呼叫直升机。体力耗尽保留保险格物资。暂离保留进度，每题从首次出现起计时 20 秒。独立于冠军之路存档，共用防重题记录与错题本。后台统一计入战术类。
 
 ## 3.0.0 冠军之路
 
